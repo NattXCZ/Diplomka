@@ -1,0 +1,1939 @@
+%%%  Ukázkový text a dokumentace stylu pro text závěrečné (bakalářské a
+%%%  diplomové) práce na KI PřF UP v Olomouci
+%%%  Copyright (C) 2012 Martin Rotter, <rotter.martinos@gmail.com>
+%%%  Copyright (C) 2014 Jan Outrata, <jan.outrata@upol.cz>
+
+
+%%  Pro získání PDF souboru dokumentu je třeba tento zdrojový text v
+%%  LaTeXu přeložit (dvakrát) programem pdfLaTeX.
+
+%%  V případě použití programu BibLaTeX pro tvorbu seznamu literatury
+%%  je poté ještě třeba spustit program Biber s parametrem jméno
+%%  souboru zdrojového textu bez přípony a následně opět (dvakrát)
+%%  přeložit zdrojový text programem pdfLaTeX.
+
+%%  Postup získání Postscriptového souboru je popsán v dokumentaci.
+
+
+%%  Třída dokumentu implementující styl pro závěrečnou práci. Vybrané
+%%  nepovinné parametry (ostatní v dokumentaci):
+
+%%  'master' pro sazbu diplomové práce, jinak se sází bakalářská práce
+
+%%  'program=kód' pro Váš studijní program/obor (specializaci), kódy
+%%  pro diplomovou práci 'infoi' pro Informatiku (Obecná informatika),
+%%  'infui' pro Informatiku (Umělá inteligence), 'ainfpst' pro
+%%  Aplikovanou informatiku (Počítačové systémy a technologie), 'uinf'
+%%  pro Učitelství informatiky pro střední školy, 'binf' pro
+%%  Bioinformatiku, 'inf' pro Informatiku (bez specializací) a 'ainf'
+%%  pro Aplikovanou informatiku (bez specializací), jinak je výchozí
+%%  ainfvs pro Aplikovanou informatiku (Vývoj software), a pro
+%%  bakalářskou práci 'infoi' pro Informatiku (Obecná informatika),
+%%  'itp' pro Informační technologie v prezenční formě, 'itk' pro
+%%  Informační technologie v kombinované formě, 'infv' pro Informatiku
+%%  pro vzdělávání, 'binf' pro Bioinfomatiku, 'inf' pro Informatiku
+%%  (bez specializací), 'ainfp' pro Aplikovanou informatiku (bez
+%%  specializací) v prezenční formě, 'ainfk' pro Aplikovanou
+%%  informatiku (bez specializací) v kombinované formě, jinak je
+%%  výchozí infpvs pro Informatiku (Programování a vývoj software)
+
+%%  'printversion' pro sazbu verze pro tisk (nebarevné logo a odkazy,
+%%  odkazy s uvedením adresy za odkazem, ne odkazy do rejstříku),
+%%  jinak verze pro prohlížeč
+
+%%  'biblatex' pro zapnutí podpory pro sazbu bibliografie pomocí
+%%  BibLaTeXu, jinak je výchozí sazba v prostředí thebibliography
+
+%%  'language=jazyk' pro jazyk práce, jazyky english pro anglický,
+%%  slovak pro slovenský, jinak je výchozí czech pro český
+
+%%  'font=sans' pro bezpatkový font (Iwona Light), jinak je výchozí
+%%  serif pro patkový (Latin Modern)
+
+%%  'figures, tables, theorems a sourcecodes' pro sazbu seznamu
+%%  obrázků, tabulek, vět a zdrojových kódů, jinak při =false se
+%%  nesází (u theorems a sourcecodes výchozí)
+
+\documentclass[
+  master,
+  program=ainfvs,
+%  printversion,
+  biblatex,
+%  language=english,
+%  font=sans,
+  figures,
+%  tables=false,
+%  theorems,
+%  sourcecodes,
+  glossaries,
+  index
+]{kidiplom}
+
+\usepackage{hyperref} 
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{listings}
+
+
+
+%% Informace pro úvodní strany. V jazyku práce (pokud není v komentáři
+%% uvedeno česky) a anglicky. Uveďte všechny, u kterých není v
+%% komentáři uvedeno, že jsou volitelné. Při neuvedení se použijí
+%% výchozí texty. Text pro jiný než nastavený jazyk práce (nepovinným
+%% parametrem language makra \documentclass, výchozí český) se zadává
+%% použitím makra s uvedením jazyka jako nepovinného parametru.
+
+%% Název práce, česky a anglicky. Měl by se vysázet na jeden řádek.
+\title{Analýza steganografických metod pro video standard HEVC}
+\title[english]{Analysis of steganographic methods for the HEVC video standard}
+
+
+
+%% Jméno autora práce. Makro nemá nepovinný parametr pro uvedení
+%% jazyka.
+\author{Bc. Natálie Trhlíková}
+
+%% Jméno vedoucího práce (včetně titulů). Makro nemá nepovinný
+%% parametr pro uvedení jazyka.
+\supervisor{doc. RNDr. Eduard Bartl, Ph.D.}
+
+%% Volitelný rok odevzdání práce. Výchozí je aktuální (kalendářní)
+%% rok. Makro nemá nepovinný parametr pro uvedení jazyka.
+%\yearofsubmit{\the\year}
+
+%% Anotace práce, včetně anglické (obvykle překlad z jazyka
+%% práce). Jeden odstavec!
+\annotation{Tato diplomová práce se zabývá analýzou steganografických metod určených pro skrývání informací ve videosouborech komprimovaných pomocí standardu HEVC (H.265). Teoretická část popisuje základy steganografie a analyzuje strukturu i specifika standardu HEVC s ohledem na možnosti vkládání tajných dat. Následně práce přináší přehled a základní rozdělení současných steganografických přístupů. V praktické části jsou vybrané metody implementovány a je provedena jejich detailní analýza. Testování se zaměřuje na hodnocení vlastností zvolených přístupů a na celkovou analýzu jejich efektivity. Výstupem práce je pak zhodnocení a vzájemné porovnání vlastností implementovaných metod.}
+
+\annotation[english]{This master's thesis focuses on the analysis of steganographic methods designed for hiding information in video files compressed using the HEVC (H.265) standard. The theoretical part describes the fundamentals of steganography and analyzes the structure and specifics of the HEVC standard with respect to secret data embedding possibilities. Furthermore, the thesis provides an overview and a basic classification of current steganographic approaches. In the practical part, selected methods are implemented and analyzed in detail. The testing focuses on evaluating the properties of the chosen approaches and analyzing their overall efficiency. The main output of the thesis is an evaluation and mutual comparison of the characteristics of the implemented methods.}
+
+
+%% Klíčová slova práce, včetně anglických. Oddělená (obvykle) středníkem.
+\keywords{steganografie;
+HEVC;
+DCT/DST;
+IPM;
+A-SAMVP;
+referenční software HM
+}
+
+\keywords[english]{steganography;
+HEVC;
+DCT/DST;
+IPM;
+A-SAMVP;
+HEVC Test Model}
+
+%% Volitelná specifikace příloh textu práce, i anglicky. Výchozí je
+%% 'elektronická data v systému katedry informatiky / electronic data
+%% in system of department of computer science'.
+%\supplements{nejlepší software všech dob}
+%\supplements[english]{the best software of all times}
+
+%% Volitelné poděkování. Stručné! Výchozí je prázdné. Makro nemá
+%% nepovinný parametr pro uvedení jazyka.
+\thanks{Děkuji panu doc.~RNDr.~Eduardu Bartlovi, Ph.D., za~odborné vedení diplomové práce. Zároveň bych chtěla poděkovat svému manželovi a~mamince za~jejich neustálou podporu a~trpělivost po~celou dobu studia.}
+
+%% Cesta k souboru s bibliografií pro její sazbu pomocí BibLaTeXu
+%% (zvolenou nepovinným parametrem biblatex makra
+%% \documentclass). Použijte pouze při této sazbě, ne při (výchozí)
+%% sazbě v prostředí thebibliography.
+\bibliography{bibliografie.bib}
+
+%% Další dodatečné styly (balíky) potřebné pro sazbu vlastního textu
+%% práce.
+\usepackage{lipsum}
+\usepackage{longtable}
+
+\begin{document}
+%% Sazba úvodních stran -- titulní, s bibliografickými údaji, s
+%% anotací a klíčovými slovy, s poděkováním a prohlášením, s obsahem a
+%% se seznamy obrázků, tabulek, vět a zdrojových kódů (pokud jejich
+%% sazba není vypnutá).
+\maketitle
+
+%% Vlastní text závěrečné práce. Pro povinné závěry, před přílohami,
+%% použijte prostředí kiconclusions. Povinná je i příloha s obsahem
+%% elektronických dat.
+
+%% -------------------------------------------------------------------
+
+\newcommand{\BibLaTeX}{\textsc{Bib}\LaTeX}
+
+% \noindent\textcolor{red}{\LARGE Upozornění: Následující text
+%   dokumentace stylu, vyjma přílohy~\ref{sec:ObsahData}, je rozpracovaná
+%   a (značně) neúplná verze!!!}
+
+
+\section{Úvod}
+
+Digitální video se v~posledních letech stalo dominantním médiem pro přenos informací v~online komunikaci, streamovacích službách i~různých aplikacích. Spolu s~tím roste nejen objem přenášených dat, ale i~potřeba chránit citlivý obsah a~komunikační kanály. Vedle kryptografie, která chrání čitelnost zprávy, představuje steganografie specifický přístup založený na~utajení samotné existence komunikace. Právě tato vlastnost dává steganografii význam v~situacích, kde je důležité, aby přenos tajné informace nepůsobil podezřele~\cite{Fridrich2010}.
+
+
+
+
+V~prostředí multimédií představuje video pro steganografii atraktivní nosič, protože kombinuje vysokou datovou kapacitu, prostorovou i~časovou redundanci a~přirozenou variabilitu obsahu. Zároveň však přináší složitější podmínky než statický obraz: skrytá data musí být vkládána tak, aby byla zachována vizuální kvalita, nedocházelo k~výraznému nárůstu datového toku a~bylo co nejvíce omezeno riziko steganalytické detekce~\cite{liu2019_survey}. 
+
+Zásadní změnu v~této oblasti přináší přechod na~moderní kompresní standardy videa. High Efficiency Video Coding (HEVC / H.265) byl navržen s~cílem výrazně zvýšit kompresní účinnost a~při srovnatelné subjektivní kvalitě dosahuje přibližně polovičního datového toku oproti staršímu standardu H.264/AVC. Tento technologický posun přináší výhody při distribuci videa, současně však z~pohledu steganografie znamená podstatně menší prostor pro nenápadné vkládání dat. Složitá hierarchie, predikční mechanismy a~důsledná optimalizace rychlosti a~zkreslení (RDO, \textit{rate-distortion optimization}) zvyšují nároky na návrh metod, které mají být zároveň funkční, nenápadné a~prakticky použitelné~\cite{8HEVC_overview}. HEVC je navíc důležitým mezikrokem k~novějšímu standardu VVC (\textit{Versatile Video Coding}), takže výzkum v~tomto prostoru zůstává aktuální~\cite{vvc_overview}.
+
+
+
+
+%motivace 
+V~této diplomové práci navazuji na~bakalářskou práci, ve~které jsem se věnovala popisu, implementaci a~testování vybraných metod video steganografie v~různých doménách zpracování~\cite{bakalarka}. Bakalářská práce mi poskytla přehled o~možnostech steganografie ve~videu a~chování vybraných metod v~praxi, zároveň mě však přivedla k~otázce, jak tento princip aplikovat přímo v~konkrétním kompresním standardu. Proto jsem se v~diplomové práci zaměřila na standard HEVC. V~odborné literatuře se jako perspektivní směr ukazují zejména zásahy do~transformačních koeficientů s~řízením chybové propagace~\cite{method_1A}, adaptivní práce s~intrapredikčními módy při respektování RDO~\cite{method_2A} a~novější přístupy využívající parametry pokročilé predikce pohybu AMVP (\textit{Advanced Motion Vector Prediction})~\cite{method_3C}. Za~zmínku stojí i~reverzibilní schémata umožňující bezeztrátovou obnovu původního obsahu~\cite{method_3A}.
+
+
+
+Cílem této diplomové práce je analyzovat steganografické možnosti standardu HEVC, popsat vhodná místa pro vkládání tajných dat v~jeho kódovací struktuře a~implementovat tři vybrané metody v~referenčním softwaru HM (\textit{HEVC Test Model})~\cite{hm_software}: metodu M1 (DCT/DST), metodu M2a (IPM) a~metodu M3c (\mbox{A-SAMVP}). Tyto přístupy následně doplňuji grafickou nadstavbou v~jazyce Python a~experimentálně je porovnávám z~hlediska kapacity, dopadu na~vizuální kvalitu, nárůstu datového toku a~chybovosti extrakce. Výstupem práce je zhodnocení vlastností jednotlivých metod a~doporučení pro jejich praktické nasazení.
+
+\section{Teoretické základy video steganografie}
+
+
+
+\textit{Steganografie} je obecně definována jako disciplína skryté komunikace, ve~které se tajná zpráva vkládá do~nosného média tak, aby nebyla zjevná její přítomnost. Oproti tomu \textit{kryptografie} zprávu transformuje do~nečitelné podoby, ale její existence zůstává viditelná. \textit{Digitální vodoznak} má odlišný cíl: zpravidla ochranu autorských práv, autentizaci nebo identifikaci původu dat, přičemž klíčovým požadavkem bývá robustnost vůči úpravám média. Tyto tři oblasti se mohou technicky překrývat, liší se však primárním bezpečnostním cílem~\cite{Fridrich2010}.
+
+
+Při hodnocení steganografických systémů se tradičně sledují čtyři základní vlastnosti: kapacita, nepostřehnutelnost, bezpečnost a~robustnost~\cite{Fridrich2010,liu2019_survey}. Kapacita určuje množství vložených dat, nepostřehnutelnost míru vizuální nenápadnosti zásahu pro lidský zrakový systém, bezpečnost vyjadřuje odolnost vůči statistické steganalýze a~robustnost představuje schopnost skryté informace přežít následné úpravy či zpracování nosného média~\cite{Fridrich2010}. V~praxi mezi těmito požadavky vzniká nevyhnutelný kompromis, který je obzvláště patrný u~komprimovaného videa a~byl detailně zkoumán v~literatuře věnované pohybově a~predikčně orientovaným metodám~\cite{zhang2016_lo,method_3C}.
+
+
+
+
+
+Základní model steganografického systému tvoří krycí objekt, stegoobjekt, tajná zpráva, stegoklíč a~dvojice algoritmů pro vkládání a~extrakci~\cite{Fridrich2010}. Krycí objekt (\textit{cover object}) představuje původní nosné video, stegoobjekt (\textit{stego object}) výstup po~vložení dat a~tajná zpráva (\textit{secret message}), jejíž velikost se označuje jako \textit{payload}, samotnou skrývanou informaci. Bezpečnost systému by přitom podle Kerckhoffsova principu neměla být založena na~utajení vkládacího a~extrakčního algoritmu, ale na~utajení stegoklíče, který celý proces řídí~\cite{Fridrich2010}.
+
+
+
+
+V~prostředí HEVC může být steganografický kanál realizován na~více úrovních kódovacího procesu. Část metod modifikuje kvantované transformační koeficienty~\cite{method_1A,zhang_asbh2013}, další využívají intrapredikční módy~\cite{method_2A}, jiné cílí na~rozhodování o~blokové struktuře kódovacích jednotek (CU) a~transformačních jednotek (TU)~\cite{tew2014,zhao2021_tb} nebo na~parametry spojené s~pohybem a~predikcí pohybu~\cite{method_3C,li2025_mvp}. Volba konkrétního kanálu ovlivňuje výsledný kompromis mezi kapacitou, vizuální kvalitou výstupu, kompresní efektivitou a~odolností vůči steganalýze.
+
+
+
+\section{Video standard HEVC (H.265)}
+\label{kap:hevc_standard}
+
+High Efficiency Video Coding (HEVC) představuje standard pro kompresi videa schválený v~roce 2013 jako přímý nástupce H.264/AVC. Na~jeho vývoji se podílely mezinárodní standardizační organizace ITU-T Video Coding Experts Group (VCEG) a~ISO/IEC Moving Picture Experts Group (MPEG), které za~tímto účelem vytvořily společný pracovní tým Joint Collaborative Team on Video Coding (JCT-VC). Hlavní motivací pro vývoj nového standardu bylo výrazné zlepšení kompresní účinnosti vůči předchozím řešením, konkrétně dosažení až 50\,\% úspory datového toku při zachování srovnatelné subjektivní kvality obrazu~\cite{8HEVC_overview}.
+
+Z~hlediska architektury byl HEVC navržen tak, aby byl použitelný v~širokém spektru praktických scénářů, jako je televizní vysílání, internetové streamování, videokonference či mobilní video. Vývoj se přitom zaměřil na~dva klíčové aspekty: \textit{efektivní zpracování videa ve~vysokém rozlišení} a~\textit{podporu paralelních výpočetních architektur}. Standard přitom definuje pouze \textit{strukturu} a~\textit{syntaxi} bitového toku spolu s~\textit{pravidly pro jeho dekódování}, čímž ponechává prostor pro optimalizaci kódování na~straně implementace. Tento přístup však nezajišťuje žádnou minimální úroveň výsledné kvality videa~\cite{8HEVC_overview}.
+
+
+I~přes značný technologický posun, který HEVC přinesl, se kompresní standardy dále vyvíjejí. Jeho přímým následníkem se v~roce 2020 stal standard Versatile Video Coding (VVC / H.266), vyvinutý opět ve~spolupráci ITU-T a~ISO/IEC pod hlavičkou týmu JVET (\textit{Joint Video Experts Team})~\cite{vvc_overview}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.99\textwidth]{img/hevc_encoder_block_diagram_czech.png}
+\caption{Schéma HEVC kodéru s~šedě vyznačenými bloky dekodéru (převzato a~přeloženo z~\cite{8HEVC_overview}).}
+\label{fig:hevc-encoder}
+\end{figure}
+
+Obrázek~\ref{fig:hevc-encoder} slouží jako orientační přehled kodéru i~dekodéru. V~dalších podkapitolách se zaměřím na~jednotlivé části tohoto schématu (intrapredikci, interpredikci a~odhad pohybu, transformaci a~kvantizaci, CABAC), které jsou zásadní pro implementaci vybraných steganografických metod.
+
+
+
+HEVC je \textit{hybridní} kodér: kombinuje predikci (prostorovou, tzv.~intra, i~časovou, tzv.~inter) s~transformačním kódováním predikčního rezidua. Pro každý blok obrazu kodér nejprve vytvoří predikci. V~případě intrapredikce využívá prostorové informace z~již dekódovaných sousedních bloků téhož snímku, zatímco u~interpredikce vychází z~predikčního signálu získaného z~referenčního snímku pomocí kompenzace pohybu. Poté se vypočítá rozdíl (reziduum) mezi originálem a~touto predikcí. Ten se dále transformuje, kvantuje a~spolu s~predikčními informacemi (predikční mód, pohybový vektor apod.) zapíše entropickým kodérem (CABAC) do~výstupního bitového toku. Aby predikce na~straně kodéru i~dekodéru vždy vycházela ze~stejných dat, obsahuje kodér ve smyčce i~zjednodušenou kopii dekodéru (na obrázku~\ref{fig:hevc-encoder} vyznačenou šedě), která zajišťuje rekonstrukci obrazu používanou pro predikci dalších bloků~\cite{8HEVC_overview}.
+
+
+
+\subsection{Struktura kódovací hierarchie HEVC}
+
+Pro lepší pochopení steganografických metod považuji za vhodné nejprve uvést, jak HEVC hierarchicky dělí každý snímek na~menší bloky, se~kterými se dále pracuje.
+
+
+HEVC typicky využívá barevný prostor YCbCr se~vzorkováním $4{:}2{:}0$, kde má každá ze~dvou chrominančních složek (chroma: Cb, Cr) čtvrtinový počet vzorků oproti jasové složce (luma), tedy poloviční rozlišení v~obou směrech. Každý snímek se nejprve rozdělí na~\textit{coding tree units} (CTU) o~velikosti $L\times L$, kde $L \in \{16, 32, 64\}$; konkrétní hodnotu $L$ určuje kodér a~zapisuje ji do~SPS (\textit{Sequence Parameter Set}) -- struktury nesoucí globální parametry celé kódované sekvence~\cite{8HEVC_overview}. 
+
+
+
+Jednotka CTU se skládá ze~tří odpovídajících si bloků (jednoho pro jasovou složku a~dvou pro chrominanční složky) a~přidružené syntaxe, jak je vidět na~obrázku~\ref{fig:ctu-composition}. Tyto tři bloky se však dělí společně stejnou strukturou; v~dalším textu proto hierarchii popisuji obecně, bez rozlišování jednotlivých barevných složek.
+
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\textwidth]{img/ctu_composition_cz.png}
+\caption{Struktura CTU tvořené jedním jasovým (luma) blokem CTB (\textit{coding tree block}), dvěma chrominančními bloky CTB (Cb, Cr) a~přidruženými syntaktickými prvky (převzato z~\cite{hevc_cu_structure_online}).}
+\label{fig:ctu-composition}
+\end{figure}
+
+
+
+
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{img/ctu_cu_quadtree.png}
+\caption{Rekurzivní quadtree dělení CTU na~CU a~odpovídající TU (převzato z~\cite{method_1A}).}
+\label{fig:ctu-quadtree}
+\end{figure}
+
+
+
+
+CTU se rekurzivně dělí na~menší \textit{coding units} (CU), a~to metodou \textit{quadtree}: blok se buď rozdělí na~čtyři čtvrtinové bloky, nebo se dělení zastaví. Nejmenší povolená velikost CU bývá typicky $8\times 8$. Informace o~tom, zda se blok dále dělí, je signalizována v~bitovém toku~\cite{8HEVC_overview}. 
+
+
+
+
+
+U~intrapredikce obsahuje každá CU jednu predikční jednotku (\textit{prediction unit}, PU). Výjimkou je nejmenší povolená velikost CU, kterou lze rozdělit na~čtyři menší PU. Ve~většině případů tedy velikost PU odpovídá velikosti nadřazené CU, zatímco u~nejmenší CU mohou vzniknout čtyři samostatné predikční jednotky. Velikost PU tak může dosahovat rozměrů od~$64\times64$ až po~$4\times4$ vzorky~\cite{method_2A,8HEVC_overview}, viz obrázek~\ref{fig:ctu-quadtree}.
+
+
+
+
+
+
+
+Pro interpredikci může být jedna CU rozdělena na~jednu nebo více PU. Oproti intrapredikci je zde dostupná širší množina možností dělení, která zahrnuje horizontální, vertikální i~asymetrické rozdělení bloku (AMP, \textit{asymmetric motion partitioning})~\cite{8HEVC_overview}. Podrobněji se jednotlivým způsobům dělení věnuji v~samostatné podkapitole. Tato struktura je důležitá zejména pro metodu M3c (A-SAMVP), protože pohybové parametry se určují na~úrovni jednotlivých PU.
+
+
+
+
+
+
+
+
+
+
+
+Kromě PU je potřeba znát i~vztah k~\textit{transform units} (TU). Zatímco predikce se provádí na~úrovni PU, samotné reziduum (rozdíl mezi originálem a~predikcí) se transformuje a~kvantuje na~úrovni TU ve~stromové struktuře \textit{residual quadtree} (RQT). V~praxi to znamená, že reziduum jedné intrakódované PU může být pro účely transformačního kódování dále rozděleno na~několik menších TU. Všechny tyto podřízené TU sice sdílejí stejný predikční mód (\textit{Intra Prediction Mode}, IPM) dané PU, jsou však kódovány a~transformovány zcela nezávisle~\cite{method_1A}.
+
+
+
+
+Povolené velikosti TU pro jednotlivé rozměry intrakódovaných PU shrnuje tabulka~\ref{tab:intra_pu_tu}. Toto rozdělení je důležité pro metodu M1, která pracuje s~kvantovanými transformačními koeficienty na~úrovni jednotlivých TU.
+
+
+
+\begin{table}[htbp]
+  \centering
+  \caption{Možné velikosti TU pro jednotlivé intrakódované PU (převzato z~\cite{method_1A}).}
+  \label{tab:intra_pu_tu}
+  \begin{tabular}{ll}
+  \hline
+  Intrakódovaná PU & Možné TU \\ \hline
+  $64\times64$ & $32\times32,\ 16\times16$ \\
+  $32\times32$ & $32\times32,\ 16\times16,\ 8\times8$ \\
+  $16\times16$ & $16\times16,\ 8\times8,\ 4\times4$ \\
+  $8\times8$  & $8\times8,\ 4\times4$ \\
+  $4\times4$  & $4\times4$ \\ \hline
+  \end{tabular}
+\end{table}
+
+
+
+
+
+
+
+Z~hlediska kódovací struktury HEVC je proto nutné rozlišovat dvě hierarchie: strom CU/PU, který určuje způsob predikce, a~strom RQT, který definuje dělení rezidua na~jednotlivé TU. Zatímco první hierarchie určuje velikost a~způsob predikčních jednotek, druhá určuje, na~jakých blocích probíhá transformace
+a~kvantizace reziduálního signálu~\cite{method_1A}.
+
+
+
+
+
+Popsaná hierarchie CTU/CU/PU/TU platí obecně pro jasovou i~chrominanční složku současně. Vybrané metody M1 (DCT/DST) a~M2a (IPM) však pracují výhradně s~jasovými daty (koeficienty, respektive intrapredikčními módy) a~metoda M3c využívá pohybové parametry (index AMVP, MVD) přiřazené jednotlivým interkódovaným PU.
+
+
+\subsection{Intrapredikce}
+
+Cílem intrapredikce je redukovat prostorovou (\textit{spatial}) redundanci uvnitř jednoho snímku v~oblastech, kde se neuplatňuje interpredikce. Jako referenční data pro predikci aktuálního bloku se využívají již dekódované hraniční vzorky ze~sousedních bloků. Standard HEVC k~tomu definuje celkem 35~intrapredikčních módů, což představuje výrazné rozšíření oproti 9~módům (8~směrovým a~DC) u~staršího standardu H.264/AVC. Konkrétně se jedná o~33~směrových módů (módy 2--34), mód Planar (mód 0, určený pro aproximaci spojitých ploch) a~mód DC (mód 1, určený pro homogenní ploché oblasti). Úhly směrových módů jsou navrženy tak, aby poskytovaly hustší pokrytí ve~směrech blízkých horizontále a~vertikále, zatímco v~diagonálních směrech je jejich pokrytí naopak řidší~\cite{8HEVC_overview}.
+
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[scale=0.85]{img/intra_prediction_35_modes_A.png}
+\includegraphics[scale=0.85]{img/intra_prediction_35_modes_B.png}
+\caption{35~intrapredikčních módů v~HEVC (Planar, DC, 33~směrových) v~porovnání s~9~módy v~H.264/AVC (převzato z~\cite{method_2A}).}
+\label{fig:intra-modes}
+\end{figure}
+
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{img/intra_reference_samples_cz_v2.png}
+\caption{Referenční vzorky ($4N{+}1$ pixelů) rozdělené do~oblastí použitých pro výpočet intrapredikce bloku $N\times N$ (upraveno podle~\cite{method_2A}).}
+\label{fig:ref-samples}
+\end{figure}
+
+
+
+
+Přehled všech 35~intrapredikčních módů znázorňuje obrázek~\ref{fig:intra-modes}. Predikční signál pro blok o~velikosti $N\times N$ se počítá z~$4N{+}1$ již dekódovaných sousedních vzorků ležících v~horní, horní pravé, levé a~dolní levé oblasti (včetně rohového pixelu)~\cite{8HEVC_overview}. Rozložení těchto referenčních vzorků vůči aktuální PU znázorňuje obrázek~\ref{fig:ref-samples}.
+
+
+
+
+
+
+Při intrapredikci je důležité zohlednit zejména dostupnost referenčních vzorků, způsob jejich interpolace a~případné vyhlazení před samotným výpočtem predikčního signálu:
+
+\begin{itemize}
+
+\item Vzorky z~dolní levé oblasti nemusí být v~okamžiku predikce aktuální PU ještě vůbec dekódovány. Pokud chybí, nahradí se nejbližším dostupným referenčním vzorkem -- typicky vzorkem $p_{0,N}$\footnote{V~původním článku~\cite{method_1A} jsou referenční vzorky značeny písmenem $s$ s~indexováním $(\text{řádek}, \text{sloupec})$, tj.~$s_{N,0}$. Z~důvodu zachování jednotné notace v~celé této práci používám pro vzorky značení $p$ a~souřadnice $(x, y) = (\text{sloupec}, \text{řádek})$, tedy $p_{0,N}$.}~\cite{method_1A}.
+
+
+\item U~směrových intrapredikčních módů se hodnota každého vzorku odvozuje ze~sousedních referenčních vzorků ve~směru odpovídajícího úhlu predikce. Podle zvoleného směru se jako hlavní reference použije buď horní řádek (módy 18--34), nebo levý sloupec (módy 2--17). Referenční pozice se počítá s~přesností $1/32$ vzorku a~výsledná hodnota se získává bilineární interpolací sousedních referenčních vzorků~\cite{8HEVC_overview}.
+
+
+\item Referenční vzorky použité pro predikci mohou být volitelně filtrovány vyhlazovacím filtrem. O~tom, zda se filtr použije, rozhoduje velikost bloku, směr intrapredikčního módu a~míra diskontinuity v~referenčních vzorcích~\cite{8HEVC_overview}. Filtrace tak ovlivňuje výsledný predikční signál a~podílí se na~kvalitě rekonstrukce obrazu.
+
+
+
+\end{itemize}
+
+
+
+Chrominanční složky (Cb, Cr) mohou být predikovány buď vlastním módem (horizontální, vertikální, planární, DC), nebo tzv.~\textit{derived} módem, který přebírá stejný mód, jaký byl zvolen pro jasovou složku téže oblasti~\cite{8HEVC_overview}.
+
+Popsaný predikční proces je společným základem pro všechny tři vybrané metody. Metoda M2a pracuje přímo s~hodnotami IPM, metoda M1 pracuje s~reziduem, které z~intrapredikce vzniká, a~metoda M3c sice pracuje s~interpredikcí, ale musí zajistit, že její zásahy neovlivní intrakódované snímky či bloky, ze~kterých se odvozují referenční data.
+
+
+
+
+\subsubsection{Kódování IPM a~mechanismus MPM (klíčové pro vybranou metodu M2a)}
+
+Intrapredikční mód (IPM) se nekóduje nezávisle pro každou PU, ale odvozuje se od~sousedních PU. Tento princip je důležitý pro pochopení druhé implementované metody M2a (IPM). Standard HEVC pro každou PU sestavuje množinu tří nejpravděpodobnějších módů (\textit{most probable modes}, MPM), která se odvozuje z~IPM levého a~horního souseda podle následujících pravidel~\cite{method_2A,8HEVC_overview}:
+
+\begin{itemize}
+  \item První dva kandidáti MPM se inicializují z~módů levého a~horního sousedního bloku. Pokud některý soused není dostupný (např.~leží vně obrazu nebo \textit{slice}\footnote{\textit{Slice} představuje v~HEVC samostatně dekódovatelnou datovou strukturu tvořenou posloupností CTU v~rámci jednoho snímku. Slouží primárně k~resynchronizaci při ztrátě dat, například v~síťovém přenosu, a~zabraňuje prostorové predikci přes své hranice~\cite{8HEVC_overview}.}), přiřadí se mu mód DC.
+
+  \item Jsou-li oba sousední módy shodné:
+  \begin{itemize}
+
+  
+  
+    \item Pokud je tento shodný mód roven Planar (0) nebo DC (1), výsledná trojice je $\text{MPM} = \{ \text{Planar}, \text{DC}, \text{Angular}[26] \}$.
+  \item Pokud je tento shodný mód směrový, tj.~$\text{Angular}[k]$ pro $k \in \{2, \dots, 34\}$, další dva módy se určí jako jeho bezprostřední sousedé: $\text{Angular}[k-1]$ a~$\text{Angular}[k+1]$. Výjimkou jsou krajní hodnoty $k=2$ a~$k=34$, kde se jako sousední módy volí $\text{Angular}[3]$ a~$\text{Angular}[33]$.
+  \end{itemize}
+  
+
+  \item Když se liší módy levého a~horního souseda, tvoří první dva prvky MPM tyto dva odlišné módy. Třetí mód se pak doplní výběrem prvního z~posloupnosti $\text{Planar}, \text{DC}, \text{Angular}[26]$, který se neshoduje s~žádným z~prvních dvou.
+  
+\end{itemize}
+
+Po~sestavení kandidátní množiny MPM se aktuální IPM kóduje následovně:
+
+\begin{itemize}
+  \item Pokud skutečný mód aktuální PU odpovídá jednomu ze~tří MPM, signalizuje se do~bitového toku pouze příznak shody a~index v~množině MPM (což typicky vyžaduje jen 1~až~2~bity).
+  \item Jinak se kóduje jeho hodnota ze~zbývajících 32 možných módů pomocí 5bitového kódu pevné délky.
+\end{itemize}
+
+
+
+Prediktivní kódování IPM sice zvyšuje kompresní efektivitu, současně však vytváří silnou závislost mezi sousedními bloky. Změna predikčního módu v~aktuální PU (za~účelem vložení tajné zprávy) totiž ovlivní seznam MPM u~jejích sousedů. Pokud sousední PU v~důsledku této změny ztratí shodu svého módu s~MPM, nemůže již využít úsporné kódování (pomocí 1~až~2~bitů), ale její mód se musí do~bitového toku zapsat plnou délkou 5~bitů. To vede k~nárůstu datového toku o~3 až 4~bity na~jeden ovlivněný sousední blok, což se v~metodě M2a označuje jako \textit{inter-PU embedding impact}. Znalost pravidel sestavování MPM je proto důležitá pro návrh steganografické distorzní funkce, která se snaží tyto nežádoucí vlivy minimalizovat, i~pro rozdělení bloků do~tří nezávislých vrstev (tzv.~izolovaných kanálů)~\cite{method_2A}.
+
+
+
+
+\subsubsection{Intrachybová propagace (klíčové pro vybranou metodu M1)}
+
+Intrapredikce sousedních bloků vychází z~rekonstruovaných (tedy již dekódovaných) pixelů aktuálního bloku. Vneseme-li tedy do~rezidua aktuální PU chybu -- například modifikací kvantovaných koeficientů -- může se tato chyba šířit i~do~sousedních bloků~\cite{method_1A}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.99\textwidth]{img/intra_reference_availability_cz_ver2.png}
+\caption{Dostupnost referenčních vzorků pro intrapredikci -- vpravo scénář, kdy dolní levé vzorky ještě nejsou dekódovány a~musí se substituovat (převzato z~\cite{method_1A}).}
+\label{fig:ref-availability}
+\end{figure}
+
+Situaci, kdy část referenčních vzorků ještě není dekódována a~musí se nahradit, ilustruje obrázek~\ref{fig:ref-availability}. Podstatné je, že se chyba nešíří do~celého sousedního bloku, ale jen do~konkrétního řádku nebo sloupce pixelů -- těch, které sousední blok skutečně použije jako referenci. To, které pixely to budou, závisí na~tom, jaký IPM si sousední blok zvolí. Z~tohoto důvodu lze směr šíření chyb rozdělit do~tří vzorů~\cite{method_1A}:
+
+\begin{itemize}
+
+
+
+\item \textbf{Horizontální propagace.} Chyba v~nejpravějším sloupci
+pixelů aktuální PU se šíří do~\textit{pravého sousedního bloku}  a~do~\textit{horního pravého bloku}.
+
+
+\item \textbf{Vertikální propagace.} Chyba ve~spodním řádku pixelů aktuální PU se šíří do~\textit{dolního sousedního bloku} a~do~\textit{dolního levého bloku}.
+
+\item \textbf{Diagonální propagace.} Chyba v~pravém dolním rohovém pixelu aktuální PU se šíří do~\textit{dolního pravého sousedního bloku}.
+  
+
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{img/error_propagation_neighbors_cz_edited.png}
+\caption{Sousední (dosud nedekódované) bloky, do~kterých se přes intrapredikci může propagovat chyba z~pravého sloupce a~spodního řádku aktuální PU (převzato a~upraveno z~\cite{method_1A}).}
+\label{fig:error-propagation-neighbors}
+\end{figure}
+
+Které sousední bloky (horní pravý, pravý, dolní pravý, dolní, dolní levý) mohou být těmito třemi možnostmi zasaženy, znázorňuje obrázek~\ref{fig:error-propagation-neighbors}.
+
+
+
+
+
+
+Kombinace těchto tří vzorů propagace chyb vymezuje celkem pět možných scénářů (označovaných jako Case~1 až Case~5), které shrnuje tabulka~\ref{tab:error_propagation_cases}. Každý z~případů definuje specifickou množinu tzv.~\uv{chráněných} pixelů, jejichž hodnoty musí po~rekonstrukci zůstat beze změny, aby se zabránilo přenosu chyby do~sousedních bloků. V~případě Case~4 není nutné chránit žádný pixel, v~Case~3 se chrání výhradně pravý dolní rohový pixel $x_{N,N}$, zatímco v~nejvíce omezujícím případě Case~5 je nutné zachovat jak celý pravý sloupec, tak spodní řádek vzorků~\cite{method_1A}. 
+
+Pro úspěšnou aplikaci metody je proto nezbytné u~každé PU nejprve vyhodnotit predikční módy všech relevantních sousedních bloků a~na~základě podmínek v~tabulce~\ref{tab:error_propagation_cases} zařadit aktuální PU do~odpovídajícího případu (Case~1--5), z~něhož pak vychází volba modifikačního vzoru pro kvantované transformační koeficienty~\cite{method_1A}.
+
+
+
+
+\begin{table}[htbp]
+  \centering
+    \caption{Pravdivostní tabulka případů propagace chyb a~odpovídající množiny chráněných pixelů pro blok $N \times N$ (upraveno a~přeloženo z~\cite{method_1A}).}
+  \label{tab:error_propagation_cases}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lllll}
+  \hline
+  Případ & Horizontální & Vertikální & Diagonální & Množina chráněných pixelů \\ \hline
+  Case 1 & True & False & True / False & $\{x_{N, j}\}_{j=1, \dots, N}$ \\
+  Case 2 & False & True & True / False & $\{x_{i, N}\}_{i=1, \dots, N}$ \\
+  Case 3 & False & False & True & $\{x_{N, N}\}$ \\
+  Case 4 & False & False & False & Žádný \\
+  Case 5 & True & True & True / False & $\{x_{N, j}\}_{j=1, \dots, N} \cup \{x_{i, N}\}_{i=1, \dots, N-1}$ \\ \hline
+  \end{tabular}%
+  }
+
+\end{table}
+
+
+
+
+\subsection{Interpredikce a~pohybové vektory (klíčové pro vybranou metodu M3c)}
+
+Zatímco intrapredikce eliminuje prostorovou redundanci uvnitř jednoho snímku, cílem interpredikce je eliminovat redundanci časovou -- tedy podobnost mezi po~sobě jdoucími snímky videa~\cite{8HEVC_overview}. HEVC rozlišuje tři typy snímků (\textit{slice})~\cite{8HEVC_overview}:
+
+\begin{itemize}
+
+\item I-slice, kde jsou všechny bloky kódovány výhradně pomocí intrapredikce.
+
+\item P-slice, kde lze vedle intrapredikce využít také interpredikci s~jedním pohybovým vektorem odkazujícím do~referenčního seznamu L0 (tzv.~unipredikce).
+
+\item B-slice, kde lze vedle intrapredikce i~unipredikce využít navíc bipredikci a~zkombinovat až dva pohybové vektory z~referenčních seznamů L0 a~L1.
+
+\end{itemize}
+
+
+
+Metoda M3c pracuje s~pohybovými vektory na~úrovni PU v~takto interkódovaných snímcích.
+
+
+
+
+
+\subsubsection{Dělení PU pro interpredikci}
+
+Interpredikce nabízí oproti intrapredikci širší množinu možností dělení CU na~PU. CU může zůstat jako jedna PU pokrývající celý blok, případně může být rozdělena na~dvě stejně velké obdélníkové PU v~horizontálním či vertikálním
+směru nebo na~čtyři menší PU. Standard HEVC dále podporuje asymetrické dělení AMP (\textit{asymmetric motion partitioning}), při němž jedna část bloku zaujímá větší plochu než druhá. Asymetrické dělení je povoleno pouze pro CU o~velikosti $16\times16$ vzorků nebo větší~\cite{8HEVC_overview,method_3A}.
+
+Každá interkódovaná PU může využívat jeden nebo dva pohybové vektory podle toho, zda je použita unipredikce, nebo bipredikce. S~pohybovými vektory jsou spojeny také indexy referenčních snímků, ze~kterých se predikce odvozuje~\cite{8HEVC_overview,method_3A}.
+
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{img/pu_partition_modes_inter.png}
+\caption{Osm možných dělení CU na~PU pro interpredikci -- čtyři symetrická a~čtyři asymetrická (AMP) (převzato z~\cite{method_3A}).}
+\label{fig:pu-partitions-inter}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{img/ctu_cu_pu_tree.png}
+\caption{Stromová reprezentace rekurzivního dělení CTU na~CU a~následně na~PU (převzato z~\cite{method_3A}).}
+\label{fig:ctu-cu-pu-tree}
+\end{figure}
+
+Všech osm dělení znázorňuje obrázek~\ref{fig:pu-partitions-inter}. Obrázek~\ref{fig:ctu-cu-pu-tree} pak ukazuje totéž v~kontextu celé CTU/CU hierarchie popsané výše (obrázek~\ref{fig:ctu-quadtree}), tentokrát až po~úroveň listových PU~\cite{method_3A}.
+
+
+
+
+\subsubsection{Proces odhadu pohybu (motion estimation)}
+
+Pro pochopení principu metody M3c i~obecných steganografických přístupů pracujících v~interpredikční doméně je nejprve nutné popsat proces samotného odhadu pohybu (\textit{motion estimation}).
+
+Kódovaný snímek se rozdělí na~nepřekrývající se bloky. Pro každý z~nich se v~referenčním snímku hledá nejpodobnější blok, a~to v~omezeném prohledávaném okolí. Posun mezi aktuálním blokem a~nalezeným blokem se nazývá pohybový vektor $d=(x,y)$~\cite{method_3A}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{img/motion_vector_principle_cz.png}
+\caption{Pohybový vektor jako posun mezi aktuálním blokem a~nejpodobnějším nalezeným blokem v~referenčním snímku (převzato z~\cite{method_3A}).}
+\label{fig:motion-vector}
+\end{figure}
+
+
+
+
+Tento princip znázorňuje obrázek~\ref{fig:motion-vector}. Vyhledávání nejlepší shody probíhá postupně: nejprve na~úrovni celých pixelů a~následně s~vyšší přesností na~úrovni poloviny a~čtvrtiny pixelu. Vzorky na~těchto zlomkových pozicích se v~referenčním snímku dopočítávají pomocí interpolačních filtrů, čímž vzniká výsledný predikční signál pro aktuální blok. Do~bitového toku se přitom neukládá celý nalezený pohybový vektor $d$, ale pouze jeho rozdíl $\Delta d$ vůči predikovanému vektoru $pd$ (samotný princip predikce AMVP je popsán v~následující podkapitole)~\cite{method_3A,8HEVC_overview}.
+
+
+Vyhledávání představuje pouze aproximaci -- nalezne nejlepší shodu v~omezeném prohledávaném prostoru, nikoli přesnou hodnotu. Díky tomu existuje u~výsledného pohybového vektoru určitá tolerance, kterou lze mírně pozměnit bez výrazného zhoršení predikce. Této vlastnosti využívají steganografické metody pracující s~parametry pohybu~\cite{method_3A}.
+
+
+
+Vyhledávání pohybu vyžaduje značné výpočetní náklady, proto HEVC šetří výpočetní čas pomocí tzv.~\textit{merge mode} (režimu slučování pohybových parametrů). PU se v~tomto režimu neodhaduje vyhledáváním, ale přebírá pohybovou informaci od~již zpracovaných sousedních PU. Takové PU tedy nemají vlastní, nezávisle odhadnutý MV (\textit{motion vector})~\cite{method_3A,8HEVC_overview}.
+
+
+
+
+\subsubsection{Odvození parametrů pohybu: merge mode vs.~AMVP}
+
+V~HEVC se pohybový vektor nepřenáší přímo v~celistvé podobě, ale odvozuje se pomocí predikce z~dříve zakódovaných bloků. K~reprezentaci pohybových parametrů slouží dva základní režimy~\cite{8HEVC_overview,method_3C}:
+
+\begin{itemize}
+
+
+\item \textbf{Merge mode:} Umožňuje kódovat pohyb bez nutnosti přenášet samotné hodnoty pohybových vektorů: predikční jednotka (PU) přebírá veškerou pohybovou informaci (pohybový vektor, referenční index i~typ predikce) přímo z~vytvořeného seznamu kandidátů od~prostorových či časových sousedů. Do~bitového toku se vysílá pouze index vybraného kandidáta v~tomto seznamu, takže se nepřenáší žádný rozdílový vektor ani další parametry pohybu~\cite{8HEVC_overview}.
+
+
+\item \textbf{AMVP (\textit{Advanced Motion Vector Prediction}, \textit{non-merge mode}):} Slouží jako alternativa k~režimu \textit{merge} v~případech, kdy je potřeba pohybový vektor kódovat s~odchylkou. Z~vytvořeného seznamu prediktorů se vybere nejlepší kandidát a~do~bitového toku se zapíše pouze jeho index (MVP index), referenční index a~rozdílový vektor (MVD, \textit{motion vector difference}). Samotný výsledný pohybový vektor se pak v~dekodéru rekonstruuje jako součet zvoleného predikovaného vektoru a~tohoto přeneseného rozdílu MVD~\cite{8HEVC_overview,method_3C}.
+
+\end{itemize}
+
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{img/amvp_spatial_candidates.png}
+\caption{Pozice prostorových kandidátů $a_0, a_1$ (levý sloupec) a~$b_0, b_1, b_2$ (horní řádek) použitých při konstrukci kandidátního seznamu AMVP i~\textit{merge mode} (převzato z~\cite{8HEVC_overview}).}
+\label{fig:amvp-candidates}
+\end{figure}
+
+
+
+
+
+Pro metodu M3c, která pracuje výhradně s~režimem AMVP, je klíčový způsob konstrukce kandidátního seznamu prediktorů. Tento seznam obsahuje vždy přesně dva kandidáty označené indexy 0 a~1~\cite{method_3C}.
+
+Při sestavování seznamu se nejprve hledají prostorové prediktory: první kandidát se vybírá z~levých sousedních bloků $\{a_0, a_1\}$ a~druhý z~horních sousedních bloků $\{b_0, b_1, b_2\}$ podle jejich dostupnosti (viz obrázek~\ref{fig:amvp-candidates}). Pokud se takto nepodaří získat dva různé prostorové kandidáty, prověří se a~doplní časový (temporální) kandidát. Není-li seznam plný ani poté, doplní se uměle nulovými pohybovými vektory tak, aby měl vždy přesně dva prvky~\cite{8HEVC_overview,method_3C}.
+
+Právě garantovaná délka seznamu o~dvou kandidátech -- kdy je zvolený index signalizován v~bitovém toku jediným bitem ($idx \in \{0, 1\}$) -- představuje základní princip, který využívá jak původní metoda SAMVP, tak její pokročilá adaptivní verze A-SAMVP~\cite{method_3C}.
+
+
+
+\subsubsection{Rekonstrukce MV a~MVD}
+
+Příklad struktury kandidátního seznamu AMVP se~dvěma odlišnými prediktory uvádí tabulka~\ref{tab:amvp-list-structure}. Při popisu následujících vztahů vycházím z~\cite{method_3C}.
+
+\begin{table}[htbp]
+\centering
+\caption{Příklad struktury kandidátního seznamu AMVP s~prediktory pro danou PU (upraveno z~\cite{method_3C}).}
+\label{tab:amvp-list-structure}
+\begin{tabular}{cc}
+\hline
+\multicolumn{2}{c}{\textbf{Kandidátní seznam}} \\ \hline
+\textbf{Index ($idx$)} & \textbf{Pohybový vektor kandidáta ($\mathbf{mv}$)} \\ \hline
+0 & $\mathbf{mv}_0 = (6, 7)$ \\
+1 & $\mathbf{mv}_1 = (5, 5)$ \\ \hline
+\end{tabular}
+
+\end{table}
+
+Na~straně dekodéru se výsledný pohybový vektor $\mathbf{mv}$ rekonstruuje na~základě přijatého indexu prediktoru a~příslušného rozdílového vektoru $\mathbf{mvd}$:
+\[
+\mathbf{mv} =
+\begin{cases}
+\mathbf{mv}_0 + \mathbf{mvd}_0, & \text{pro } idx = 0, \\
+\mathbf{mv}_1 + \mathbf{mvd}_1, & \text{pro } idx = 1,
+\end{cases}
+\]
+kde $\mathbf{mv}_0$ a~$\mathbf{mv}_1$ představují vektory kandidátů z~AMVP a~$\mathbf{mvd}_0$, resp.~$\mathbf{mvd}_1$, jsou jim odpovídající přenesené rozdíly.
+
+
+
+
+Při standardním kódování vybírá kodér mezi $idx = 0$ a~$idx = 1$ primárně na~základě bitové ceny zakódování vektoru $\mathbf{mvd}$ (za~předpokladu, že oba kandidáti poskytují srovnatelnou kvalitu predikce). Samotný index prediktoru vyžaduje v~bitovém toku vždy pouze 1~bit; rozhodující měrou se tak na~celkovém objemu dat podílí právě kódování složek $\mathbf{mvd} = (dx, dy)$.
+
+
+
+Pro odhad bitové ceny pohybového vektoru v~rámci steganografické distorzní funkce metoda Liu et~al.~\cite{method_3C} používá zjednodušený model založený na~Exp-Golombově kódu nultého řádu, který je HEVC kodérem využíván při výpočtu rate-distortion nákladů. Převod celočíselné hodnoty odchylky $V \in \{dx, dy\}$ na~kódové slovo a~následný výpočet celkového počtu bitů $\mathrm{Bits}(\mathbf{mvd})$ jsou dány vztahy:
+
+
+\[
+\mathrm{CodeNum}_V = \begin{cases} 2V - 1, & V > 0, \\ -2V, & V \le 0, \end{cases}
+\]
+\[
+\mathrm{Bits}(\mathbf{mvd}) = 2\lfloor \log_2(\mathrm{CodeNum}_{dx} + 1)\rfloor + 2\lfloor \log_2(\mathrm{CodeNum}_{dy} + 1)\rfloor + 2.
+\]
+
+
+ 
+Znalost tohoto výpočtu je zásadní pro určení, který z~kandidátů je z~hlediska přenosu úspornější, protože lokální optimalita se v~HEVC měří právě počtem kódovaných bitů. Změna indexu prediktoru doprovázená úpravou rozdílu MVD totiž může změnit počet bitů potřebných pro zakódování, což vede k~narušení lokální optimality. Tyto anomálie v~bitovém toku jsou hlavním statistickým rysem, na~který cílí steganalýza, a~právě k~minimalizaci tohoto narušení navrhuje metoda M3c svou distorzní funkci.
+
+
+
+
+\subsection{Transformace a~kvantizace v~HEVC}
+
+
+
+
+Reziduum po predikci (ať už intra, nebo inter) se nepřenáší přímo, ale prochází ještě dvěma kroky, které redukují jeho zbývající redundanci: transformací a~kvantizací. Lineární prostorová transformace nejprve převede tento reziduální signál na transformační koeficienty. Kvantizace pak tyto koeficienty s~ohledem na požadovanou kvalitu či datový tok zaokrouhlí, což je jediný krok v~celém řetězci HEVC, který je skutečně ztrátový. Transformace i~kvantizace probíhají blokově po~jednotlivých TU získaných ze~stromu RQT popsaného dříve~\cite{8HEVC_overview}.
+
+
+HEVC k~transformaci používá dva typy celočíselných transformací:
+
+\begin{itemize}
+\item \textbf{Celočíselná DCT} (\textit{Discrete Cosine Transform}) -- aplikuje se na~bloky TU o~rozměrech $8\times8$, $16\times16$ a~$32\times32$ vzorků a~rovněž na~jasové (\textit{luma}) bloky $4\times4$ u~interpredikce a~na~všechny chrominanční (\textit{chroma}) bloky téže velikosti. Prvky těchto transformačních matic jsou odvozeny aproximací škálovaných bázových funkcí DCT~\cite{8HEVC_overview}.
+
+\item \textbf{Celočíselná DST} (\textit{Discrete Sine Transform}) -- využívá se výhradně pro bloky $4\times4$ jasového rezidua vzniklé z~intrapredikce, s~pevnou transformační maticí:
+\[
+S_f = \begin{pmatrix} 
+A & B & C & D \\ 
+C & C & 0 & -C \\ 
+D & -A & -C & B \\ 
+B & -D & C & -A 
+\end{pmatrix},
+\]
+kde $A = 29$, $B = 55$, $C = 74$ a~$D = 84$ představují pevné celočíselné konstanty definované standardem HEVC~\cite{8HEVC_overview}. Tato celočíselná transformace odvozená z~DST~\cite{8HEVC_overview,method_1A} lépe vystihuje statistické vlastnosti reziduálního signálu u~hranic intrapredikovaných bloků a~přináší přibližně 1\,\% úsporu datového toku oproti použití DCT~\cite{8HEVC_overview}.
+\end{itemize}
+
+
+
+
+
+Toto rozlišení mezi DCT a~DST je zásadní také pro metodu M1, která využívá odlišné modifikační vzory koeficientů pro bloky $4\times4$ zpracovávané pomocí DST a~pro bloky $8\times8$ a~větší zpracovávané pomocí DCT.
+
+
+
+
+
+Kvantizace probíhá jako uniformní rekonstrukční kvantizace (URQ, \textit{uniform reconstruction quantization}), řízená parametrem QP (\textit{quantization parameter}). QP nabývá hodnot 0--51, přičemž každé zvýšení o~6 zdvojnásobí krok kvantizace~\cite{8HEVC_overview} -- vyšší QP tedy znamená hrubší kvantizaci, menší datový tok a~nižší kvalitu, nižší QP naopak jemnější kvantizaci a~vyšší kvalitu. Tento parametr je pro diplomovou práci důležitý i~proto, že přímo ovlivňuje chování všech tří vybraných metod: při vyšším QP volí kodér častěji větší CU/PU/TU a~QP zároveň určuje hodnotu Lagrangeova multiplikátoru $\lambda$ v~optimalizaci rychlosti a~zkreslení (viz následující podkapitola)~\cite{method_1A}.
+
+
+
+
+\subsection{Entropické kódování (CABAC) a~RDO}
+\label{sec:cabac_rdo}
+
+V~typickém kodéru HEVC jsou po predikci, transformaci a~kvantizaci přenášeny kvantované transformační koeficienty společně s~predikčními informacemi. HEVC přitom specifikuje jedinou entropickou metodu: kontextově adaptivní binární aritmetické kódování CABAC (\textit{Context-Adaptive Binary Arithmetic Coding})~\cite{8HEVC_overview}.
+
+V~HEVC je účinnost CABAC svázána s~volbou kontextových modelů syntaktických prvků. Kontexty jsou u~vybraných prvků odvozovány z~prostorově sousedních informací a~v~návrhu HEVC je současně rozsáhle využíván i~režim \textit{bypass} kodéru CABAC. Tato prediktivní syntaxe je dobře patrná na~kódování intrapredikčních módů (IPM): HEVC využívá tři nejpravděpodobnější módy (MPM) odvozené ze~sousedních bloků; pokud aktuální mód patří do~MPM, přenáší se pouze index MPM, jinak se přenáší 5bitový kód pevné délky~\cite{8HEVC_overview}.
+
+
+
+
+\subsubsection{Optimalizace rychlosti a~zkreslení}
+
+
+
+V~HEVC je volba kódovacích režimů řízena optimalizací rychlosti a~zkreslení (\textit{Rate-Distortion Optimization}, RDO), která vyvažuje zkreslení rekonstrukce a~bitovou náročnost kódování. U~intrakódování se pro kandidátní predikční módy vyhodnocuje RD cena reziduálního signálu, vybírá se mód s~minimální RD cenou a~tentýž princip se promítá i~do~volby výsledné blokové hierarchie. V~praktické implementaci to znamená, že kodér preferuje taková rozhodnutí, která poskytují výhodnější kompromis mezi bitovou náročností a~zkreslením~\cite{method_1A,method_3C}.
+
+Poměr mezi složkou zkreslení a~bitovou složkou je ve~vybrané IPM metodě navázán na~QP, přičemž QP je v~HEVC základním parametrem kvantizace~\cite{method_2A,8HEVC_overview}. Tento princip je zásadní i~pro steganografii v~HEVC, protože zásahy narušující původní RDO vedou k~nárůstu datového toku a~mohou být využity pro detekci~\cite{method_2A,method_3C}.
+
+
+
+\subsubsection{Důsledky pro steganografické metody v~HEVC}
+
+Z~dostupných prací vyplývá, že návrh steganografických metod v~HEVC je úzce navázán na~bitové náklady a~lokální optimalitu kódovacích parametrů.
+
+\begin{itemize}
+%new
+	\item \textbf{Volba nosných prvků podle vizuálního dopadu:} Vybraná metoda M1 (DCT/DST) zapisuje data výhradně do~nenulových koeficientů, protože modifikace bloků s~výhradně nulovými koeficienty vede ke~zhoršení vjemové kvality~\cite{method_1A}.
+
+	\item \textbf{Analytický odhad bitové ceny vkládání:} Adaptivní metody nehodnotí zásahy pouze podle vizuálního dopadu, ale i~podle změny počtu kódovaných bitů:
+  \begin{itemize}
+		\item \textbf{Metoda M2a (IPM):} Přímo kvantifikuje vliv změny intrapredikčního módu na~okolní jednotky a~vzájemné ovlivňování sousedních bloků omezuje jejich rozdělením do~tří izolovaných kanálů~\cite{method_2A}.
+
+		\item \textbf{Metoda M3c (A-SAMVP):} Kódovací cenu úpravy určuje jako rozdíl bitových nároků obou kandidátů v~seznamu AMVP, přičemž počet bitů pro složky MVD počítá pomocí Exp-Golombova kódování nultého řádu~\cite{method_3C}.
+  \end{itemize}
+
+
+  \item \textbf{Lokální optimalita a~detekovatelnost:} Literatura ukazuje, že narušení lokální optimality představuje pro steganalytické detektory výraznou statistickou stopu. Zhang et~al.~\cite{zhang2016_lo} uvádějí, že řada metod založených na~pohybových vektorech lokální optimalitu neudrží a~je zranitelná vůči steganalýze typu AoSO/SPOM. U~IPM steganografie v~HEVC je navíc prokázáno, že neuvážené zásahy do~módů narušují proces RDO, což činí video zranitelným vůči detektoru IPMC~\cite{method_2A}. U~A-SAMVP je dále ukázáno, že sekvenční vkládání bez vhodné distorzní funkce zvyšuje datový tok kvůli porušení optimálního kódování; proto je použita adaptivní penalizace změn s~vyšším bitovým dopadem~\cite{method_3C}.
+\end{itemize}
+
+
+
+
+\subsection{Referenční software HM (HEVC Test Model)}
+
+Součástí standardizačního procesu HEVC nebyl pouze vývoj samotné textové specifikace, ale také vytvoření oficiálního referenčního softwaru dostupného ve formě zdrojového kódu. Tento software představuje praktickou ukázku implementace kódování a~dekódování videosignálu podle normy HEVC. Během návrhu standardu sloužil tento referenční kód (označovaný jako HM -- \textit{HEVC Test Model}) jako výzkumný nástroj pro interní potřeby při standardizaci. Zároveň je koncipován tak, aby fungoval jako obecná platforma pro další akademický i~průmyslový výzkum a~jako výchozí základ pro komerční produkty~\cite{8HEVC_overview}.
+
+
+
+
+
+Zdrojové kódy i~jednotlivé verze softwaru HM jsou veřejně přístupné v~oficiálním úložišti na~platformě GitLab~\cite{hm_software}, přičemž podrobná dokumentace a~uživatelský manuál jsou součástí distribučního balíčku ve~složce \texttt{doc}. Jelikož je software primárně určen pro výzkumné účely, neobsahuje grafické uživatelské rozhraní. Sestavení probíhá přímo ze~zdrojových kódů pomocí nástrojů, jako jsou CMake nebo Make. Samotné aplikace se následně spouštějí z~příkazové řádky (CLI). Hlavními spustitelnými moduly jsou~\cite{hevc_hm_doc}:
+
+
+
+\begin{itemize}
+\item \texttt{TAppEncoder} -- slouží ke~kódování nekomprimovaných videosekvencí (typicky v~surovém formátu YUV $4{:}2{:}0$) do~výsledného komprimovaného bitového toku.
+
+\item \texttt{TAppDecoder} -- dekodér, který zpracovává kódovaný bitový tok a~rekonstruuje video zpět do~formátu YUV pro potřeby následné analýzy a~vizualizace.
+\end{itemize}
+
+
+
+Podrobnější rozbor relevantních částí referenčního softwaru využitých v~praktické části diplomové práce je uveden v~programátorské dokumentaci (kapitola~\ref{kap:program_doc}). 
+
+
+
+
+
+\section{Steganografické metody pro HEVC -- přehled a~klasifikace}
+
+Podle okamžiku vkládání se metody skrývání informace ve~videu dělí na~dvě skupiny. První vkládá data ještě \textit{před kompresí} a~pracuje s~pixely snímků v~\textit{prostorové doméně}. Tento přístup je implementačně jednoduchý, avšak skrytá zpráva je následným kódováním zpravidla poškozena nebo zcela zničena. Druhá skupina proto vkládá informaci až \textit{během kódování}, a~to úpravou mezivýsledků hybridního kodéru. Právě tento přístup, označovaný jako \textit{steganografie v~komprimované doméně}, je pro HEVC relevantní, protože video se v~reálných scénářích přenáší a~ukládá téměř vždy v~komprimované podobě~\cite{method_3A,method_3C}.
+
+
+Komprimovaná doména nepředstavuje jednolitý prostor, ale zahrnuje metody, které vkládají tajná data přímo během procesu kódování obrazu či videa nebo modifikací parametrů ve~strukturovaném bitovém toku. Využitím specifických vlastností kompresních standardů a~volbou vhodných pozic pro vložení lze cíleně upravovat mezivýsledky kódování. Jako nosné prvky se uplatňují například kvantované transformační koeficienty, kvantizační parametry, intrapredikční módy, módy dělení bloků či pohybové vektory. Současné standardy řad H.26x a~MPEG-x však dosahují vysokého kompresního poměru a~většinu redundance odstraňují, což vkládání dat v~komprimované podobě výrazně ztěžuje~\cite{method_3A,method_3C}.
+
+
+V~hybridním kodéru HEVC (obrázek~\ref{fig:hevc-encoder}) tak vzniká celá řada různých parametrů a~datových struktur, které nabízejí odlišné možnosti pro vložení tajné zprávy a~při modifikaci představují různé riziko vzniku vizuálního zkreslení. Taxonomii metod jsem proto v~této práci navázala přímo na~jednotlivé fáze kódování a~blokovou strukturu CTU/CU/PU/TU (obrázek~\ref{fig:stego-taxonomy}). 
+
+
+\begin{figure}[htbp]
+\centering
+\small
+\begin{tabular}{@{}l@{}}
+\textbf{Komprimovaná doména} \\
+\quad 1.\ Transformační doména (DCT/DST koeficienty) \\
+\quad 2.\ Intrapredikční doména \\
+\quad\quad 2a.\ Intra Prediction Modes (IPM) \\
+\quad\quad 2b.\ Struktury dělení CU/TU \\
+\quad 3.\ Interpredikční doména (Motion Vector Domain) \\
+\quad\quad 3a.\ Pohybové vektory (MV / MVD) \\
+\quad\quad 3b.\ Módy dělení PU \\
+\quad\quad 3c.\ Index prediktoru AMVP (MVP index) \\
+\quad 4.\ Hybridní a~vícedoménové metody (včetně DL/INN)
+\end{tabular}
+\caption{Taxonomie steganografických metod pro HEVC v~komprimované doméně,
+odvozená z~místa zásahu v~kódovacím řetězci.}
+\label{fig:stego-taxonomy}
+\end{figure}
+
+
+
+
+\subsection{Transformační doména (DCT/DST koeficienty)}
+
+
+
+Transformační koeficienty tvoří podstatnou část přenášeného bitového toku generovaného videokodérem, a~proto představují často využívaný prostor pro ukrývání dat~\cite{zhang_asbh2013}. V~komprimované doméně standardu HEVC se data vkládají modifikací kvantovaných transformačních koeficientů jasového rezidua na~úrovni transformačních jednotek (TU)~\cite{method_1A,dutta2016}. Zásahy do~transformační domény však s~sebou nesou úskalí: riziko vzniku vizuálních artefaktů (degradace PSNR) spolu s~nežádoucím nárůstem datového toku a~problém meziblokového šíření chyb (\textit{intra-frame error propagation}) uvnitř téhož snímku~\cite{method_1A,dutta2016}. Jelikož prostorová intrapredikce v~HEVC odvozuje predikční signál z~rekonstruovaných sousedních bloků, jakákoli nevhodná úprava koeficientů v~aktuálním bloku se může lavinovitě šířit do~dosud nezakódovaných sousedů a~dále i~v~čase do~navazujících interkódovaných snímků~\cite{method_1A}.
+
+
+
+
+Pro vyřešení tohoto problému představili Chang et~al.~\cite{method_1A} první algoritmus pro intrakódované snímky HEVC, který eliminuje šíření chyb v~rámci snímku. Tomuto algoritmu se věnuji podrobněji v~kapitole~\ref{kap:method_1A}.
+
+Na~zvýšení kompresní účinnosti se zaměřili Zhang et~al.~\cite{zhang_asbh2013} s~technikou ASBH (\textit{Additional Sign Bit Hiding}), která rozšiřuje standardní mechanismus MSBH (\textit{Multiple Sign Bits Hiding}, skrývání vícenásobných znaménkových bitů) z~úrovně skupin koeficientů (CG) na~úroveň transformačního bloku. Tato technika dělí kvantované koeficienty na~sudé a~liché podle pořadí skenování: dodatečné znaménko ukládá do~parity součtu sudého pole, zatímco liché pole koordinuje vztah s~MSBH. Jelikož se ušetřená znaménka nesignalizují v~bypass režimu CABAC, dochází k~prokazatelnému snížení výsledného datového toku.
+
+
+Odlišné využití představuje práce autorů Dutta a~Gupta~\cite{dutta2016}, kteří vkládají robustní vodoznak úpravou hodnot prvních dvou nenulových AC koeficientů v~intrakódovaných blocích $4\times4$. Výběrem vhodných bloků podle vlastností videa a~klíče dosahují vysoké odolnosti proti rekompresi, šumu i~filtraci bez viditelného poškození obrazu či výrazného nárůstu datového toku.
+
+
+Transformační doména tedy nabízí nízkou výpočetní náročnost díky přímé úpravě koeficientů v~bitovém toku. K~zachování kvality obrazu je však nutné buď cíleně omezovat zkreslení výběrem odolných nosných bloků~\cite{dutta2016}, nebo uplatnit vyrovnávací vzory, které zamezují šíření chyb přes prostorové predikční vazby HEVC~\cite{method_1A}.
+
+
+\subsection{Intrapredikční doména}
+
+Steganografické metody spadající do~intrapredikční domény standardu HEVC využívají vysokou prostorovou redundanci a~bohatou syntaxi intrakódování k~ukládání zpráv bez vlivu na~kvantizační zkreslení. Výzkum se zde rozvíjí ve~dvou hlavních směrech: první skupina metod modifikuje intrapredikční módy (IPM) jasových bloků, zatímco druhá využívá nově zavedené hierarchické dělení kódovacích (CU) a~transformačních (TU) jednotek. Stěžejním úkolem u~obou přístupů zůstává eliminace meziblokového šíření chyb a~nárůstu datového toku.
+
+
+\subsubsection{Intrapredikční módy (IPM)}
+
+IPM jsou bezeztrátově kódovány a~nepodléhají kvantizačnímu zkreslení, takže jejich úprava zpravidla nezpůsobuje viditelné artefakty~\cite{method_2A}. Nosným prvkem je volba jednoho z~35 intrapredikčních módů jasové PU: zpráva se mapuje na~predikční mód, případně na~rozdíl úhlu sousedních směrových módů, a~extrakce spočívá v~pouhém dekódování IPM z~bitového toku. Wang et~al.\ (2014)~\cite{wang2014_ipm} upravovali módy $4\times4$ jasových bloků podle mapování mezi statisticky nejlepším a~druhým nejlepším módem; navazující práce týchž autorů mapovala 33 směrových módů na~úhlové hodnoty a~vkládala bity podle tabulky úhlových rozdílů~\cite{wang2015_angle}. 
+
+Kapacita je však omezena tím, že IPM steganografie se typicky omezuje pouze na~intrakódované snímky (či intra PU), zatímco interkódované P- a~B-snímky, tvořící většinu skupiny snímků GOP (\textit{Group of Pictures}), zůstávají nevyužity~\cite{method_2A}. Současně prediktivní kódování přes MPM vytváří silnou závislost mezi sousedy: změna módu aktuální PU může sousedovi znemožnit úsporné kódování a~zvýšit datový tok o~několik bitů na~blok (tzv.~\textit{inter-PU embedding impact}). Wang et~al.\ (2018)~\cite{method_2A} proto rozdělili PU do~tří izolovaných kanálů, navrhli distorzní funkci zahrnující dopady na~aktuální i~sousední PU a~vkládání realizovali pomocí syndromového kódování STC (\textit{Syndrome-Trellis Codes}) tak, aby byla zachována RDO. Tuto metodu jsem zvolila jako dalšího zástupce k~implementaci.
+
+
+
+
+
+
+\subsubsection{Struktury dělení CU a~TU}
+
+HEVC nahradil pevný makroblok adaptivním quadtree dělením CTU na~CU a~dělením reziduálního quadtree na~TU. Data se skrývají vynucením určité velikosti kódovacího či transformačního bloku podle předem daného mapování, aniž by se nutně měnily koeficienty rezidua. Tew a~Wong~\cite{tew2014} jako jedni z~prvních manipulovali rozhodnutím o~velikosti kódovacího bloku (CB, \textit{coding block}) v~každé CTU a~kapacitu dále navýšili lichou a~sudou úpravou nenulových DCT koeficientů. Zhao et~al.~\cite{zhao2020_tu,zhao2021_tb} vkládali informaci adaptivní volbou velikosti TU a~ukázali, že při vhodném mapování stačí změnit dělení nanejvýš jednou, aby bylo vloženo více bitů; v~navazující práci současně aktualizovali rezidua tak, aby se omezila vkládací chyba. Zhang et~al.\ (2025)~\cite{zhang2025_cu} upozornili, že prostá změna struktury CU v~I-snímcích je detekovatelná, a~navrhli mapování nad více velikostmi CU spolu s~třístupňovou distorzní funkcí, která vkládá přednostně do~oblastí, kde se struktura po~rekompresi stejně mění.
+
+
+
+
+
+
+\subsection{Interpredikční doména}
+
+Interpredikce pracuje s~P- a~B-snímky, které v~typické GOP tvoří většinu dat, a~kapacita je proto vyšší než u~intra metod~\cite{method_3A,aly2011}. Mírná úprava pohybových parametrů nemusí rekonstruovaný obraz výrazně poškodit, hrozí však kumulace chyby a~narušení lokální optimality, na~něž cílí moderní steganalýza~\cite{zhang2016_lo}.
+
+\subsubsection{Pohybové vektory (MV/MVD)}
+
+
+Dřívější steganografické přístupy modifikovaly pohybové vektory na~základě jejich geometrických vlastností, jako je velikost či směr. Aly~\cite{aly2011} však ukázal, že samotná velikost vektoru přímo nesouvisí s~velikostí predikční chyby -- i~velký vektor může mít malou chybu a~naopak malý vektor chybu vysokou. Z~tohoto důvodu navrhl řídit výběr bloků přímo velikostí predikční chyby a~tajná data vkládat nahrazením nejméně významného bitu (\textit{Least Significant Bit}, LSB) v~obou složkách pohybového vektoru~\cite{aly2011}. Yang a~Li navrhli pro HEVC kódování v~prostoru pohybových vektorů: z~$N$ složek nejmenších PU v~CTU se změní nanejvýš jedna, čímž se do~$(2N{+}1)$-ární hodnoty vloží $\lfloor \log_2(2N+1) \rfloor$ bitů při vysoké vkládací účinnosti~\cite{method_3A}. S~nástupem steganalýzy se důraz přesunul k~bezpečnosti: Yao et~al.~\cite{yao2015} definovali distorzi jako nelineární kombinaci změny statistického rozdělení MV a~změny predikční chyby a~vkládání realizovali pomocí STC, zatímco Zhang et~al.\ (2016)~\cite{zhang2016_lo} vyžadovali, aby upravený vektor zůstal lokálně optimální, protože právě posun z~optima je rys, na~který útočí detektory typu AoSO.
+
+
+Tato podkategorie nabízí vysokou kapacitu díky velkému množství pohybových vektorů v~interkódovaných snímcích~\cite{method_3A}. Vizuální dopad změn je minimální, protože kodér případné odchylky v~pohybu automaticky vyrovná přepočítáním reziduálního signálu. Zásahy do~vektorů však narušují jejich lokální optimalitu a~zvyšují datový tok; tomuto jevu lze předcházet pečlivým vyhodnocením dopadu každé změny~\cite{yao2015,zhang2016_lo}.
+
+
+\subsubsection{Módy dělení PU}
+
+
+
+U~interpredikce nabízí HEVC osm dělení CU na~PU (čtyři symetrická a~čtyři asymetrická). Tato množina je omezená, a~proto se k~navýšení kapacity používají kódy, které jedné změně přiřadí více bitů. Liu et~al.~\cite{liu2022_pu} vybrali jako nosič módy menších CU $8\times8$ a~$16\times16$, zakódovali je diamantovým kódem a~navrhli tři úrovně vkládání s~různou kapacitou; současně nahradili smyčkový (\textit{in-loop}) filtr v~I-snímcích konvoluční sítí, aby kompenzovali pokles kvality a~nárůst datového toku způsobený úpravami v~P-snímcích. Vynucení jiné struktury bloků nutí kodér k~méně efektivní kompresi, což způsobuje postupné sčítání chyb napříč celou skupinou snímků (GOP). Jak shrnuje přehledová studie~\cite{yin2026}, novější metody tomuto problému předcházejí tak, že data ukládají až do~koncových snímků skupiny, nebo původní rozložení bloků zachovávají pomocí šetrnějšího mapování.
+
+Výhodou manipulace s~dělením bloků je stabilní vkládací kapacita i~při nízkých datových tocích, kdy je většina transformačních koeficientů kvantizací vynulována, jelikož dostupnost blokových struktur zůstává zachována~\cite{tew2014}. Vynucená změna optimálního dělení PU však vede k~méně přesné predikci, což zvyšuje energii reziduálního signálu a~způsobuje nárůst výsledného datového toku~\cite{liu2022_pu}. Tato podkategorie tak sice poskytuje kapacitu nezávislou na~přítomnosti frekvenčních koeficientů, ovšem za~cenu přímého zásahu do~geometrické struktury interpredikce.
+
+
+
+\subsubsection{Index prediktoru AMVP}
+
+AMVP signalizuje u~PU mimo režim \textit{merge} index vybraného z~dvojice prediktorů a~odpovídající MVD. Pokud se při změně indexu současně přepočítá MVD tak, aby součet prediktoru a~rozdílu zůstal stejný, rekonstruovaný pohybový vektor -- a~tedy i~predikční signál -- se nezmění~\cite{method_3C}. Hu et~al.\ tento prostor poprvé využili v~metodě SAMVP: vzniká tak \textit{non-degraded} vkládání, které uniká steganalýze založené na~změně kvality rekonstruovaných snímků. Navazující metoda M3c (A-SAMVP, Liu et~al.~\cite{method_3C}) nahradila sekvenční zápis zpráv adaptivním vkládáním, které zohledňuje bitové nároky upraveného MVD. Pomocí syndromových kódů STC tak zapisuje data přednostně tam, kde změna nejméně ovlivní celkovou délku kódu, čímž účinně předchází abnormálnímu nárůstu datového toku~\cite{method_3C}. Tuto adaptivní metodu jsem zvolila k~implementaci v~praktické části práce a~podrobněji ji, společně s~ostatními zvolenými metodami, popisuji v~následující kapitole. Li et~al.\ (2025)~\cite{li2025_mvp} ukázali, že pouhá změna indexu narušuje lokální optimalitu prediktoru v~kandidátním seznamu a~je detekovatelná příznakem MVPO; navrhli proto distorzní funkci, která při úpravě indexu i~MVD tuto optimalitu zachovává. Podkategorie těchto metod je specifická pro HEVC: nabízí nulové vizuální zkreslení a~dobrou bezpečnost při kontrole bitové ceny a~zachování lokální optimality, avšak za~cenu nižší kapacity než u~přímé modifikace MV.
+
+
+
+
+
+
+
+
+\subsection{Hybridní a~vícedoménové metody}
+Poslední kategorii navržené taxonomie tvoří \textit{vícedoménové} (multi-domain) a~\textit{hybridní přístupy}, které kombinují různé syntaktické prostory nebo integrují pokročilé modely hlubokého učení (\textit{Deep Learning}, DL) a~invertibilních neuronových sítí (\textit{Invertible Neural Networks}, INN). Tyto koncepty reagují na~zásadní omezení tradičních jednodoménových metod, které selhávají, pokud příjemce neobdrží neporušený bitový tok. Typickým příkladem jsou sociální platformy, které nahrané video běžně dekódují a~znovu kódují. Tímto procesem se syntaktické prvky i~samotné pixely pozmění a~zpráva vložená pouze do~jednoho místa v~bitovém toku se nenávratně ztratí~\cite{yin2026}.
+
+
+
+Příkladem řešení tohoto problému je hybridní metoda, kterou navrhli Yin et~al.~\cite{yin2026}. Autoři propojili frekvenční a~komprimovanou doménu: pomocí invertibilní neuronové sítě upravují vysokofrekvenční koeficienty jasového kanálu po~diskrétní vlnkové transformaci (se~zápisem změn přímo do~obrazu YUV) a~během následného kódování HEVC současně modifikují dělení CU u~bloků s~malým pohybem. Invertibilita použité sítě umožňuje přesnou extrakci informace z~rekonstruované prostorové domény, zatímco dělení CU poskytuje stabilní záložní kanál v~syntaxi bitového toku. Během rekomprese se přitom jako výrazně stabilnější ukazují vysokofrekvenční vlnkové koeficienty (reprezentující jemné detaily a~textury) než nízkofrekvenční složky. Tyto hybridní přístupy tak obětují část optimální kompresní efektivity jedné domény ve~prospěch robustnosti vůči rekompresi a~vyšší celkové kapacity tajné zprávy, a~to za~cenu vyšší výpočetní složitosti na~straně kodéru.
+
+
+
+\bigskip
+
+
+
+
+
+
+Z~uvedené klasifikace vyplývá, že žádná z~představených kategorií nenabízí univerzálně optimální řešení pro skrytou komunikaci v~HEVC. Každá doména představuje specifický kompromis mezi nosnou kapacitou, zachováním vizuální kvality a~dopadem na~kompresní efektivitu. 
+
+
+
+\section{Vybrané implementované metody}
+\label{kap:vybrane_metody}
+
+Na~základě poznatků z~předchozí taxonomie jsem zvolila pro praktickou část práce tři reprezentativní metody, které pokrývají tři zásadní a~funkčně odlišné části architektury HEVC:
+
+\begin{enumerate}
+
+\item \textbf{Metoda M1 -- DCT/DST (Chang et~al.~\cite{method_1A}):} reprezentant transformační domény, který vkládá data do~kvantovaných koeficientů DCT/DST intrakódovaných snímků a~využívá kompenzační vzory k~eliminaci chybové propagace.
+
+  \item \textbf{Metoda M2a -- IPM (Wang et~al.~\cite{method_2A}):} reprezentant intrapredikční domény, který zapisuje informaci do~intrapredikčních módů (IPM) a~pomocí konstrukce tří izolovaných kanálů a~STC kódování chrání MPM kontext sousedních bloků.
+  
+  \item \textbf{Metoda M3c -- A-SAMVP (Liu et~al.~\cite{method_3C}):} reprezentant interpredikční domény, který manipuluje s~indexem prediktoru v~kandidátním seznamu AMVP za~současného přepočtu MVD, čímž zajišťuje nedegradující vkládání beze změny výsledného pohybu.
+\end{enumerate}
+
+
+
+
+
+V~následujících podkapitolách se zaměřím na princip těchto tří metod tak, jak je navrhli původní autoři. Základní stavební prvky kodéru (bloková hierarchie, MPM mechanismus, pravidla chybové propagace či sestavení seznamu AMVP) jsou popsány v~kapitole~\ref{kap:hevc_standard}. Konkrétní softwarovou realizaci v~prostředí HM popisuji v~programátorské dokumentaci (kapitola~\ref{kap:program_doc}).
+
+
+
+
+
+
+
+\subsection{Metoda M1 -- Transformační doména (DCT/DST)}
+\label{kap:method_1A}
+
+Metoda M1 (Chang et~al.~\cite{method_1A}) vkládá tajnou zprávu přímo do~kvantovaných transformačních koeficientů (QDCT/QDST) jasové složky intrakódovaných snímků. Jejím hlavním přínosem je, že cíleně respektuje pravidla intrachybové propagace popsaná v~kapitole~\ref{kap:hevc_standard} (klasifikace Case~1--5, tabulka~\ref{tab:error_propagation_cases}) a~volí modifikační vzory tak, aby po~rekonstrukci zůstala množina chráněných pixelů daného případu beze změny. Metoda tak nezpůsobuje šíření chyb uvnitř snímku (\textit{error propagation-free}).
+
+\subsubsection{Nosný prvek}
+
+Nosným prvkem je parita vybraného nenulového kvantovaného koeficientu. Pro $4\times4$ bloky se pracuje s~maticí QDST koeficientů $X_{i,j}$, pro $8\times8$ bloky s~maticí QDCT koeficientů $Y_{i,j}$. Volba pozic, na~kterých se koeficienty smí měnit, závisí na~tom, do~kterého z~případů Case~1--5 (tabulka~\ref{tab:error_propagation_cases}) je aktuální PU zařazena -- tedy na~módech jejích sousedů, nikoli na~obsahu samotného bloku~\cite{method_1A}.
+
+\subsubsection{Modifikační vzory pro jednotlivé případy}
+
+Pro $4\times4$ QDST blok jsou definovány dvě sady trojic koeficientů~\cite{method_1A}:
+\begin{align}
+S_H = \Big\{ 
+    &(X_{0,0},\, X_{0,2},\, X_{0,3}), \nonumber \\
+    &(X_{1,0},\, X_{1,2},\, X_{1,3}), \nonumber \\
+    &(X_{2,0},\, X_{2,2},\, X_{2,3}), \nonumber \\
+    &(X_{3,0},\, X_{3,2},\, X_{3,3}) 
+\Big\}, \\[1em]
+S_V = \Big\{ 
+    &(X_{0,0},\, X_{2,0},\, X_{3,0}), \nonumber \\
+    &(X_{0,1},\, X_{2,1},\, X_{3,1}), \nonumber \\
+    &(X_{0,2},\, X_{2,2},\, X_{3,2}), \nonumber \\
+    &(X_{0,3},\, X_{2,3},\, X_{3,3}) 
+\Big\}. 
+\end{align}
+
+\begin{itemize}
+
+
+\item \textbf{Case~1} používá sadu $S_H$ (čtyři trojice, čtyři vložené bity). Trojice $(X_{0,0},$\allowbreak $ X_{0,2}, X_{0,3})$ je pozměněna na $(X_{0,0}+t, X_{0,2}-t, X_{0,3}+t)$, čímž zůstává pravý sloupec rekonstruovaného bloku (chráněná množina pro Case~1) beze změny.
+
+  
+\item \textbf{Case~2 a~Case~3} používají sadu $S_V$ se~vzorem $(+t,-t,+t)$ aplikovaným na~každou trojici $(X_{0,j},X_{2,j},X_{3,j})$ -- symetricky k~Case~1 je tentokrát zachován spodní řádek.
+
+  \item \textbf{Case~4} nechrání žádný pixel, proto lze nezávisle upravit každý z~šestnácti koeficientů $X_{i,j}$.
+
+  \item \textbf{Case~5} chrání současně pravý sloupec i~spodní řádek, proto se pro vložení jednoho bitu změní devět koeficientů $(X_{0,0},X_{0,2},X_{0,3}, X_{2,0},X_{2,2},X_{2,3},X_{3,0},\allowbreak X_{3,2},X_{3,3})$ vzorem, který ponechává beze změny jak poslední sloupec, tak poslední řádek rekonstruovaného rezidua.
+  
+\end{itemize}
+
+Pro $8\times8$ QDCT bloky je princip analogický, avšak pracuje s~dvojicemi místo trojic: Case~1 používá osm dvojic $(Y_{i,0},Y_{i,4})_{i=0,\dots,7}$ se~vzorem $(+t,-t)$, Case~2 a~Case~3 dvojice $(Y_{0,j},Y_{4,j})_{j=0,\dots,7}$ a~Case~5 čtveřici $(Y_{0,0},Y_{0,4},Y_{4,0},Y_{4,4})$. Ve~všech případech autoři matematicky ověřují (přes inverzní kvantizaci a~inverzní DCT/DST), že zvolený vzor perturbace zachovává nulovou hodnotu rozdílu právě na~pozicích chráněného sloupce či řádku definovaných v~tabulce~\ref{tab:error_propagation_cases}, takže sousední bloky použité jako reference pro intrapredikci nejsou zasaženy~\cite{method_1A}.
+
+\subsubsection{Vkládání a~extrakce}
+
+Vkládaný bit $h$ je vázán na~paritu prvního koeficientu $X_{i,j}$ v~každé trojici, dvojici či skupině. Koeficient se upraví pouze, pokud je nenulový; hodnota korekce $t$ se určí tak, aby výsledná parita odpovídala požadovanému bitu~\cite{method_1A}:
+
+
+\begin{equation}
+t =
+\begin{cases}
++1, & \begin{aligned}[t]
+      &\text{pokud } (X_{i,j}>0,\ h=1,\ X_{i,j}\text{ sudé}) \\
+      &\text{nebo } (X_{i,j}>0,\ h=0,\ X_{i,j}\text{ liché}),
+      \end{aligned} \\[2ex]
+-1, & \begin{aligned}[t]
+      &\text{pokud } (X_{i,j}<0,\ h=1,\ X_{i,j}\text{ sudé}) \\
+      &\text{nebo } (X_{i,j}<0,\ h=0,\ X_{i,j}\text{ liché}),
+      \end{aligned} \\[2ex]
+0,  & \begin{aligned}[t]
+      &\text{pokud } (X_{i,j}\neq 0,\ h=1,\ X_{i,j}\text{ liché}) \\
+      &\text{nebo } (X_{i,j}\neq 0,\ h=0,\ X_{i,j}\text{ sudé}).
+      \end{aligned}
+\end{cases}
+\end{equation}
+
+
+Zbývající dva (resp.~tři) koeficienty ve~skupině se dopočítají podle doprovodného znaménkového vzoru tak, aby zůstal zachován původní stav chráněných pixelů popsaný výše. Bloky se~všemi nulovými koeficienty se pro vkládání nepoužívají, jelikož by jejich úprava vedla k~viditelné degradaci vjemové kvality~\cite{method_1A}.
+
+
+Extrakce je symetrická operace: dekodér projde stejné pozice prvních koeficientů ve~stejném pořadí a~bit obnoví jako:
+
+\begin{equation}
+h = \begin{cases} 1, & \text{pokud } X'_{i,j} \text{ liché}, \\ 0, & \text{jinak.} \end{cases}
+\end{equation}
+
+
+
+Autoři navíc navrhují doplňkové schéma, které na~straně dekodéru po~extrakci bitu odhaduje původní (nemodifikovaný) blok z~několika kandidátních rekonstrukcí odvozených zpětným otočením perturbace. Kandidát je vybrán podle nákladové funkce, která u~Case~1--3 měří rozdíly mezi pixely na~hranici bloku (potenciálně zasaženými vkládáním) a~jejich nedotčenými sousedy v~témže bloku, a~u~Case~5 obdobně v~okolí jediného ovlivněného pixelu. Nahrazením dekódovaného bloku nalezeným kandidátem se zmírní degradace obrazové kvality způsobená vkládáním, aniž by se změnil již extrahovaný bit~\cite{method_1A}.
+
+
+
+\subsection{Metoda M2a -- Intrapredikční doména (IPM)}
+\label{kap:method_2A}
+
+
+
+Metoda M2a (Wang et~al.~\cite{method_2A}) vkládá zprávu do~volby intrapredikčního módu jasových predikčních jednotek v~intrakódovaných snímcích. Na~rozdíl od~metody M1 tedy nemodifikuje reziduum, ale bezeztrátově kódovanou syntaxi predikce, a~dále řeší dopad změny módu na~sousední bloky prostřednictvím mechanismu MPM popsaného v~kapitole~\ref{kap:hevc_standard}.
+
+
+\subsubsection{Nosný prvek}
+
+Nosným prvkem je samotný intrapredikční mód aktuální predikční jednotky, který je označen jako $m_l$, a~náleží do~množiny všech 35 dostupných predikčních módů $\mathcal{J} = \{0, 1, \dots, 34\}$ \cite{method_2A}. Vložení bitu se u~směrových módů $\mathrm{Angle}[k]$, $k \in \{2, \dots, 34\}$, realizuje jako volba mezi třemi možnými stavy: ponechat původní mód, nebo jej nahradit jedním z~jeho dvou sousedních úhlových módů $\mathrm{Angle}[k-1]$ a~$\mathrm{Angle}[k+1]$; pro~$k = 2$ a~$k = 34$ se jako sousedé použijí módy $\mathrm{Angle}[3]$ a~$\mathrm{Angle}[33]$. Modifikace tedy probíhá pouze v~okolí původního módu, což dle~analýzy v~\cite{method_2A} účinně omezuje vizuální dopad na~výsledný rekonstruovaný obraz.
+
+
+
+\subsubsection{Dopad vkládání}
+
+Jelikož se predikční mód aktuální PU využívá k~odvození kandidátů MPM pro sousední bloky (konkrétně pro pravého a~dolního souseda), může jeho změna při vkládání tajných dat připravit tyto navazující bloky o~možnost úsporné MPM signalizace. Sousední PU pak musí svůj intrapredikční mód zakódovat plným 5bitovým kódem, což vede k~navýšení datového toku o~3 až 4~bity~\cite{method_2A}.
+
+Tento jev autoři označují jako meziblokový vliv vkládání (\textit{inter-PU embedding impact}) a~v~distorzní funkci jej vyčíslují pomocí penalizace $\rho_{z,l}$. Pokud se predikční mód aktuální PU shoduje s~módem levého nebo horního souseda, je do~celkové distorze těchto sousedů připočtena penalizace vyjadřující počet dodatečných bitů potřebných pro přechod na~kódování mimo MPM. Tímto způsobem navržená distorze účinně odrazuje kodér od~takových steganografických úprav, které by neúměrně zhoršily kompresní efektivitu okolních bloků~\cite{method_2A}.
+
+
+\subsubsection{Izolované kanály}
+
+Aby se zabránilo vzájemnému ovlivňování a~kumulaci vlivů vkládání mezi sousedícími PU v~jednom STC pokrytí, jsou všechny PU ve~snímku rozděleny do~tří vzájemně nezávislých (izolovaných) kanálů označených jako kanál~1, 2 a~3. Pravidlo přiřazení do~těchto kanálů je navrženo tak, aby žádná PU nesdílela stejný kanál se~svým levým ani horním sousedem. Pokud je některý ze~sousedních bloků nedostupný (například na~okraji snímku nebo \textit{slice}), je formálně považován za~příslušníka pomocného nulového kanálu (kanál~0)~\cite{method_2A}.
+
+
+Aktuálně zpracovávaná PU se zařadí do~toho kanálu (1, 2 nebo~3), jehož index je odlišný od~indexů kanálů obou jejích sousedů. Pokud mají oba sousedé stejný index, přiřadí se aktuální PU do~kanálu s~nejnižším zbývajícím indexem. V~každém jednotlivém kanálu tak platí, že se žádné dva sousední bloky navzájem neovlivňují, což umožňuje považovat meziblokovou distorzi $\rho_{z,l}$ za~nezávislou a~provést steganografické vkládání pomocí STC v~každém kanálu samostatně~\cite{method_2A}.
+
+
+
+
+
+
+\subsubsection{Distorzní funkce a~vkládání pomocí STC}
+
+Celková distorzní funkce přiřazuje každé zvažované změně predikčního módu cenu, která vyjadřuje vhodnost dané PU pro zápis tajné informace. Aby steganografický zásah co nejméně narušil RDO a~steganografickou bezpečnost videa, definují autoři celkovou distorzi jako vážený součet tří složek~\cite{method_2A}:
+
+\begin{itemize}
+
+  \item \textbf{Vliv na~vizuální kvalitu (intra PU):} Hodnotí odchylku rekonstruovaného obrazového signálu po~změně módu vůči původnímu nekomprimovanému obrazu tak, aby byly upřednostněny změny s~minimálním vizuálním dopadem.
+  
+
+  
+  
+  \item \textbf{Vliv na~datový tok aktuální jednotky (intra PU):} Vyčísluje absolutní rozdíl mezi celkovým počtem bitů potřebných k~zakódování původní PU a~počtem bitů pro modifikovanou PU, přičemž tento celkový počet zahrnuje bity pro kódování predikčního módu i~kvantovaných transformačních koeficientů. Tato složka je ve~výsledné distorzi násobena váhovým faktorem určeným kvantizačním parametrem QP kodéru.
+
+
+
+  \item \textbf{Vliv na~sousední PU (inter PU):} Vyjadřuje nárůst datového toku v~sousedních blocích, ke~kterému dochází, pokud změna módu znemožní sousedům využít úspornou MPM predikci. Váhový parametr $\upsilon$ přitom určuje, jak přísně se v~celkové distorzi penalizují úpravy, které zvětšují datový tok okolních bloků.
+
+\end{itemize}
+
+
+Vlastní zápis tajné zprávy probíhá pomocí syndromového kódování STC (\textit{Syndrome-Trellis Codes})~\cite{STCCodes}. Principem STC je nalezení takového stegovektoru $\mathbf{y}$, který splňuje paritní rovnici $\mathbf{H}\mathbf{y} = \mathbf{m}$ pro zprávu $\mathbf{m}$ a~řídkou paritní kontrolní matici $\mathbf{H}$ složenou z~posunutých kopií malé submatice $\hat{\mathbf{H}}$, přičemž Viterbiho algoritmus nad mřížkovým grafem minimalizuje celkovou aditivní distorzi změn~\cite{STCCodes}. Tajná data se rozdělí do~tří částí a~každá část se vkládá do~jednoho ze~tří zkonstruovaných izolovaných kanálů nezávisle. V~daném kanálu algoritmus STC vybere takovou kombinaci úprav (ponechání původního IPM, posun o~$+1$ nebo posun o~$-1$), která splňuje syndromovou rovnici pro vkládanou část zprávy a~současně minimalizuje celkovou definovanou distorzi~\cite{method_2A,STCCodes}.
+
+
+
+
+
+Při extrakci příjemce po~běžném dekódování bitového toku získá všechny výsledné intrapredikční módy a~podle stejného algoritmu pro konstrukci izolovaných kanálů je roztřídí do~tří původních vrstev. Jednotlivé části tajné zprávy pak získá aplikací dekódovacího mechanismu STC přímo na~stegomódy v~jednotlivých kanálech~\cite{method_2A}.
+
+
+
+
+
+\subsection{Metoda M3c -- Interpredikční doména (A-SAMVP)}
+\label{kap:method_3C}
+
+Metoda M3c (A-SAMVP, Liu et~al.~\cite{method_3C}) vychází z~mechanismu AMVP představeného v~kapitole~\ref{kap:hevc_standard}. Rozšiřuje starší přístup SAMVP od~týchž autorů o~adaptivní vkládání řízené distorzní funkcí s~využitím syndromového kódování STC.
+
+\subsubsection{Nosný prvek: index kandidáta AMVP}
+
+
+
+Nosičem tajné informace je hodnota indexu zvoleného pohybového vektoru v~kandidátním seznamu AMVP dané predikční jednotky. V~tomto přístupu se index predikovaného vektoru a~odpovídající rozdílový vektor MVD upravují společně: pokud se přenášený index změní (například z~hodnoty 1 na~0), kodér současně přepočítá hodnotu MVD tak, aby součet prediktoru a~rozdílového vektoru zůstal stejný~\cite{method_3C}.
+
+
+Protože jsou index i~MVD synchronizovány, dekodér zrekonstruuje přesně týž pohybový vektor jako v~původním kódování, takže dekódovaný obraz ani jeho kvalita nejsou vkládáním dotčeny. Na~rozdíl od~dosavadních metod prostorové i~komprimované domény, které modifikací pixelů či kódovacích parametrů vnášejí zkreslení do~predikovaného bloku nebo rezidua, představuje tento přístup nedegradující steganografii bez poklesu vizuální kvality~\cite{method_3C}.
+
+
+
+
+\subsubsection{Distorzní funkce}
+
+Původní metoda SAMVP vkládala data sekvenčním způsobem a~nebrala v~úvahu vliv změny indexu na~kódovací optimalitu. Následné narušení optimálního kódování vedlo k~abnormalitám v~bitovém toku, což usnadňovalo detekci pomocí steganalytických nástrojů. A-SAMVP proto celý proces vkládání formuluje jako minimalizaci aditivní distorzní funkce~\cite{method_3C}.
+
+
+
+
+
+Při standardním kódování má vybraný kandidát minimalizovat celkovou RD cenu (kompromis mezi datovým tokem a~zkreslením), přičemž člen vyjadřující predikční zkreslení závisí výhradně na~hodnotě rekonstruovaného pohybového vektoru. Jelikož navržené schéma zaručuje neměnnost tohoto vektoru, zůstává zkreslení predikovaného bloku nedotčeno a~výběr kandidáta závisí pouze na~počtu bitů spojených s~jeho zakódováním. Tento počet bitů tvoří jednak 1~bit pro signalizaci samotného binárního indexu, jednak bity pro zápis odchylky MVD, kterou kodér počítá pomocí Exp-Golombova kódování nultého řádu. Náklady na~změnu indexu u~dané PU jsou proto definovány jako rozdíl v~počtu zakódovaných bitů mezi oběma kandidáty ze~seznamu. Úpravy doprovázené výrazným nárůstem datového toku jsou tak penalizovány, zatímco syndromové kódy STC směrují zápis do~indexů s~minimálním dopadem na~datový tok, aby bylo narušení optimálního kódování co nejmenší~\cite{method_3C}.
+
+
+\subsubsection{Vkládání a~extrakce pomocí STC}
+
+Základní jednotkou pro vkládání zprávy při stanovené kapacitě je skupina snímků (GOP), v~níž se nejprve ze~všech PU využívajících AMVP extrahuje posloupnost původních indexů a~pomocí kandidátních seznamů se pro každý z~nich určí distorze plynoucí z~případné změny. Následně se pomocí syndromových kódů STC vyhledá v~množině posloupností reprezentujících vkládanou zprávu optimální posloupnost stegoindexů, která vede k~minimální celkové distorzi. Pro každý pozměněný index se nakonec upraví odpovídající hodnota MVD, aby byl zaručen vznik identického pohybového vektoru~\cite{method_3C}.
+
+
+Při extrakci příjemce po~entropickém dekódování získá posloupnost indexů ze~všech PU kódovaných v~režimu AMVP v~dané GOP. Tajná binární zpráva se z~této posloupnosti indexů extrahuje vynásobením sdílenou paritní kontrolní maticí STC~\cite{method_3C}.
+
+
+
+\section{Programátorská dokumentace}
+\label{kap:program_doc}
+
+V~této kapitole popisuji praktickou realizaci diplomové práce: způsob, jakým jsem tři vybrané steganografické metody začlenila do~referenčního kodéru HM, a~architekturu grafické nadstavby, která s~tímto kodérem pracuje. Teoretický princip metod je popsán v~předchozích kapitolách; zde se soustředím na~architekturu systému, uspořádání zdrojových souborů, odchylky implementace od~původních článků a~postup sestavení. Pro lepší pochopení algoritmů doporučuji nejprve prostudovat jejich teoretický popis.
+
+Všechny tři metody zasahují do~mezivýsledků hybridního kodéru, konkrétně do~kvantovaných koeficientů, intrapredikčního módu nebo indexu AMVP. Nelze je proto realizovat jako samostatný kód nad~hotovým bitovým tokem; musí být integrovány přímo do~kódovací smyčky HM. Referenční software je napsán v~jazyce C++\footnote{Standard ISO C++: \url{https://isocpp.org/}} a~ovládá se z~příkazové řádky. Tento způsob je pro jednotlivá měření dostačující, pro opakované experimenty však není pohodlný. Zvolila jsem proto dvouvrstvou architekturu.
+
+Spodní vrstvu tvoří modifikovaný referenční software HM. S~okolním prostředím komunikuje prostřednictvím přepínačů příkazové řádky: \texttt{-dh} volí metodu (hodnota~0 znamená referenční krycí video, tzv.~\textit{cover}, bez vkládání), \texttt{-pf} určuje soubor se~zprávou na~straně kodéru a~\texttt{-pof} soubor, do~něhož dekodér zapíše extrahovaná data. Horní vrstvou je aplikace v~jazyce Python, která ověří vstupy, sestaví příkaz, spustí proces a~zobrazí jeho výstup. Obě vrstvy jsou navzájem oddělené, takže případné selhání kodéru při nevhodně zadaných parametrech neukončí běh celé grafické aplikace. Upravený kodek HM zůstává plně funkční i~bez grafického rozhraní.
+
+\subsection{Použité knihovny}
+
+
+
+Na~straně HM jsem nepřidávala žádnou externí závislost, kterou by bylo nutné instalovat zvlášť. Jedinou knihovnou třetí strany je syndromový kodér STC z~Binghamton University~\cite{STCCodes}. Jeho zdrojové soubory jsou umístěny v~adresáři \texttt{third\_party/stc/} a~do~HM se překládají jako statická knihovna \texttt{TLibStc}. Načítání zprávy a~práce s~bitovým tokem zůstávají v~kódu HM.
+
+Řídicí nadstavba byla vyvíjena a~testována v~jazyce Python\footnote{Dokumentace jazyka Python~3: \url{https://docs.python.org/3/tutorial/index.html}} ve~verzi 3.10 a~novější. Grafické rozhraní jsem sestavila pomocí modulu \texttt{tkinter} včetně tematizovaného rozšíření \texttt{ttk}. Kódování i~dekódování spouštím na~pozadí prostřednictvím modulu \texttt{threading}, aby uživatelské rozhraní během běhu HM zůstávalo responzivní. Volání \texttt{TAppEncoder} a~\texttt{TAppDecoder} obstarává modul \texttt{subprocess}.
+
+
+Pro výpočet metrik v~souboru \texttt{metrics.py} používám knihovnu \textbf{NumPy} (načtení jasové složky ze~souboru YUV a~výpočet MSE i~PSNR) a~knihovnu \textbf{scikit-image} (výpočet SSIM na~jasové složce). Samotné grafické rozhraní bez výpočtu metrik si vystačí se~standardními knihovnami.
+
+\subsubsection{Standardní knihovny Pythonu}
+
+Dále využívám následující moduly ze~standardní knihovny:
+\begin{itemize}
+   \item \texttt{pathlib} -- skládání a~ověřování cest ke~spustitelným souborům, konfiguracím, vstupům a~výstupům,
+   
+    \item \texttt{subprocess} -- spuštění procesů HM, předání argumentů a~zachycení proudů \texttt{stdout} a~\texttt{stderr},
+    
+    \item \texttt{threading} -- spouštění kodéru a~dekodéru mimo hlavní smyčku okna, souběžné čtení proudů \texttt{stdout}/\texttt{stderr} a~obsluha zrušení výpočtu prostřednictvím \texttt{threading.Event},
+    
+    \item \texttt{time} -- periodická kontrola stavu běžícího procesu HM, reakce na~zrušení a~hlídání případného časového limitu běhu,
+       
+        
+    \item \texttt{re} -- kontrola celých čísel ve~vstupních polích, odhad rozlišení a~FPS z~názvu souboru YUV a~extrakce identifikátoru metody či časového razítka z~názvů výstupních souborů,
+    
+    \item \texttt{datetime} -- generování časového razítka v~názvech výstupních a~ukládaných souborů,
+    
+    \item \texttt{tempfile} a~\texttt{os} -- bezpečné vytváření a~zápis dočasných textových souborů pro přímo zadanou zprávu při kódování i~pro mezivýstup extrahované zprávy při dekódování,
+    
+    \item \texttt{shutil} -- zkopírování extrahované zprávy z~dočasného souboru do~cílového umístění vybraného uživatelem v~dialogu \uv{Uložit jako},
+    
+    \item \texttt{argparse} a~\texttt{sys} -- zpracování parametrů příkazové řádky a~řízení výstupu či návratových kódů ve~skriptu \texttt{metrics.py}.
+    
+\end{itemize}
+
+\subsection{Vývojové prostředí}
+Modifikovaný referenční software HM jsem vyvíjela v~prostředí \textbf{Visual Studio 2022}\footnote{Microsoft Visual Studio: \url{https://visualstudio.microsoft.com/}} na~64bitovém systému Windows. Řešení pro Visual Studio jsem z~distribuce HM nejprve vygenerovala nástrojem \textbf{CMake}\footnote{CMake: \url{https://cmake.org/}}, kterým se HM standardně sestavuje, a~projekt jsem následně překládala přímo ve~Visual Studiu. Ladila jsem v~konfiguraci \texttt{Debug}; po~ověření funkčnosti jsem projekt překládala v~konfiguraci \texttt{Release}, která je využita ve~finální verzi projektu. Grafickou nadstavbu v~jazyce Python jsem psala v~editoru \textbf{Visual Studio Code}\footnote{Visual Studio Code: \url{https://code.visualstudio.com/}}. 
+
+
+
+Při psaní tříd jsem se držela konvence pojmenování, kterou využívá samotný kodér. Atributy proto nesou předponu \texttt{m\_}, soukromé metody začínají písmenem \texttt{x} a~datové typy odpovídají definicím kodéru (\texttt{Bool}, \texttt{Int}, \texttt{UInt}, \texttt{TCoeff}). Komentáře u~přidaných tříd jsem psala česky.
+
+
+
+\begin{figure}[htbp]
+\begin{verbatim}
+hevc-steganography/
+    README.md
+    gui/
+        main.py
+        config.py
+        hm_runner.py
+        methods_info.py
+        metrics.py
+        requirements.txt
+        README.md
+        data/
+            videos/
+            payloads/
+            outputs/
+            origHM/ ... referenční krycí videa (cover)
+    HM-master/
+        bin/ ... TAppEncoder, TAppDecoder
+        cfg/ ... encoder_intra_main.cfg,
+                 encoder_lowdelay_P_main.cfg
+        source/Lib/TLibCommon/
+            DataHidingManager.*
+            DataHidingStrategy.*
+            Method1DCT_DST.*
+            Method2AIPM.*
+            Method2AIPM_SEI.*
+            Method3ASAMVP.*
+            Method3ASAMVP_SEI.*
+        source/Lib/TLibStc/
+            stc_hm_api.*
+    text/
+        ... zdrojový text diplomové práce
+    third_party/
+        stc/
+            ml_stc_src/ ... STC (Binghamton)
+\end{verbatim}
+\caption{Uspořádání zdrojových souborů projektu \texttt{hevc-steganography}.}
+\label{fig:app_structure}
+\end{figure}
+
+
+
+\subsection{Struktura aplikace}
+\label{sec:methods_impl}
+
+Kořen odevzdaného projektu nese název \texttt{hevc-steganography}. Na~nejvyšší úrovni jsou čtyři složky a~jeden soubor \texttt{README.md}. Účel tříd v~HM a~modulů nadstavby popisuji v~následujících podkapitolách. Úplný výčet odevzdaných souborů je v~příloze~\ref{sec:ObsahData}.
+
+\begin{itemize}
+\item \texttt{HM-master/} -- referenční software HM s~přidanými steganografickými třídami a~\texttt{TLibStc},
+\item \texttt{gui/} -- grafická nadstavba, konfigurace cest a~výpočet metrik,
+\item \texttt{third\_party/} -- zdrojové soubory kodéru STC,
+\item \texttt{text/} -- zdrojový text diplomové práce,
+\item \texttt{README.md} -- základní popis projektu a~návod ke~zprovoznění.
+\end{itemize}
+
+Orientaci ve~zdrojových souborech ukazuje obrázek~\ref{fig:app_structure}.
+
+
+
+Modul \texttt{config.py} odvodí kořen projektu a~z~něj sestaví potřebné cesty ke~spustitelným souborům i~k~podsložkám adresáře \texttt{data/} (\texttt{videos}, \texttt{payloads} a~\texttt{outputs}).
+
+\subsection{Rozšíření referenčního softwaru HM o~steganografické funkce}
+
+Abych se vyhnula duplicitnímu kódu a~oddělila steganografickou logiku od~kodeku, zavedla jsem dvě třídy: \texttt{DataHidingManager} a~\texttt{DataHidingStrategy}.
+
+
+
+Třída \texttt{DataHidingManager} je implementována jako singleton dostupný statickou metodou \texttt{getInstance()}. V~procesu existuje právě jedna instance se~sdíleným stavem, protože kodér k~ní přistupuje z~navzájem nepříbuzných modulů, které si mezi sebou nemohou předávat ukazatel na~společný kontext. Odpovídající instanci (\texttt{Method1DCT\_DST}, \texttt{Method2AIPM}, \texttt{Method3ASAMVP} nebo \texttt{NullDataHiding\-Strategy}) vytváří metoda \texttt{xCreateStrategy()}. Pro aktivní metody následně \texttt{initialize()} zavolá \texttt{configure} a~při úklidu v~\texttt{destroy()} se~nejprve zavolá \texttt{flushExtracted\-Data()}, než se~instance strategie uvolní přes \texttt{delete}.
+
+
+Abstraktní třída \texttt{DataHidingStrategy} definuje společné rozhraní. Výchozí implementace virtuálních metod jsou prázdné; konkrétní metoda přepisuje pouze ta volání, která skutečně potřebuje. Pro vypnutý režim (\texttt{-dh 0}) slouží \texttt{NullDataHidingStrategy} vracející identifikátor \texttt{0} s~prázdnými operacemi, takže běh bez vkládání odpovídá výchozímu chování kodéru.
+
+
+
+
+
+Většina volání z~HM jde přes toto rozhraní: kodek se nejprve zeptá metodou \texttt{isEnabled()} a~při kladné odpovědi zavolá aktivní strategii, aniž by znal konkrétní algoritmus. Výjimkou jsou místa, kde společné rozhraní nestačí. Druhý průchod snímku a~připojení pomocné SEI (\textit{Supplemental Enhancement Information}) zprávy musí řídit samotná smyčka kodéru v~\texttt{TEncGOP}, proto tam HM podle \texttt{-dh} ještě rozliší metody M2a a~M3c. Správce \texttt{DataHidingManager} se inicializuje ve~třídách \texttt{TAppEncTop} a~\texttt{TAppDecTop} z~hodnot, které analyzátor argumentů (\textit{parser}) načetl z~příkazové řádky. Přidání další metody znamená vytvoření nové třídy, doplnění identifikátoru, přidání větve v~\texttt{xCreateStrategy()} a~případně úpravu těchto specifických míst.
+
+
+
+
+
+\subsection{Implementace jednotlivých metod}
+
+V~následujících podkapitolách popisuji začlenění všech tří vybraných steganografických metod do~referenčního softwaru HM. Teoretický princip algoritmů jsem vysvětlila v~kapitole~\ref{kap:vybrane_metody}; zde se soustředím na~jejich softwarovou realizaci v~prostředí kodéru a~dekodéru.
+
+\subsubsection{Metoda M1 (DCT/DST)}
+\label{sec:method_m1_impl}
+
+Metoda M1 vychází z~práce Chang et~al.~\cite{method_1A} (kapitola~\ref{kap:method_1A}) a~je realizována třídou \texttt{Method1DCT\_DST}, kterou aktivuje přepínač \texttt{-dh 1}. Na~rozdíl od~metod M2a a~M3c nezasahuje do~rozhodovacího procesu optimalizace rychlosti a~zkreslení (RDO). Kodér nejprve dokončí standardní kódování snímku a~teprve poté provede úpravu kvantovaných transformačních koeficientů ve~výsledné struktuře CU a~TU. Vkládání proto nevyžaduje opakované provedení RDO ani druhý průchod snímkem.
+
+Zpracování řídí metoda \texttt{processPicture()}, která ověří, zda se jedná o~intrakódovaný snímek, a~následně projde jeho strukturu CTU. Nosičem jsou jasové transformační bloky o~velikosti $4\times 4$ (DST) a~$8\times 8$ (DCT), které obsahují alespoň jeden nenulový kvantovaný koeficient a~náleží do~příslušných intrakódovaných jednotek. Větší transformační bloky ani chrominanční složky se pro vkládání nevyužívají. Podle intrapredikčních módů sousedních bloků implementace určí příslušný případ propagace chyb (Case~1--5) a~provede vkládání prostřednictvím metody \texttt{embedData()}, respektive extrakci metodou \texttt{extractData()}. Parita se při extrakci čte z~prvního koeficientu každé skupiny, zatímco ostatní koeficienty tvoří kompenzační vzor. Úprava koeficientů probíhá po~dokončení RDO a~před entropickým zápisem výsledných koeficientů do~bitového toku. Kontrolní soubor \texttt{rec\_dh*.yuv} proto odpovídá rekonstrukci před provedením steganografických úprav, zatímco jejich obrazový dopad se projeví až ve~výstupu dekodéru (\texttt{rec\_decoded\_dh*}).
+
+Oproti původnímu článku zavádím v~implementaci praktickou úpravu formou 32bitové hlavičky délky:
+\begin{itemize}
+    \item \textbf{32bitová hlavička délky:} Před datové bity zprávy se vkládá 32bitová hlavička udávající její délku v~bajtech. Tato informace umožňuje dekodéru určit konec zprávy a~zabránit čtení paritních bitů z~dalších nosných bloků. Kodér načítá zprávu v~metodě \texttt{configure()} a~postupně zpracovává její bity. Dekodér nejprve rekonstruuje hlavičku a~poté extrahuje pouze počet bajtů odpovídající délce zprávy.
+    
+    \end{itemize}
+Autoři v~\cite{method_1A} navrhují po~extrakci bitů dodatečnou korekci obrazu u~bloků DST $4\times 4$, která odhadne podobu bloku před vkládáním a~sníží vizuální zkreslení bez narušení extrahovaných bitů. Tato korekce je implementována v~metodě \texttt{improveQuality()}.
+
+    
+
+
+\subsubsection{Metoda M2a (IPM)}
+\label{sec:method_m2_impl}
+
+Metoda M2a vychází z~návrhu Wang et~al.~\cite{method_2A} (kapitola~\ref{kap:method_2A}) a~je implementována třídou \texttt{Method2AIPM} pod přepínačem \texttt{-dh 2}. Metoda pracuje výhradně v~intrakódovaných snímcích a~tajnou informaci vkládá do~intrapredikčních módů (IPM) jasových predikčních jednotek. U~směrových módů v~rozsahu 2 až 34 implementace uvažuje tři možné stavy: zachování původního módu, nebo jeho posun o~$+1$, případně $-1$. Dostupnost změněných módů závisí na~jejich platnosti a~dostupnosti příslušných cen z~RDO; módy Planar a~DC se nemění.
+
+Protože změna predikčního módu může ovlivnit kontext MPM sousedních PU a~způsobit odchylky v~rozhodování kodéru, využívá metoda dvouprůchodové kódování intrakódovaného snímku (metoda \texttt{requiresIntraFrameTwoPass()}), jehož cílem je zachovat při vkládání původní blokovou strukturu:
+
+\begin{enumerate}
+
+    \item \textbf{První průchod (záznam původních módů a~struktury):} Během prvního průchodu kodér zaznamená původní (\textit{cover}) módy a~strukturu dělení CU a~PU, která se následně uloží jako podklad pro její zachování při opakovaném kódování snímku.
+    \item \textbf{Druhý průchod (analýza, výpočet STC a~vkládání):} Ve druhém průchodu se nejprve zachová zaznamenaná struktura bloků a~během RDO se shromáždí ceny dostupných kandidátních módů. Následně se sestaví tři izolované kanály (metoda \texttt{xConstructIsolatedChannels()}) tak, aby žádná PU zařazená do~těchto kanálů nesdílela kanál se~svým levým ani horním sousedem. PU, které nelze do~některého ze~tří kanálů zařadit, připadnou do~pomocného kanálu~0 a~vkládání se neúčastní. Na~základě zaznamenaných cen se vypočítají distorze a~dostupná kapacita kanálů, načež se pro každý ze~tří kanálů samostatně spustí dvouvrstvé kódování STC. Ve vlastní vkládací fázi druhého průchodu se poté zachová původní struktura bloků pomocí \texttt{queryLockedCuSplit()} a~\texttt{queryLockedPartSize()} a~vybrané stegomódy se vynutí prostřednictvím \texttt{onIntraModeEvaluated()}.
+
+
+
+
+\end{enumerate}
+
+Oproti metodám M1 a~M3c nepoužívá tato implementace 32bitovou hlavičku s délkou -- do~STC vstupují přímo datové bity zprávy. Informace potřebné pro extrakci ukládá kodér do~pomocné zprávy SEI (třída \texttt{Method2AIPM\_SEI}), která obsahuje počty vložených bitů $m_k$ v~jednotlivých kanálech a~údaj o~počtu bitů v~druhé vrstvě STC. Původní módy se do~SEI nezapisují: dekodér po~obvyklém dekódování snímku rekonstruuje ze~stegomódů stejné tři izolované kanály a~pomocí údajů o~počtech bitů uložených v~SEI provede extrakci zprávy pomocí STC.
+
+
+
+
+\subsubsection{Metoda M3c (A-SAMVP)}
+\label{sec:method_m3_impl}
+
+Metoda M3c vychází z~práce Liu et~al.~\cite{method_3C} (kapitola~\ref{kap:method_3C}) a~je implementována třídou \texttt{Method3ASAMVP} pod přepínačem \texttt{-dh 3}. Nosičem jsou indexy kandidátů AMVP u~interpredikčních jednotek, které nepoužívají režim \textit{merge}. Do~vkládání jsou zahrnuty pouze jednotky s~platným referenčním indexem a~alespoň dvěma dostupnými kandidáty AMVP. Sloty se evidují samostatně pro každý aktivní referenční seznam (L0 a~L1). Při změně indexu implementace přepočítá odpovídající rozdílový vektor MVD s~ohledem na~cílový pohybový vektor uložený při prvním průchodu.
+
+Metoda vyžaduje dvouprůchodové zpracování celé skupiny snímků GOP (řízené metodou \texttt{requiresGopTwoPass()}). Zápis snímků do~bitového toku je během prvního průchodu odložen, dokud není dokončeno zpracování celé GOP:
+\begin{enumerate}
+    \item \textbf{První průchod (sběr slotů a~výpočet STC):} Snímky GOP se nejprve zakódují standardním postupem. Z~výsledné struktury CU se následně uloží zámky dělení bloků, predikčních režimů a~parametrů interpredikčních jednotek. Současně se z~finální struktury snímků získají dostupné AMVP sloty včetně původních indexů, kandidátních pohybových vektorů a~údajů potřebných pro výpočet jejich distorzních nákladů. Po~dokončení celé GOP se sloty seřadí podle globálního klíče, který zahrnuje pořadí snímku (POC), adresu PU a~referenční seznam. Nad takto uspořádanou posloupností se následně spustí binární kódování STC. Počet vkládaných bitů v~jedné GOP je omezen minimem z~kapacity STC a~hodnoty $\lfloor 0{,}2n \rfloor$, kde $n$ označuje počet dostupných slotů.
+
+    \item \textbf{Druhý průchod (aplikace stegoindexů):} Snímky se znovu zakódují s~využitím zámků vytvořených v~prvním průchodu. Při rozhodování o~pohybovém vektoru metoda \texttt{onMotionVectorDecided()} vyhledá příslušný slot a~v~případě změněného indexu nastaví stegoindex a~přepočítá MVD podle aktuálního kandidáta AMVP. Cílový pohybový vektor přitom vychází z~hodnoty zaznamenané při prvním průchodu.
+\end{enumerate}
+
+Oproti původnímu článku obsahuje implementace několik úprav pro zajištění synchronizace kodéru a~dekodéru:
+\begin{itemize}
+    \item \textbf{Hlavička délky a~SEI:} Před datové bity zprávy se vkládá 32bitová hlavička udávající její délku v~bajtech, zapisovaná od~nejvýznamnějšího bitu. Pomocná zpráva SEI (\texttt{Method3ASAMVP\_SEI}) navíc obsahuje počet bitů vložených v~dané GOP a~seřazený seznam globálních klíčů použitých slotů. Dekodér tak může sestavit posloupnost slotů ve~stejném pořadí jako kodér a~z~údaje v~SEI zjistit délku syndromu, který má extrahovat.
+
+    \item \textbf{Omezení kapacity a~neúplná zpráva:} Počet bitů vkládaných do~jedné GOP je omezen také parametrem $\alpha=0{,}2$ a~maximální kapacitou binárního STC. Pokud zbývající část zprávy nedosahuje původně vypočtené délky syndromu, implementace se pokusí využít pouze bezpečně dostupnou kapacitu. Při extrakci se nejprve ověří dostupnost 32bitové hlavičky a~poté se zapíše počet datových bitů odpovídající deklarované délce zprávy. Pokud se nepodaří získat celý payload, dekodér zapíše dostupný prefix a~vypíše varování; případný neúplný poslední bajt doplní nulovými bity. Pokud sekvence končí neúplnou GOP, kodér její zbývající snímky zpracuje bez vkládání.
+
+    \item \textbf{Synchronizace struktury a~pořadí slotů:} Druhý průchod využívá uložené zámky struktury CU, interpredikčních jednotek a~intrapredikčních režimů, aby se při opakovaném kódování zachovala struktura vytvořená v~prvním průchodu. Dekodér naopak nejprve shromáždí dostupné sloty z~dekódovaných snímků a~následně je sestaví podle klíčů uložených v~SEI. Pokud některý z~požadovaných klíčů nenalezne, vypíše varování a~extrakci dané GOP neprovede.
+\end{itemize}
+
+
+\subsubsection{Srovnání implementací}
+Všechny tři implementované metody využívají v~prostředí HM společnou architekturu tvořenou třídami \texttt{DataHidingManager} a~\texttt{DataHidingStrategy}, které zajišťují jednotné rozhraní pro aktivaci steganografických metod a~jejich začlenění do~kódovacího a~dekódovacího procesu. Jednotlivé přístupy se však liší místem zásahu do~kódovacího řetězce, rozsahem zpracovávaných dat a~požadavky na~opakované zpracování snímků.
+
+Z~hlediska výpočetní náročnosti a~organizace kódování je nejméně invazivní metoda M1, která upravuje kvantované transformační koeficienty až po~dokončení standardního kódování snímku. Nevyžaduje proto opakované provádění RDO ani druhý průchod snímkem. Metody M2a a~M3c naproti tomu vyžadují opakované kódování, protože potřebují nejprve získat původní strukturu bloků a~příslušné parametry nosných jednotek a~teprve následně při dalším průchodu uplatnit vybrané steganografické změny. Liší se přitom rozsahem tohoto zpracování: M2a pracuje na~úrovni jednotlivých intrakódovaných snímků, zatímco M3c zpracovává celé skupiny snímků GOP. Z~toho vyplývají také rozdílné požadavky na~konfiguraci kodéru. Metody M1 a~M2a jsou určeny pro konfiguraci \textit{all-intra}, zatímco M3c vyžaduje konfiguraci \textit{lowdelay~P} a~shodně nastavenou velikost GOP na~straně kodéru i~dekodéru. Volbu odpovídajícího konfiguračního souboru proto zajišťuje grafická nadstavba v~jazyce Python.
+
+Z~bezpečnostního hlediska je nutné rozlišovat mezi obrazovou nenápadností, kryptografickou ochranou zprávy a~steganografickou bezpečností, tedy odolností vůči odhalení samotné přítomnosti skryté komunikace. Pomocné zprávy SEI používané metodami M2a a~M3c obsahují identifikátory UUID, podle nichž lze přítomnost nestandardních metadat v~bitovém toku detekovat. Jejich použití proto představuje potenciální zdroj informace pro steganalytickou detekci. Implementace navíc nevyužívá tajný stegoklíč pro pseudonáhodný výběr a~neposkytuje kryptografické šifrování vložené zprávy. Absence šifrování sama o~sobě neznamená, že steganografická metoda nemůže být bezpečná, neboť šifrování a~skrývání existence komunikace řeší odlišné cíle. Implementované metody jsou v~této práci hodnoceny především z~hlediska jejich funkčnosti, efektivity a~vzájemných rozdílů. Jejich vlastnosti ve~vztahu k~možným steganalytickým útokům, například cílené statistické či strukturální analýze, však nejsou předmětem podrobnějšího zkoumání. Výsledky proto slouží především k~porovnání praktických vlastností jednotlivých přístupů, nikoli k~posouzení jejich odolnosti vůči detekci.
+
+\subsection{Nadstavba v~jazyce Python}
+
+Řídicí nadstavba v~jazyce Python odděluje uživatelské rozhraní a~vyhodnocování experimentů od~samotného spouštění upraveného referenčního softwaru HM. Architektura nadstavby je rozdělena do~tří hlavních funkčních částí: sestavení a~řízení běhu kodéru (\texttt{hm\_runner.py}), výpočtu metrik (\texttt{metrics.py}) a~grafického uživatelského rozhraní (\texttt{main.py}), doplněných o~modul metadat a~popisů metod (\texttt{methods\_info.py}) a~konfiguraci cest (\texttt{config.py}).
+
+
+
+\subsubsection{Spouštění kodéru a~dekodéru (\texttt{hm\_runner.py})}
+
+Modul \texttt{hm\_runner.py} představuje jediné místo v~aplikaci, kde se sestavují a~spouštějí příkazy pro binární soubory \texttt{TAppEncoder} a~\texttt{TAppDecoder}. Zajišťuje samotné kódování i~dekódování a~navíc dokáže z~názvu vstupního souboru YUV odhadnout šířku, výšku a~snímkovou frekvenci videa. Pokud na~cestě definované v~modulu \texttt{config.py} chybí spustitelný soubor kodéru či dekodéru nebo neexistuje některý ze vstupních či konfiguračních souborů, modul běh nespustí a~předá chybové hlášení.
+
+
+Odhad rozměrů z~názvu souboru (například $352\times 288$ a~snímková frekvence) se nikdy nepředává přímo do~příkazové řádky, protože surový formát YUV neobsahuje hlavičku a~chybný odhad by vedl k~nesmyslnému výstupu. Odhadnuté hodnoty proto slouží pouze k~předvyplnění polí v~grafickém rozhraní a~do~HM se předávají výhradně parametry potvrzené uživatelem.
+
+\bigskip
+
+Při sestavování příkazů a~řízení běhu platí následující pravidla:
+\begin{itemize}
+     \item \textbf{Kódování:} Podle identifikátoru metody \texttt{-dh} modul automaticky vybere odpovídající konfigurační soubor (režim \textit{all-intra} pro M1 a~M2a, \textit{lowdelay~P} pro M3c) a~předá cestu k~videu, zprávě, rozměry obrazu, snímkovou frekvenci, počet snímků a~kvantizační parametr QP. Výstupní bitový tok i~rekonstruované video ukládá do~složky \texttt{data/outputs/} s~identifikátorem metody a~časovým razítkem v~názvu, aby se jednotlivé běhy nepřepisovaly.
+    \item \textbf{Specifika metody M3c:} Modul u~metody A-SAMVP automaticky přidá přepínače \texttt{--AMP=0} a~\texttt{--GOPSize=8}, který odpovídá výchozí konfiguraci \texttt{encoder\_lowdelay\_P\_main.cfg}.
+    \item \textbf{Dekódování:} Příkaz se skládá z~přepínačů \texttt{-b}, \texttt{-o}, \texttt{-dh} a~\texttt{-pof}; u~metody M3c se opět doplňuje \texttt{--GOPSize=8}.
+    \item \textbf{Řízení procesu:} Kodér i~dekodér běží jako samostatný proces se~souběžným zachycováním standardního i~chybového výstupu. Modul podporuje bezpečné předčasné zrušení výpočtu uživatelem.
+\end{itemize}
+
+
+\subsubsection{Výpočet hodnoticích metrik (\texttt{metrics.py})}
+
+Skript \texttt{metrics.py} zajišťuje párování výstupních souborů a~výpočet metrik z~příkazové řádky (uživatelské spuštění a~přepínače popisuje kapitola~\ref{kap:user_doc}). Při automatickém běhu vyhledá ve~složce \texttt{data/outputs/} nejnovější stegovideo, podle časového razítka v~názvu spáruje dekódované video (\texttt{rec\_decoded\_dh*}), extrahovanou zprávu i~referenční krycí video (\texttt{-dh 0}) a~dohledá k~nim odpovídající zdrojovou sekvenci YUV.
+
+
+
+
+Před výpočtem skript ověří shodu rozlišení, snímkové frekvence i~počtu snímků u~vyhodnocovaných souborů YUV~4:2:0. Metriky MSE, PSNR a~SSIM počítá na~jasové složce nad~skutečně dekódovaným výstupem (\texttt{PSNR\_dec}, \texttt{SSIM\_dec}); pokud dekódovaný výstup chybí, označí příslušnou metriku jako nedostupnou a~pokračuje ve~výpočtu zbývajících hodnot. Dále stanoví průměrný datový tok a~při dostupnosti referenčního krycího videa se~shodnou konfigurací a~QP určí relativní nárůst bitového toku BIR. Chybovost BER vyhodnocuje nad surovými bajty vkládané a~extrahované zprávy na~společném přeneseném prefixu skutečných datových bitů (volitelně s~parametrem \texttt{--extracted-bits} pro vyloučení nulového zarovnání případného neúplného posledního bajtu), takže omezení kapacity neoznačuje za bitové chyby. Podrobnější definice i~interpretace těchto metrik jsou uvedeny v~kapitole~\ref{kap:analyza}.
+
+\subsubsection{Grafické uživatelské rozhraní (\texttt{main.py})}
+
+Grafické rozhraní v~souboru \texttt{main.py} je postaveno nad knihovnou \texttt{tkinter} a~obsahuje čtyři obrazovky: úvodní nabídku, panel kódování, panel dekódování a~přehled informací o~metodách. Při spuštění aplikace automaticky založí pracovní složky v~\texttt{gui/data/} a~návrat do~nabídky tlačítkem \uv{Zpět} obnoví výchozí stav formuláře.
+
+Samotný proces HM se spouští na~pozadí ve~vedlejším vlákně, aby okno aplikace zůstávalo responzivní; během běhu se zablokují tlačítka \uv{Potvrdit} a~\uv{Zpět} a~výpočet lze kdykoli přerušit tlačítkem \uv{Zrušit}. Po~dokončení se výstup kodéru i~stav ovládacích prvků aktualizují v~hlavním vlákně. Aplikace rovněž zachycuje pokus o~uzavření okna během běžícího výpočtu a~nejprve bezpečně ukončí proces na~pozadí.
+
+Před spuštěním kódování i~dekódování rozhraní validuje zadané parametry (celočíselnost, povolené rozsahy a~sudost rozměrů obrazu pro YUV~4:2:0, u~metody A-SAMVP též upozornění, pokud počet snímků není násobkem pevné velikosti $\mathrm{GOP}=8$) i~velikost vstupních souborů; konkrétní uživatelské limity uvádí kapitola~\ref{kap:user_doc}. Zprávu zadanou přímo do~textového pole ukládá aplikace do~dočasného souboru ve~složce \texttt{gui/data/payloads/} a~po~skončení běhu jej automaticky smaže; obdobně při dekódování pracuje s~dočasným souborem ve~složce \texttt{gui/data/outputs/}, který po~zobrazení náhledu a~případném uložení uživatelem odstraní.
+ 
+
+\subsection{Sestavení a~ověření}
+
+Zprovoznění celého systému probíhá ve~dvou krocích: nejprve je nutné přeložit modifikovaný referenční software HM a~poté připravit prostředí pro grafickou nadstavbu v~jazyce Python.
+
+\begin{enumerate}
+
+    
+        \item \textbf{Referenční software HM:} Projekt obsahuje již přeložené spustitelné soubory \texttt{TAppEncoder.exe} a~\texttt{TAppDecoder.exe}, které lze použít bez nutnosti vlastního překladu. V~případě potřeby je lze přeložit ze~zdrojových kódů ve~složce \texttt{HM-master}. Řešení pro Visual Studio se nejprve vygeneruje nástrojem CMake, který je součástí Visual Studia~2022:
+\begin{verbatim}
+cd HM-master
+mkdir build
+cd build
+cmake .. -G "Visual Studio 17 2022" -A x64
+\end{verbatim}
+    Vygenerované řešení \texttt{build/HM.sln} se poté otevře ve~Visual Studiu a~projekty \texttt{TAppEncoder} a~\texttt{TAppDecoder} se přeloží s~cílovou platformou \texttt{x64} a~konfigurací \texttt{Release}. Při vlastním překladu je nutné zachovat umístění výsledných spustitelných souborů, které očekává grafická nadstavba.
+    
+    
+    
+    
+    
+    \item \textbf{Nastavení nadstavby v~jazyce Python:} Cesty k~sestaveným spustitelným souborům kodéru a~dekodéru, konfiguračním souborům i~pracovním složkám jsou definovány v~souboru \texttt{gui/config.py} a~odvozují se relativně od~umístění projektu. Při zachování původní adresářové struktury proto není nutné ručně nastavovat absolutní cesty. Pro spuštění aplikace v~terminálu vytvořte virtuální prostředí, nainstalujte požadované závislosti a~spusťte:
+\begin{verbatim}
+cd gui
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python main.py
+\end{verbatim}
+    Pracovní složky \texttt{data/videos}, \texttt{data/payloads} a~\texttt{data/outputs} si aplikace při prvním spuštění automaticky ověří či vytvoří.
+\end{enumerate}
+
+Funkčnost doporučuji ověřit krátkým testem: ze~složky \texttt{gui/data/videos/} vyberte připravenou videosekvenci ve~formátu YUV, připravte krátkou textovou zprávu a~v~grafickém rozhraní zvolte metodu DCT/DST, osm snímků a~$\mathrm{QP}=32$. Běh je úspěšný, pokud proces skončí s~nulovým návratovým kódem, ve~výstupní složce vzniknou soubory \texttt{.bin} a~\texttt{rec\_dh*.yuv} a~extrahovaný text se shoduje se~vloženou zprávou. Pokud selže samotné spuštění procesu, bývá příčinou nesprávná cesta v~\texttt{config.py}. Nenulový návratový kód HM v~panelu \uv{Výstup procesu} pak obvykle značí chybně zadané rozměry YUV nebo chybějící konfigurační soubor.
+
+
+\section{Uživatelská dokumentace}
+\label{kap:user_doc}
+
+Pro pohodlnější práci s~implementovanými metodami jsem vytvořila grafické uživatelské rozhraní, které umožňuje vkládat a~extrahovat tajné zprávy bez ručního sestavování příkazů pro referenční software HM. Tato kapitola je určena uživateli, který dokáže nainstalovat interpret jazyka Python a~pracovat se~soubory; znalost vnitřní architektury standardu HEVC není nutná. Podrobnosti o~překladu kodéru a~významu přepínačů příkazové řádky uvádí programátorská dokumentace (kapitola~\ref{kap:program_doc}).
+
+\subsection{Požadavky}
+
+Aplikaci jsem vyvíjela a~testovala na~64bitových operačních systémech Windows~10 a~Windows~11. K~provozu jsou potřeba následující součásti a~vstupní data:
+
+
+\begin{itemize}
+    \item Sestavené spustitelné soubory \texttt{TAppEncoder} a~\texttt{TAppDecoder} z~upraveného HM a~interpret Pythonu ve~verzi 3.10 nebo novější včetně knihovny \texttt{tkinter}, která je v~systému Windows součástí standardní instalace Pythonu.
+
+
+    \item Vstupem je surová videosekvence \texttt{.yuv} ve~formátu $4{:}2{:}0$ s~osmibitovou barevnou hloubkou. Jelikož tento formát neobsahuje hlavičku, nelze z~něj automaticky vyčíst rozlišení ani snímkovou frekvenci a~oba údaje musí uživatel potvrdit ručně. Tajná zpráva se zadává buď přímo do~textového pole, nebo jako soubor \texttt{.txt}. Výstupem kódování je komprimovaný bitový tok \texttt{.bin} a~rekonstruovaná sekvence \texttt{.yuv} uložená ve~složce \texttt{data/outputs/}.
+    
+\end{itemize}
+
+\subsection{Spuštění aplikace}
+
+Po~sestavení referenčního softwaru HM a~přípravě virtuálního prostředí Pythonu (viz kapitola~\ref{kap:program_doc}) stačí v~adresáři \texttt{gui/} aktivovat virtuální prostředí a~spustit grafickou nadstavbu:
+\begin{verbatim}
+cd gui
+.venv\Scripts\activate
+python main.py
+\end{verbatim}
+
+
+Po~spuštění se otevře hlavní nabídka (obrázek~\ref{fig:gui_main_window}) se~třemi volbami: \uv{Kódovat} pro vložení tajné zprávy, \uv{Dekódovat} pro její extrakci a~\uv{Informace o~metodách}, kde je uveden stručný přehled přístupů DCT/DST, IPM a~A-SAMVP. Při prvním startu aplikace automaticky založí pracovní složky pro testovací data, pokud dosud neexistují.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{img/main_menu.png}
+\caption{Hlavní okno grafického uživatelského rozhraní.}
+\label{fig:gui_main_window}
+\end{figure}
+
+\subsection{Kódování -- vložení zprávy}
+
+Panel kódování (obrázek~\ref{fig:gui_encode_panel}) obsahuje v~horní části výběr steganografické metody, tlačítko pro načtení souboru YUV, pole pro parametry videa (šířka, výška, snímková frekvence, počet snímků a~kvantizační parametr QP; výchozí hodnoty jsou $352\times 288$, $30$~FPS, $48$~snímků a~$\mathrm{QP}=32$) a~sekci pro zadání tajné zprávy. Ve~spodní části okna se nachází ukazatel průběhu, textové pole \uv{Výstup procesu} a~tlačítka \uv{Zpět}, \uv{Zrušit} a~\uv{Potvrdit}. Během výpočtu se zablokují tlačítka \uv{Potvrdit} a~\uv{Zpět} a~aktivuje se tlačítko \uv{Zrušit}; uživatelské rozhraní zůstává responzivní a~běh kodéru lze kdykoli přerušit. Návrat tlačítkem \uv{Zpět} vymaže log a~obnoví výchozí hodnoty formuláře.
+
+
+\bigskip
+\textbf{Postup pro vkládání zprávy:}
+\begin{enumerate}
+    \item V~úvodní nabídce zvolte možnost \uv{Kódovat}.
+    \item Vyberte požadovanou steganografickou metodu (DCT/DST, IPM nebo A-SAMVP).
+    \item Tlačítkem \uv{Vybrat video} načtěte soubor YUV a~zkontrolujte jeho šířku, výšku a~snímkovou frekvenci (předvyplněný odhad z~názvu souboru slouží pouze jako orientační nápověda; šířka i~výška musí být sudá čísla v~rozsahu 16--7680~pixelů).
+     \item Nastavte počet snímků a~kvantizační parametr QP v~rozsahu $0$--$51$ (nižší QP znamená vyšší obrazovou kvalitu i~větší datový tok). U~metody A-SAMVP se používá pevná velikost $\mathrm{GOP}=8$, proto je vhodné volit počet snímků jako násobek osmi (pokud tomu tak není, aplikace zobrazí upozornění s~možností akci zrušit nebo pokračovat).
+    \item Zvolte režim \uv{Zadat text} a~vepište tajnou zprávu přímo do~textového pole, nebo přepněte na~\uv{Nahrát .txt soubor} a~vyberte existující textový soubor (maximální velikost zprávy je $10\,\text{MB}$).
+    
+    \item Stiskněte tlačítko \uv{Potvrdit}. Běh kodéru signalizuje ukazatel průběhu. V~případě potřeby lze kódování kdykoli přerušit tlačítkem \uv{Zrušit}. Po~dokončení (či zrušení) se do~pole \uv{Výstup procesu} vypíše kompletní standardní i~chybový výstup kodéru HM a~zobrazí se dialog s~výsledkem.
+
+\end{enumerate}
+
+
+Po~kódování uloží aplikace výsledný bitový tok \texttt{stego\_output\_dh*.bin} a~rekonstruovanou sekvenci \texttt{rec\_dh*.yuv} do~složky \texttt{data/outputs/}. Názvy souborů obsahují identifikátor metody a~časové razítko, aby se jednotlivé běhy nepřepisovaly. Referenční krycí video (\textit{cover}) bez vkládání (\texttt{-dh 0}) se v~rozhraní jako samostatná metoda nenabízí a~v~případě potřeby se spouští z~příkazové řádky.
+
+
+
+
+Při volbě parametrů je třeba zohlednit vlastnosti jednotlivých přístupů: metody DCT/DST a~IPM kódují každý snímek jako intrakódovaný snímek, zatímco A-SAMVP využívá interpredikci (příslušný konfigurační soubor volí aplikace automaticky). 
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{img/kodovani.png}
+\caption{Panel kódování: výběr metody, videa, parametrů a~tajné zprávy.}
+\label{fig:gui_encode_panel}
+\end{figure}
+
+\subsection{Dekódování -- čtení zprávy}
+
+Panel dekódování (obrázek~\ref{fig:gui_decode_panel}) slouží k~extrakci skryté zprávy z~komprimovaného bitového toku a~obsahuje výběr metody, načtení souboru bitového toku (s~příponou \texttt{.bin}, \texttt{.hevc} či \texttt{.265}, maximální velikost $2\,\text{GB}$) a~zaškrtávací pole \uv{Uložit dekódovanou zprávu jako textový soubor}, které je ve~výchozím stavu aktivní. Stejně jako u~kódování lze probíhající běh dekodéru přerušit tlačítkem \uv{Zrušit} a~návrat tlačítkem \uv{Zpět} obnoví výchozí stav panelu.
+
+
+\bigskip
+
+\textbf{Postup pro dekódování zprávy:}
+\begin{enumerate}
+    \item V~úvodní nabídce zvolte možnost \uv{Dekódovat}.
+    
+    \item Vyberte stejnou steganografickou metodu, jaká byla použita při kódování.
+    
+	 \item Tlačítkem \uv{Vybrat stego-video} načtěte vygenerovaný komprimovaný bitový tok \texttt{.bin} (případně surový HEVC proud \texttt{.hevc} či \texttt{.265}, nikoli původní video YUV).
+
+    \item Ponechte zaškrtnutou volbu \uv{Uložit dekódovanou zprávu jako textový soubor}, pokud chcete extrahovaný text trvale uložit na~disk.
+    
+    \item Stiskněte tlačítko \uv{Potvrdit}. Po~dokončení dekódování se v~poli \uv{Výstup procesu} zobrazí výstup dekodéru i~náhled extrahované zprávy. Při zaškrtnuté volbě uložení se otevře dialog \uv{Uložit jako} pro výběr cílového souboru \texttt{.txt}. Pokud volbu zrušíte nebo dialog zavřete, zpráva se na~disk neuloží. Dekodér zároveň uloží dekódovanou sekvenci \texttt{rec\_decoded\_dh*.yuv} do~složky \texttt{data/outputs/}.
+    
+\end{enumerate}
+
+Pokud při dekódování není zvolena shodná metoda, nelze zprávu správně obnovit, přestože dekodér skončí bez chybového kódu.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{img/dekodovani.png}
+\caption{Panel dekódování pro extrakci skryté zprávy z~bitového toku.}
+\label{fig:gui_decode_panel}
+\end{figure}
+
+
+Pokud extrahovaný text neodpovídá vložené zprávě, ověřte shodu zvolené metody a~správnost vstupního souboru bitového toku (u~statických sekvencí s~dlouhou zprávou může dojít k~jejímu ořezu kvůli nedostatku slotů AMVP).
+
+
+\subsection{Metriky}
+
+Hodnoticí metriky \texttt{PSNR\_dec}, \texttt{SSIM\_dec}, \texttt{BER} a~relativní nárůst datového toku se počítají samostatným skriptem \texttt{metrics.py}, který se spouští z~příkazové řádky v~adresáři \texttt{gui/}. Skript umožňuje automatické vyhledání vstupních a~výstupních souborů v~příslušných složkách, přičemž při nejednoznačném výběru nebo nedostupnosti některých souborů může vyžadovat jejich zadání v~konzoli. Alternativně lze všechny potřebné soubory a~parametry zadat pomocí argumentů příkazové řádky. Mezi dostupné přepínače patří \texttt{--orig}, \texttt{--decoded-yuv}, \texttt{--bin}, \texttt{--cover}, \texttt{--payload}, \texttt{--extracted}, \texttt{--width}, \texttt{--height}, \texttt{--extracted-bits}, \texttt{--unknown-bit-count}, \texttt{--dh}, \texttt{--fps} a~\texttt{--frames}. Metriky PSNR a~SSIM se vyhodnocují nad jasovou složkou dekódovaného videa, BER vyjadřuje podíl chybných bitů v~porovnatelné části zprávy a~relativní nárůst datového toku se určuje porovnáním velikosti steganografického a~referenčního bitového toku. Kompletní přehled dostupných přepínačů a~jejich významu zobrazí příkaz \texttt{python metrics.py --help}.
+
+
+
+\section{Analýza steganografických metod}
+\label{kap:analyza}
+
+V~této kapitole se věnuji analýze implementovaných steganografických metod na~společné sadě videosekvencí. Cílem měření je ověřit chování algoritmů při vkládání i~následné extrakci a~vyhodnotit jejich dopad na~obrazovou kvalitu, datový tok a~spolehlivost přenosu skryté zprávy.
+
+Experimentální postup byl u~všech sekvencí shodný: nejprve jsem video zakódovala bez vkládání tajné zprávy (příznak \texttt{-dh~0}), čímž vzniklo referenční krycí video (\textit{cover}). Referenční krycí videa jsou součástí odevzdaného projektu ve~složce \texttt{gui/data/origHM/} a~slouží jako reference pro výpočet metrik dPSNR a~BIR. Poté jsem tutéž sekvenci zakódovala zvolenou metodou s~testovací zprávou, výsledný bitový tok dekódovala a~extrahovala vložená data. Metriky z~výstupních souborů vyhodnotil skript \texttt{metrics.py} a~naměřené hodnoty jsou shrnuty v~tabulkách níže.
+
+\subsection{Metodika testování}
+
+Pro zajištění srovnatelnosti výsledků jsem u~všech tří metod dodržela jednotné testovací podmínky:
+\begin{itemize}
+    \item \textbf{Tajná zpráva:} Všechny experimenty probíhaly se~stejným vstupním souborem \texttt{PanLodowegoOgorodu.txt} o~velikosti 1024~B, což odpovídá 8192~datovým bitům.
+     \item \textbf{Délka sekvencí a~kvantizace:} Zdrojové videosekvence jsem zkrátila na 50~snímků, do~kodéru i~do~výpočtu metrik však vstupuje prvních 48~snímků. Tato hodnota je násobkem velikosti skupiny snímků $\mathrm{GOP}=8$, což umožňuje konzistentní srovnání interpredikční metody M3c s~oběma přístupy pro intrakódované snímky. Kvantizační parametr byl ve~všech případech nastaven na~$\mathrm{QP}=32$.
+    \item \textbf{Konfigurace kodéru:} Metody M1 a~M2a pracují v~intrakódovaných snímcích, proto využívají konfiguraci \texttt{encoder\_intra\_main.cfg} (každý snímek je kódován jako I-slice) a~sdílejí společné intrakódované krycí video. Metoda M3c vyžaduje interpredikci se~seznamem kandidátů AMVP, proto běží v~konfiguraci \texttt{encoder\_lowdelay\_P\_main.cfg} s~$\mathrm{GOP}=8$ a~má vlastní referenční krycí video.
+\end{itemize}
+
+Ačkoli všechny tři metody testuji na~shodných videosekvencích, se~stejnou zprávou, stejným QP a~stejným počtem snímků, hodnoty PSNR a~datového toku mezi metodami pro intrakódované snímky a~metodou M3c přímo nesrovnávám. Jelikož profil \textit{lowdelay~P} dosahuje na~sekvencích výrazně nižšího datového toku než režim \textit{all-intra}, nejde o~vlastnost steganografického algoritmu, nýbrž o~odlišný způsob komprese.
+
+\subsection{Metriky hodnocení steganografických metod}
+
+Pro vyhodnocení implementovaných přístupů využívám čtyři standardní metriky: vizuální dopad vkládání sleduji na~jasové složce ($Y$) pomocí PSNR a~SSIM (přičemž pokles PSNR vůči referenčnímu krycímu videu označuji jako dPSNR), spolehlivost extrakce určuje chybovost BER a~dopad na~kompresní účinnost vyjadřuje relativní nárůst datového toku BIR.
+
+\subsubsection*{Vizuální kvalita jasové složky: PSNR a~SSIM}
+
+Zkreslení obrazu se vyhodnocuje na~jasovém kanálu ($Y$). Základem výpočtu je \textit{střední kvadratická chyba} (\textit{Mean Square Error}, MSE), která vyjadřuje průměrnou druhou mocninu rozdílu mezi původními vzorky $x_i$ a~rekonstruovanými stegovzorky $y_i$~\cite{Fridrich2010}:
+\begin{equation}
+\text{MSE} = \frac{1}{N} \sum_{i=1}^{N} (x_i - y_i)^2,
+\end{equation}
+kde $N$ je celkový počet pixelů. Z~hodnoty MSE se pak určí \textit{špičkový poměr signálu k~šumu} (\textit{Peak Signal-to-Noise Ratio}, PSNR)~\cite{Fridrich2010}:
+\begin{equation}
+\text{PSNR} = 10 \cdot \log_{10} \left( \frac{255^2}{\text{MSE}} \right) \quad \text{[dB]}.
+\end{equation}
+Vyšší hodnota PSNR odpovídá menší vizuální degradaci obrazu.
+
+Doplňkově se kvalita posuzuje pomocí \textit{indexu strukturální podobnosti} (\textit{Structural Similarity Index}, SSIM), který v~intervalu $\langle 0, 1 \rangle$ hodnotí zachování lokální struktury, jasu a~kontrastu~\cite{liu2019_survey}:
+\begin{equation}
+\text{SSIM}(x, y) = \frac{(2\mu_x\mu_y + C_1)(2\sigma_{xy} + C_2)}{(\mu_x^2 + \mu_y^2 + C_1)(\sigma_x^2 + \sigma_y^2 + C_2)},
+\end{equation}
+kde $\mu_x, \mu_y$ jsou střední hodnoty, $\sigma_x^2, \sigma_y^2$ rozptyly, $\sigma_{xy}$ kovariance a~$C_1, C_2$ stabilizační konstanty.
+
+\subsubsection*{Chybovost extrakce zprávy: BER}
+
+Spolehlivost přenosu charakterizuje \textit{bitová chybovost} (\textit{Bit Error Rate}, BER), definovaná jako relativní podíl nesprávně dekódovaných bitů mezi vloženou zprávou $b_i$ a~extrahovanou zprávou $\hat{b}_i$~\cite{liu2019_survey}:
+\begin{equation}
+\text{BER} = \frac{\sum_{i=1}^{L} |b_i - \hat{b}_i|}{L},
+\end{equation}
+kde $L$ je délka zprávy v~bitech. Pro bezeztrátovou extrakci platí $\text{BER} = 0$.
+
+\subsubsection*{Dopad na~kompresní účinnost: BIR}
+
+Steganografické zásahy zpravidla narušují optimalizaci rychlosti a~zkreslení (RDO), což vede ke~zvýšení velikosti komprimovaného souboru. Tento nárůst vyjadřuje \textit{relativní nárůst datového toku} (\textit{Bitrate Increase Ratio}, BIR)~\cite{method_2A}:
+\begin{equation}
+\text{BIR} = \frac{\text{BR}_{\text{stego}} - \text{BR}_{\text{orig}}}{\text{BR}_{\text{orig}}} \times 100\,\%,
+\end{equation}
+kde $\text{BR}_{\text{orig}}$ označuje datový tok původního krycího videa (\textit{cover}) a~$\text{BR}_{\text{stego}}$ datový tok stegovidea (\textit{stego}).
+
+\subsection{Testovací videosekvence}
+
+Pro experimentální srovnání jsem vybrala 12~standardních videosekvencí v~rozlišení CIF ($352\times 288$, 30~snímků/s) z~veřejného archivu Xiph Derf\footnote{Archiv je dostupný na~adrese \url{https://media.xiph.org/video/derf/}.}. Zdrojové soubory ve~formátu \texttt{.y4m} jsem pomocí nástroje FFmpeg převedla na~sekvence YUV~$4{:}2{:}0$. Do~kodéru HM i~do~následného výpočtu metrik vstupuje prvních 48~snímků.
+
+\subsubsection{Klasifikace podle dynamiky pohybu}
+
+Rozdělení testovacích sekvencí do~tří skupin podle dynamiky pohybu umožňuje lépe sledovat chování jednotlivých přístupů: zatímco metody M1 a~M2a pracují v~intrakódovaných snímcích, kapacita metody M3c závisí na~výskytu interpredikčních jednotek s~platným seznamem AMVP.
+
+
+
+Skupiny jsem sestavila na~základě průměrného jasového PSNR mezi po~sobě jdoucími snímky, vypočteného nástrojem FFmpeg. Vyšší hodnota znamená menší mezisnímkovou změnu, tedy statičtější scénu. Podle tohoto měření jsem videa rozdělila do~tří skupin po~čtyřech sekvencích. Zařazení hraničních sekvencí (\texttt{foreman}, \texttt{flower}) je orientační a~hranice mezi sousedními skupinami je proto přibližná. Zjištěné závislosti na~dynamice pohybu je třeba interpretovat s~touto výhradou:
+
+
+\begin{enumerate}
+    \item \textbf{Nízký pohyb:} \texttt{akiyo}, \texttt{container}, \texttt{hall\_monitor}, \texttt{news}.
+    \item \textbf{Střední pohyb:} \texttt{coastguard}, \texttt{mobile}, \texttt{flower}, \texttt{harbour}.
+    \item \textbf{Vysoký pohyb:} \texttt{foreman}, \texttt{bus}, \texttt{football}, \texttt{soccer}.
+\end{enumerate}
+
+\subsection{Krycí video bez vkládání}
+\label{kap:vysledky_cover}
+
+Výchozím bodem pro hodnocení zkreslení a~nárůstu datového toku je kódování bez vkládání tajných dat (\texttt{-dh~0}) při shodném QP, počtu snímků i~konfiguraci kodéru. Metody M1 a~M2a sdílejí společné krycí video v~konfiguraci \textit{all-intra}, zatímco metoda M3c využívá samostatné krycí video v~profilu \textit{lowdelay~P}.
+
+
+Tabulka~\ref{tab:cover} uvádí referenční hodnoty jasového PSNR, SSIM a~datového toku (BR) pro oba režimy. Jak je patrné, konfigurace \textit{lowdelay~P} dosahuje díky časové predikci výrazně nižšího datového toku než režim \textit{all-intra}.
+
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Referenční krycí video bez vkládání, $\mathrm{QP}=32$, 48~snímků. Sloupce \texttt{in} značí konfiguraci \textit{all-intra} (M1, M2a), sloupce \texttt{ld} profil \textit{lowdelay~P} (M3c). Hodnoty PSNR jsou uvedeny v~dB, SSIM v~intervalu $\langle 0, 1 \rangle$ a~datový tok (BR) v~kbit/s.}
+
+\label{tab:cover}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+Video & \shortstack{PSNR in\\{[dB]}} & SSIM in & \shortstack{BR in\\{[kbit/s]}} & \shortstack{PSNR ld\\{[dB]}} & SSIM ld & \shortstack{BR ld\\{[kbit/s]}} \\
+\hline
+\hline
+akiyo & 38,54 & 0,9594 & 683,4 & 37,72 & 0,9581 & 35,2 \\
+container & 34,96 & 0,9061 & 1431,1 & 34,03 & 0,8947 & 65,7 \\
+hall\_monitor & 36,71 & 0,9440 & 993,9 & 35,68 & 0,9413 & 58,3 \\
+news & 36,67 & 0,9527 & 1176,3 & 35,42 & 0,9480 & 78,4 \\
+coastguard & 33,28 & 0,9081 & 1705,5 & 29,76 & 0,8219 & 241,3 \\
+mobile & 32,68 & 0,9550 & 4102,5 & 29,60 & 0,9387 & 335,3 \\
+flower & 33,70 & 0,9659 & 3469,2 & 29,29 & 0,9452 & 355,6 \\
+harbour & 33,10 & 0,9549 & 2453,0 & 29,45 & 0,9051 & 315,2 \\
+foreman & 35,55 & 0,9175 & 912,1 & 33,88 & 0,9006 & 103,4 \\
+bus & 33,33 & 0,9266 & 2403,2 & 30,07 & 0,8903 & 339,8 \\
+football & 34,48 & 0,9260 & 1801,3 & 30,31 & 0,8557 & 550,6 \\
+soccer & 34,32 & 0,8808 & 1201,6 & 32,25 & 0,8548 & 190,7 \\
+\hline
+průměr & 34,78 & 0,9331 & 1861,0 & 32,29 & 0,9045 & 222,5 \\
+\hline
+\end{tabular}
+
+\end{table}
+
+\subsection{Výsledky -- metoda M1 (DCT/DST)}
+\label{kap:vysledky_m1}
+
+Metoda M1 zapisuje informaci do~parity kvantovaných koeficientů DCT/DST intrakódovaných snímků pomocí kompenzačních vzorů, které zachovávají chráněné hraniční pixely bloku~\cite{method_1A}. Konfigurace \texttt{encoder\_intra\_main.cfg} byla testována při~$\mathrm{QP}=32$, 48~snímcích a~zprávě o~délce 8192~bitů. Naměřené výsledky ukazuje tabulka~\ref{tab:m1_vysledky}.
+
+
+
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Metoda M1 (DCT/DST), konfigurace \textit{all-intra}, $\mathrm{QP}=32$, 48~snímků, zpráva 8192~bitů. Hodnoty PSNR a~SSIM jsou měřeny na~dekódovaném stegovideu vůči původnímu videu YUV, hodnoty dPSNR a~BIR vůči referenčnímu krycímu videu v~konfiguraci \textit{all-intra}.}
+\label{tab:m1_vysledky}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+Video & PSNR [dB] & SSIM & BER & BR [kbit/s] & dPSNR [dB] & BIR [\%] \\
+\hline
+\hline
+akiyo & 37,18 & 0,9563 & 0 & 735,8 & 1,369 & 7,68 \\
+container & 34,30 & 0,9050 & 0 & 1494,3 & 0,665 & 4,41 \\
+hall\_monitor & 36,01 & 0,9424 & 0 & 1047,5 & 0,696 & 5,39 \\
+news & 36,04 & 0,9507 & 0 & 1237,2 & 0,627 & 5,18 \\
+coastguard & 32,74 & 0,9069 & 0 & 1786,8 & 0,549 & 4,77 \\
+mobile & 31,73 & 0,9539 & 0 & 4227,4 & 0,948 & 3,04 \\
+flower & 32,30 & 0,9645 & 0 & 3574,7 & 1,399 & 3,04 \\
+harbour & 32,80 & 0,9540 & 0 & 2547,7 & 0,292 & 3,86 \\
+foreman & 33,62 & 0,9136 & 0 & 965,3 & 1,932 & 5,83 \\
+bus & 32,48 & 0,9247 & 0 & 2493,8 & 0,851 & 3,77 \\
+football & 33,91 & 0,9246 & 0 & 1880,9 & 0,571 & 4,42 \\
+soccer & 33,62 & 0,8784 & 0 & 1269,2 & 0,696 & 5,62 \\
+\hline
+průměr & 33,89 & 0,9313 & 0 & 1938,4 & 0,883 & 4,75 \\
+nízký pohyb & 35,88 & 0,9386 & 0 & 1128,7 & 0,839 & 5,67 \\
+střední pohyb & 32,39 & 0,9448 & 0 & 3034,1 & 0,797 & 3,68 \\
+vysoký pohyb & 33,41 & 0,9104 & 0 & 1652,3 & 1,012 & 4,91 \\
+\hline
+\end{tabular}
+
+\end{table}
+
+U~všech dvanácti testovaných sekvencí byla celá 8192bitová zpráva extrahována bez jediné chyby ($\text{BER} = 0$). Při vyhodnocení dekódovaného výstupu dochází vlivem modifikace kvantovaných koeficientů k~průměrnému poklesu obrazové kvality $\text{dPSNR} = 0{,}883$\,dB (v~rozsahu $0{,}292$--$1{,}932$\,dB) a~k~mírnému poklesu indexu SSIM z~průměrných $0{,}9331$ (krycí video) na~$0{,}9313$. Průměrný relativní nárůst datového toku činí $\text{BIR} = 4{,}75\,\%$.
+
+Nejvyšší nárůst datového toku vykazují méně texturované sekvence (\texttt{akiyo} $7{,}68\,\%$, \texttt{foreman} $5{,}83\,\%$), zatímco u~scén s~vyšší texturou je BIR nižší (\texttt{mobile} $3{,}04\,\%$, \texttt{flower} $3{,}04\,\%$). Tento jev souvisí s~povahou nosiče: u~chudšího predikčního rezidua představuje úprava několika nenulových koeficientů výraznější přírůstek datového toku. Průměrné hodnoty podle skupin pohybu ($5{,}67\,\%$ u~nízkého, $3{,}68\,\%$ u~středního a~$4{,}91\,\%$ u~vysokého pohybu) ukazují, že u~přístupů pro intrakódované snímky rozhoduje prostorová složitost obrazu, nikoli dynamika pohybu.
+
+
+\subsection{Výsledky -- metoda M2a (IPM)}
+\label{kap:vysledky_m2}
+
+Metoda M2a upravuje intrapredikční módy o~$\pm 1$ ve~třech izolovaných kanálech za~využití vícemodového syndromového kódování STC~\cite{method_2A}. Experiment proběhl nad stejným intrakódovaným krycím videem jako u~metody M1; naměřené hodnoty uvádí tabulka~\ref{tab:m2_vysledky}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Metoda M2a (IPM), konfigurace \textit{all-intra}, $\mathrm{QP}=32$, 48~snímků, zpráva 8192~bitů. Hodnoty PSNR a~SSIM jsou měřeny na~dekódovaném stegovideu vůči původnímu videu YUV, hodnoty dPSNR a~BIR vůči referenčnímu krycímu videu v~konfiguraci \textit{all-intra}.}
+\label{tab:m2_vysledky}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+Video & PSNR [dB] & SSIM & BER & BR [kbit/s] & dPSNR [dB] & BIR [\%] \\
+\hline
+\hline
+akiyo & 38,48 & 0,9590 & 0 & 716,5 & 0,065 & 4,86 \\
+container & 34,93 & 0,9058 & 0 & 1462,7 & 0,031 & 2,21 \\
+hall\_monitor & 36,66 & 0,9436 & 0 & 1030,2 & 0,045 & 3,65 \\
+news & 36,63 & 0,9523 & 0 & 1207,9 & 0,045 & 2,69 \\
+coastguard & 33,25 & 0,9075 & 0 & 1738,2 & 0,032 & 1,92 \\
+mobile & 32,66 & 0,9549 & 0 & 4132,2 & 0,017 & 0,72 \\
+flower & 33,67 & 0,9656 & 0 & 3499,4 & 0,032 & 0,87 \\
+harbour & 33,08 & 0,9548 & 0 & 2485,5 & 0,021 & 1,33 \\
+foreman & 35,52 & 0,9171 & 0 & 946,0 & 0,034 & 3,71 \\
+bus & 33,30 & 0,9262 & 0 & 2436,3 & 0,029 & 1,38 \\
+football & 34,41 & 0,9254 & 0 & 1835,0 & 0,068 & 1,87 \\
+soccer & 34,29 & 0,8804 & 0 & 1233,3 & 0,027 & 2,63 \\
+\hline
+průměr & 34,74 & 0,9327 & 0 & 1893,6 & 0,037 & 2,32 \\
+nízký pohyb & 36,68 & 0,9402 & 0 & 1104,3 & 0,046 & 3,35 \\
+střední pohyb & 33,17 & 0,9457 & 0 & 2963,8 & 0,025 & 1,21 \\
+vysoký pohyb & 34,38 & 0,9123 & 0 & 1612,6 & 0,040 & 2,40 \\
+\hline
+\end{tabular}
+
+\end{table}
+
+Změna predikčního módu vede u~metody M2a k~minimálnímu poklesu obrazové kvality: průměrné dPSNR činí pouze $0{,}037$\,dB (v~rozsahu $0{,}017$--$0{,}068$\,dB) a~index SSIM klesá v~průměru jen o~$0{,}0004$. Celá 8192bitová zpráva se ve~všech sekvencích bez problémů vešla do~nosných kanálů a~extrakce proběhla bezchybně ($\text{BER} = 0$). Průměrný nárůst datového toku dosáhl $2{,}32\,\%$, což je o~$2{,}43$ procentního bodu méně než u~metody M1.
+
+Nejvyšší relativní nárůst datového toku vykazuje statická sekvence \texttt{akiyo} ($\text{dPSNR} = 0{,}065$\,dB, $\text{BIR} = 4{,}86\,\%$), zatímco u~detailní sekvence \texttt{mobile} činí BIR pouhých $0{,}72\,\%$ ($\text{dPSNR} = 0{,}017$\,dB). 
+
+\subsection{Výsledky -- metoda M3c (A-SAMVP)}
+\label{kap:vysledky_m3}
+
+
+
+Metoda M3c zapisuje data do~indexu kandidáta AMVP za~současného přepočtu rozdílového vektoru MVD~\cite{method_3C}. Konfigurace \texttt{encoder\_lowdelay\_P\_main.cfg} byla testována při~$\mathrm{GOP}=8$, 48~snímcích a~plánované délce zprávy 8192~datových bitů, přičemž výsledky v~tabulce~\ref{tab:m3_vysledky} se vztahují ke~krycímu videu v~profilu \textit{lowdelay~P} z~tabulky~\ref{tab:cover}. Hodnota $\text{BER} = 0$ v~této tabulce vyjadřuje bitovou chybovost výhradně nad~skutečně přeneseným a~extrahovaným prefixem zprávy (bez započítávání nepřeneseného zbytku ani nulového zarovnání posledního neúplného bajtu); neznamená tedy přenos celých 8192~bitů, nýbrž bezchybné dekódování té části zprávy, kterou dostupná kapacita AMVP slotů umožnila vložit.
+
+
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Metoda M3c (A-SAMVP), konfigurace \textit{lowdelay~P}, $\mathrm{GOP}=8$, $\mathrm{QP}=32$, 48~snímků. Hodnoty PSNR a~SSIM jsou měřeny na~dekódovaném stegovideu vůči původnímu videu YUV, hodnoty dPSNR a~BIR vůči referenčnímu krycímu videu v~konfiguraci \textit{lowdelay~P} a~BER nad~skutečně přeneseným prefixem zprávy.}
+\label{tab:m3_vysledky}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+Video & PSNR [dB] & SSIM & BER & BR [kbit/s] & dPSNR [dB] & BIR [\%] \\
+\hline
+\hline
+akiyo & 36,84 & 0,9549 & 0 & 74,2 & 0,875 & 111,05 \\
+container & 32,03 & 0,8715 & 0 & 143,7 & 2,006 & 118,87 \\
+hall\_monitor & 34,56 & 0,9328 & 0 & 128,5 & 1,128 & 120,53 \\
+news & 33,06 & 0,9190 & 0 & 336,3 & 2,365 & 329,20 \\
+coastguard & 29,00 & 0,7895 & 0 & 343,1 & 0,761 & 42,15 \\
+mobile & 28,52 & 0,9246 & 0 & 814,1 & 1,077 & 142,80 \\
+flower & 27,51 & 0,9233 & 0 & 685,6 & 1,776 & 92,81 \\
+harbour & 28,34 & 0,8767 & 0 & 574,0 & 1,114 & 82,10 \\
+foreman & 32,67 & 0,8841 & 0 & 277,7 & 1,215 & 168,65 \\
+bus & 28,61 & 0,8519 & 0 & 757,2 & 1,460 & 122,87 \\
+football & 29,59 & 0,8238 & 0 & 1050,8 & 0,728 & 90,83 \\
+soccer & 31,13 & 0,8163 & 0 & 427,0 & 1,114 & 123,94 \\
+\hline
+průměr & 30,99 & 0,8807 & 0 & 467,7 & 1,302 & 128,82 \\
+nízký pohyb & 34,12 & 0,9196 & 0 & 170,7 & 1,593 & 169,91 \\
+střední pohyb & 28,34 & 0,8785 & 0 & 604,2 & 1,182 & 89,97 \\
+vysoký pohyb & 30,50 & 0,8440 & 0 & 628,2 & 1,129 & 126,57 \\
+\hline
+\end{tabular}
+
+\end{table}
+
+Protože nosičem jsou interpredikční PU mimo režim \textit{merge} s~platným seznamem dvou kandidátů AMVP, je u~testovaných sekvencí těchto slotů nedostatek a~při plánované délce 8192~datových bitů dochází k~částečnému přenosu (tabulka~\ref{tab:m3_payload}): dostupný prefix zprávy se však u~všech dvanácti videí extrahuje bez jediné bitové chyby ($\text{BER} = 0$). Průměrná délka skutečně extrahované datové části činila 939~bitů ($11{,}46\,\%$ plánované zprávy), přičemž kapacita se liší podle dynamiky pohybu ve~scéně: u~skupiny s~nízkým pohybem se v~průměru uložilo jen $173{,}5$~bitů ($2{,}12\,\%$), u~středního pohybu $1289{,}5$~bitů ($15{,}74\,\%$) a~u~vysokého pohybu $1354{,}0$~bitů ($16{,}53\,\%$). Omezení kapacity v~profilu \textit{lowdelay~P} souvisí nejen s~dynamikou pohybu, ale také s~konfigurací \texttt{encoder\_lowdelay\_P\_main.cfg}, která jednotlivým snímkům v~GOP přiřazuje nenulové posuny kvantizačního parametru (\texttt{QPoffset} v~rozmezí 1 až 5 nad základní $\mathrm{QP}=32$); vyšší efektivní kvantizace může vést k~častější volbě režimu \textit{merge} a~skip na~úkor aktivních slotů AMVP.
+
+\begin{table}[htbp]
+\centering
+\caption{Metoda M3c (A-SAMVP): plánovaná a~skutečně extrahovaná délka datové části zprávy (\textit{lowdelay~P}, $\mathrm{GOP}=8$, $\mathrm{QP}=32$, 48~snímků).}
+\label{tab:m3_payload}
+\begin{tabular}{|l|c|c|c|}
+\hline
+Video & Plán [bity] & Extrahováno [bity] & Podíl [\%] \\
+\hline
+\hline
+akiyo & 8192 & 130 & 1,59 \\
+container & 8192 & 117 & 1,43 \\
+hall\_monitor & 8192 & 138 & 1,68 \\
+news & 8192 & 309 & 3,77 \\
+coastguard & 8192 & 411 & 5,02 \\
+mobile & 8192 & 2131 & 26,01 \\
+flower & 8192 & 1497 & 18,27 \\
+harbour & 8192 & 1119 & 13,66 \\
+foreman & 8192 & 598 & 7,30 \\
+bus & 8192 & 1810 & 22,09 \\
+football & 8192 & 2041 & 24,91 \\
+soccer & 8192 & 967 & 11,80 \\
+\hline
+
+průměr & 8192 & 939 & 11,46 \\
+nízký pohyb & 8192 & 173,5 & 2,12 \\
+střední pohyb & 8192 & 1289,5 & 15,74 \\
+vysoký pohyb & 8192 & 1354,0 & 16,53 \\
+
+\hline
+\end{tabular}
+
+\end{table}
+
+
+
+Ačkoli teoretický model A-SAMVP zachovává rekonstruovaný pohybový vektor a~předpokládá nulový dopad na~obrazovou kvalitu~\cite{method_3C}, praktická implementace v~prostředí HM vykazuje průměrnou hodnotu dPSNR $1{,}302$\,dB a~relativní nárůst datového toku BIR $128{,}82\,\%$. Příčiny těchto odchylek jsem v práci přímo netestovala. Lze však předpokládat, že se na~nich podílí zejména přídavná data ukládaná do~zpráv SEI, která metoda pro~dekódování vložených slotů potřebuje, a~dvouprůchodové kódování se zamknutou strukturou snímku, které omezuje volnost rozhodování kodéru (RDO) oproti krycímu videu. Uvedené hodnoty je proto třeba chápat jako vlastnost konkrétní implementace v~konfiguraci kodéru \textit{lowdelay~P}, nikoli jako vlastnost samotného principu A-SAMVP.
+
+
+
+\subsection{Orientační ověření robustnosti}
+\label{kap:robustnost}
+
+Robustnost, tedy odolnost vůči úpravám nosiče, jsem ověřila pouze orientačně dvěma jednoduchými zkouškami na~třech video sekvencích, vždy jedné z~každé skupiny podle dynamiky pohybu: \texttt{akiyo} (nízký pohyb), \texttt{mobile} (střední pohyb) a~\texttt{football} (vysoký pohyb).
+
+V~prvním testu jsem stego tok dekódovala, výsledné video jsem znovu zakódovala referenčním kodérem HM bez vkládání zprávy (\texttt{-dh~0}) a~ze~vzniklého toku jsem se pokusila zprávu extrahovat příslušnou metodou. U~žádné z~metod a~u~žádné ze~sekvencí se zprávu obnovit nepodařilo: metoda M1 vrátila nesmyslná data a~u~metod M2a a~M3c nebylo možné přečíst potřebná pomocná data. Výsledek je očekávaný, protože zpráva je uložena v~rozhodnutích kodéru (parita koeficientů, volba intrapredikčního módu, index kandidáta AMVP), která nové kódování nahradí vlastními rozhodnutími.
+
+V~druhém testu jsem v~původním stego toku změnila jediný bit na~náhodné pozici. U~všech tří metod referenční dekodér HM ukončil dekódování chybovým hlášením při čtení bitového toku, respektive při dekódování CABAC, a~zprávu se nepodařilo spolehlivě obnovit.
+
+Z~obou orientačních zkoušek plyne, že implementované metody v~navržené podobě nejsou odolné vůči opětovnému kódování ani poškození bitového toku a~jsou určeny pro scénáře, kdy je komprimovaný bitový tok přenesen bez dodatečných úprav.
+
+
+
+\subsection{Komparativní analýza metod}
+\label{kap:komparace}
+
+Při vzájemném srovnání metod M1, M2a a~M3c je nutné zohlednit nejen vlastnosti samotných steganografických algoritmů, ale také rozdílné kódovací profily, které jednotlivé metody využívají. Metody M1 a~M2a využívají konfiguraci \textit{all-intra}, zatímco M3c pracuje v~profilu \textit{lowdelay~P}. Naměřené hodnoty PSNR a~datového toku proto nelze mezi těmito skupinami přímo porovnávat. Pro hodnocení dodatečného dopadu steganografického vkládání jsou vhodnější metriky dPSNR a~BIR, které vycházejí z~porovnání s~referenčním krycím videem zakódovaným ve~stejném profilu a~za~shodných konfiguračních podmínek.
+
+Z~hlediska úspěšnosti přenosu dosahují metody M1 a~M2a ve~všech dvanácti testovaných sekvencích bezchybné extrakce celé plánované zprávy o~délce 8192~bitů ($\text{BER} = 0$). U~metody M3c je nutné hodnotu BER interpretovat odlišně: vyjadřuje bezchybnou extrakci pouze nad~skutečně přeneseným prefixem zprávy, jehož délka je omezena dostupným počtem nosných slotů AMVP.
+
+
+Rozdělení relativního nárůstu datového toku (BIR) mezi jednotlivými sekvencemi pro~metody M1 a~M2a zachycuje obrázek~\ref{fig:graf_bir}. Metoda M3c v~grafu zařazena není, protože pracuje v~jiném kódovacím profilu a~její hodnoty BIR nejsou s~intrakódovanými metodami přímo srovnatelné.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\textwidth]{img/graf_bir.png}
+\caption{Srovnání relativního nárůstu datového toku (BIR) metod M1 (DCT/DST) a~M2a (IPM) na~testovacích videosekvencích při $\mathrm{QP}=32$ a~zprávě 8192~bitů.}
+\label{fig:graf_bir}
+\end{figure}
+
+Souhrnné výsledky všech tří metod na~sadě dvanácti sekvencí CIF ($352\times 288$) při $\mathrm{QP}=32$, délce 48~snímků a~plánované zprávě 8192~bitů ukazují následující rozdíly:
+
+\begin{itemize}
+    \item \textbf{Metoda M1 (DCT/DST):} V~profilu \textit{all-intra} dosahuje průměrného poklesu obrazové kvality $\text{dPSNR} = 0{,}883$\,dB a~relativního nárůstu datového toku $\text{BIR} = 4{,}75\,\%$. Celá zpráva byla ve~všech testovaných sekvencích extrahována bez chyb ($\text{BER} = 0$). Ve~srovnání s~metodou M2a tedy vykazuje vyšší obrazový i~datový dopad.
+
+    \item \textbf{Metoda M2a (IPM):} Ze~všech tří metod vykazuje nejnižší dodatečný dopad na~obrazovou kvalitu i~datový tok. Průměrná hodnota dPSNR činí pouze $0{,}037$\,dB a~BIR dosahuje $2{,}32\,\%$. Celá zpráva o~délce 8192~bitů byla ve~všech sekvencích extrahována bez jediné chyby ($\text{BER} = 0$). Oproti metodě M1 tak dosahuje nižšího průměrného dPSNR o~$0{,}846$\,dB a~nižšího BIR o~$2{,}43$ procentního bodu.
+
+    \item \textbf{Metoda M3c (A-SAMVP):} V~profilu \textit{lowdelay~P} dosahuje průměrného dPSNR $1{,}302$\,dB a~BIR $128{,}82\,\%$. Přestože extrakce skutečně přenesené části zprávy proběhla ve~všech sekvencích bez chyb ($\text{BER} = 0$), kapacita nosných pozic neumožnila přenést celou plánovanou zprávu. Průměrná délka extrahované datové části činila 939~bitů, což odpovídá $11{,}46\,\%$ plánované délky. Výsledky tak ukazují, že v~testované konfiguraci je metoda omezena především dostupností vhodných nosných pozic a~současně vykazuje vyšší obrazový i~datový dopad vůči vlastnímu krycímu videu.
+\end{itemize}
+
+Výsledky ukazují, že jednotlivé metody představují rozdílné kompromisy mezi přenosovou kapacitou, obrazovou kvalitou a~změnou velikosti bitového toku. Zatímco M1 a~zejména M2a umožňují v~testovaných podmínkách přenos celé zprávy s~nízkým dodatečným dopadem, využitelnost M3c je omezena dostupností vhodných nosných pozic AMVP. Rozdíly mezi metodami je přitom nutné posuzovat s~ohledem na~použité kódovací profily a~konfiguraci experimentů. 
+
+
+\newpage
+\begin{kiconclusions}
+Cílem diplomové práce bylo analyzovat možnosti steganografie ve~videu komprimovaném standardem HEVC a~implementovat tři vybrané metody z~různých domén kódovacího procesu: M1 (DCT/DST), M2a (IPM) a~M3c (A-SAMVP). V~teoretické části jsem popsala základy steganografie, strukturu standardu HEVC a~klasifikaci steganografických přístupů, na~jejichž základě jsem metody vybrala.
+
+V~praktické části jsem všechny tři metody integrovala do~kodéru i~dekodéru referenčního softwaru HM prostřednictvím jednotného rozhraní a~doplnila je o~syndromové kódování STC. Software jsem rozšířila o~grafickou nadstavbu v~jazyce Python, která zajišťuje spouštění kódování a~dekódování, validaci vstupů a~výpočet hodnoticích metrik, takže experimenty lze opakovat bez ruční práce s~příkazovou řádkou. K~práci patří programátorská i~uživatelská dokumentace.
+
+Experimentální srovnání na~dvanácti sekvencích ukázalo, že vlastnosti metod se výrazně liší podle zvoleného nosného prvku. Nejlepšího kompromisu dosáhla metoda M2a, která přenesla celou zprávu bez chyby s~nejmenším dopadem na~kvalitu obrazu i~datový tok. Metoda M1 dosáhla stejné spolehlivosti, ale s~vyšším zkreslením a~nárůstem datového toku. Metoda M3c byla v~testované konfiguraci omezena počtem dostupných nosných pozic AMVP, podle dynamiky scény přenesla jen od~jednotek procent po~přibližně čtvrtinu zprávy a~oproti vlastnímu krycímu videu vykázala nejvyšší nárůst datového toku i~pokles kvality, jejichž příčiny nebyly experimentálně izolovány. Pro intrakódované snímky lze proto doporučit především M2a, metoda M3c se hodí pouze pro krátké zprávy ve~videu s~dostatkem pohybu.
+
+
+
+Orientační testy překódování a~poškození bitového toku naznačily, že implementované metody v~navržené podobě úpravy toku nepřežijí a~vyžadují přenos komprimovaného bitového toku bez dalších zásahů. Prostorem pro další práci zůstává hlubší ověření robustnosti a~odolnosti vůči steganalýze, testování na~vyšších rozlišeních a~přenos principů do~standardu VVC.
+
+
+\end{kiconclusions}
+
+\begin{kiconclusions}[english]
+The aim of this thesis was to analyse the possibilities of steganography in video compressed using the HEVC standard and to implement three selected methods operating in different domains of the coding process: M1 (DCT/DST), M2a (IPM), and M3c (A-SAMVP). The theoretical part introduced the fundamentals of steganography, the structure of the HEVC standard, and a~classification of steganographic approaches, which provided the basis for selecting the implemented methods.
+
+In the practical part, all three methods were integrated into both the encoder and decoder of the HM reference software through a~unified interface and extended with syndrome-trellis coding (STC). The software was further supplemented with a~graphical user interface written in Python, which handles encoding and decoding, input validation, and the calculation of evaluation metrics. This allows experiments to be repeated without manually working with the command line. The thesis also includes both developer and user documentation.
+
+An experimental comparison using twelve video sequences demonstrated that the properties of the methods differ considerably depending on the selected embedding element. Method M2a achieved the best overall trade-off, transmitting the entire message without errors while introducing the smallest impact on image quality and bitrate. Method M1 achieved the same transmission reliability but resulted in greater distortion and a~larger bitrate increase. Under the tested configuration, method M3c was limited by the number of available AMVP embedding positions. Depending on scene dynamics, it transmitted only from a~few percent up to approximately one quarter of the message and, relative to its own cover video, showed the highest bitrate increase and quality drop, the causes of which were not experimentally isolated. Therefore, M2a can be recommended primarily for intra-coded video, whereas M3c is suitable only for short messages in videos with a~sufficient amount of motion.
+
+Preliminary transcoding and bitstream-corruption tests indicated that the implemented methods, in their proposed form, do not survive modifications to the bitstream and therefore require transmission of the compressed bitstream without further alterations. Future work includes a deeper evaluation of robustness and resistance to steganalysis, testing at higher resolutions, and adapting these principles to the VVC standard.
+
+
+\end{kiconclusions}
+
+%% Přílohy obsahu textu práce, za makrem \appendix.
+\appendix
+
+
+%% Obsah elektronických dat. Poslední příloha. Upravte podle vlastní
+%% práce!
+\section{Obsah elektronických dat} \label{sec:ObsahData}
+
+Elektronická data odevzdaná v~systému katedry informatiky spolu s~textem práce tvoří archiv \texttt{hevc-steganography} obsahující:
+
+\begin{description}
+
+\item[\texttt{text/}] \hfill \\
+  Adresář s~textem práce ve~formátu PDF, vytvořeným stylem KI PřF~UP v~Olomouci, a~se~všemi soubory potřebnými k~opětovnému sestavení tohoto PDF: zdrojový soubor \texttt{kidiplom.tex}, bibliografie, obrázky, třída \texttt{kidiplom.cls} a~související styly.
+
+
+
+\item[\texttt{HM-master/}] \hfill \\
+  Upravený referenční software HM včetně přidaných steganografických tříd, \texttt{TLibStc} a~konfiguračních souborů \texttt{.cfg}.
+
+
+\item[\texttt{gui/}] \hfill \\
+  Grafické rozhraní v~jazyce Python tvořené moduly \texttt{main.py}, \texttt{config.py}, \texttt{hm\_runner.py}, \texttt{methods\_info.py} a~\texttt{metrics.py}. Složka dále obsahuje soubor \texttt{requirements.txt} a~adresář \texttt{data/} pro vstupní videa, zprávy, výstupy a~referenční krycí videa (podadresář \texttt{origHM/}).
+  
+  
+  
+  
+\item[\texttt{third\_party/}] \hfill \\
+  Zdrojové soubory syndromového kodéru STC z~Binghamton University.
+
+
+\item[\texttt{README.md}] \hfill \\
+  Textový soubor s~postupem zprovoznění aplikace: sestavení \texttt{TAppEncoder} a~\texttt{TAppDecoder} (řešení pro Visual Studio se generuje nástrojem CMake), nastavení cesty v~\texttt{gui/config.py}, vytvoření virtuálního prostředí Pythonu a~spuštění grafické nadstavby. Podrobnosti jsou rovněž v~programátorské a~uživatelské dokumentaci v~textu práce.
+
+  
+\end{description}
+
+
+
+
+
+%% -------------------------------------------------------------------
+
+%% Sazba volitelného seznamu zkratek, za přílohami.
+%\printglossary
+
+%% Sazba povinné bibliografie, za přílohami (případně i za seznamem
+%% zkratek). Při použití BibLaTeXu použijte makro
+%% \printbibliography. jinak prostředí thebibliography. Ne obojí!
+
+%% Sazba i v textu necitovaných zdrojů, při použití
+%% BibLaTeXu. Volitelné.
+%\nocite{*}
+%% Vlastní sazba bibliografie při použití BibLaTeXu.
+\printbibliography
+
+%% Bibliografie, včetně sazby, při NEpoužití BibLaTeXu.
+% \begin{thebibliography}{9}
+%\bibitem{kniha2} \uppercase{Hawke}, Paul. NanoHttpd: Light-weight HTTP server designed for embedding in other applications. GitHub [online]. 2014-05-12. [cit. 2014-12-06]. Dostupné z: \url{https://github.com/NanoHttpd/nanohttpd}
+%
+%\bibitem{jeske13} \uppercase{Jeske}, David; \uppercase{Novák}, Josef. Simple HTTP Server in \csharp: Threaded synchronous HTTP Server abstract class, to respond to HTTP requests. CodeProject: For those who code [online]. 2014-05-24. [cit. 2014-12-06]. Dostupné z: \url{http://www.codeproject.com/Articles/137979/Simple-HTTP-Server-in-C}
+%
+%\bibitem{uzis2012} \uppercase{ÚSTAV ZDRAVOTNICKÝCH INFORMACÍ A STATISTIKY ČR}. Lékaři, zubní lékaři a farmaceuti 2012 [online]. Praha 2, Palackého náměstí 4: Ústav zdravotnických informací a statistiky ČR, 2012 [cit. 2014-12-06]. ISBN 978-80-7472-089-5. Dostupné z: \url{http://www.uzis.cz/publikace/lekari-zubni-lekari-farmaceuti-2012}
+% \end{thebibliography}
+
+%% Sazba volitelného rejstříku, za bibliografií.
+\printindex
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: t
+%%% End:

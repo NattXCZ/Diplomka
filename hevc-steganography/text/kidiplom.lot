@@ -1,0 +1,13 @@
+\babel@toc {czech}{}\relax 
+\contentsline {table}{\numberline {1}{\ignorespaces Možné velikosti TU pro jednotlivé intrakódované PU (převzato z~\blx@tocontentsinit {0}\cite {method_1A}).}}{15}{table.1}%
+\contentsline {table}{\numberline {2}{\ignorespaces Pravdivostní tabulka případů propagace chyb a~odpovídající množiny chráněných pixelů pro blok $N \times N$ (upraveno a~přeloženo z~\blx@tocontentsinit {0}\cite {method_1A}).}}{20}{table.2}%
+\contentsline {table}{\numberline {3}{\ignorespaces Příklad struktury kandidátního seznamu AMVP s~prediktory pro danou PU (upraveno z~\blx@tocontentsinit {0}\cite {method_3C}).}}{24}{table.3}%
+\contentsline {table}{\numberline {4}{\ignorespaces Referenční krycí video bez vkládání, $\mathrm {QP}=32$, 48~snímků. Sloupce \texttt {in} značí konfiguraci \textit {all-intra} (M1, M2a), sloupce \texttt {ld} profil \textit {lowdelay~P} (M3c). Hodnoty PSNR jsou uvedeny v~dB, SSIM v~intervalu $\langle 0, 1 \rangle $ a~datový tok (BR) v~kbit/s.}}{60}{table.4}%
+\contentsline {table}{\numberline {5}{\ignorespaces Metoda M1 (DCT/DST), konfigurace \textit {all-intra}, $\mathrm {QP}=32$, 48~snímků, zpráva 8192~bitů. Hodnoty PSNR a~SSIM jsou měřeny na~dekódovaném stegovideu vůči původnímu videu YUV, hodnoty dPSNR a~BIR vůči referenčnímu krycímu videu v~konfiguraci \textit {all-intra}.}}{60}{table.5}%
+\contentsline {table}{\numberline {6}{\ignorespaces Metoda M2a (IPM), konfigurace \textit {all-intra}, $\mathrm {QP}=32$, 48~snímků, zpráva 8192~bitů. Hodnoty PSNR a~SSIM jsou měřeny na~dekódovaném stegovideu vůči původnímu videu YUV, hodnoty dPSNR a~BIR vůči referenčnímu krycímu videu v~konfiguraci \textit {all-intra}.}}{61}{table.6}%
+\contentsline {table}{\numberline {7}{\ignorespaces Metoda M3c (A-SAMVP), konfigurace \textit {lowdelay~P}, $\mathrm {GOP}=8$, $\mathrm {QP}=32$, 48~snímků. Hodnoty PSNR a~SSIM jsou měřeny na~dekódovaném stegovideu vůči původnímu videu YUV, hodnoty dPSNR a~BIR vůči referenčnímu krycímu videu v~konfiguraci \textit {lowdelay~P} a~BER nad~skutečně přeneseným prefixem zprávy.}}{62}{table.7}%
+\contentsline {table}{\numberline {8}{\ignorespaces Metoda M3c (A-SAMVP): plánovaná a~skutečně extrahovaná délka datové části zprávy (\textit {lowdelay~P}, $\mathrm {GOP}=8$, $\mathrm {QP}=32$, 48~snímků).}}{63}{table.8}%
+\babel@toc {czech}{}\relax 
+\babel@toc {czech}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {czech}{}\relax 

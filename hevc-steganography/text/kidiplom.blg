@@ -1,0 +1,14 @@
+[0] Config.pm:306> INFO - This is Biber 2.18
+[0] Config.pm:309> INFO - Logfile is 'kidiplom.blg'
+[123] biber-MSWIN64:340> INFO - === 
+[162] Biber.pm:418> INFO - Reading 'kidiplom.bcf'
+[306] Biber.pm:978> INFO - Found 27 citekeys in bib section 0
+[323] Biber.pm:4401> INFO - Processing section 0
+[336] Biber.pm:4592> INFO - Looking for bibtex file 'bibliografie.bib' for section 0
+[388] bibtex.pm:1713> INFO - LaTeX decoding ...
+[444] bibtex.pm:1518> INFO - Found BibTeX data source 'bibliografie.bib'
+[725] UCollate.pm:68> INFO - Overriding locale 'cs_CZ' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[726] UCollate.pm:68> INFO - Overriding locale 'cs_CZ' defaults 'variable = shifted' with 'variable = non-ignorable'
+[726] Biber.pm:4221> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'cs_CZ'
+[755] bbl.pm:654> INFO - Writing 'kidiplom.bbl' with encoding 'UTF-8'
+[774] bbl.pm:757> INFO - Output to kidiplom.bbl

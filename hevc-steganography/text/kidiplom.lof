@@ -1,0 +1,22 @@
+\babel@toc {czech}{}\relax 
+\contentsline {figure}{\numberline {1}{\ignorespaces Schéma HEVC kodéru s~šedě vyznačenými bloky dekodéru (převzato a~přeloženo z~\blx@tocontentsinit {0}\cite {8HEVC_overview}).}}{12}{figure.1}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Struktura CTU tvořené jedním jasovým (luma) blokem CTB (\textit {coding tree block}), dvěma chrominančními bloky CTB (Cb, Cr) a~přidruženými syntaktickými prvky (převzato z~\blx@tocontentsinit {0}\cite {hevc_cu_structure_online}).}}{14}{figure.2}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Rekurzivní quadtree dělení CTU na~CU a~odpovídající TU (převzato z~\blx@tocontentsinit {0}\cite {method_1A}).}}{14}{figure.3}%
+\contentsline {figure}{\numberline {4}{\ignorespaces 35~intrapredikčních módů v~HEVC (Planar, DC, 33~směrových) v~porovnání s~9~módy v~H.264/AVC (převzato z~\blx@tocontentsinit {0}\cite {method_2A}).}}{16}{figure.4}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Referenční vzorky ($4N{+}1$ pixelů) rozdělené do~oblastí použitých pro výpočet intrapredikce bloku $N\times N$ (upraveno podle~\blx@tocontentsinit {0}\cite {method_2A}).}}{16}{figure.5}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Dostupnost referenčních vzorků pro intrapredikci -- vpravo scénář, kdy dolní levé vzorky ještě nejsou dekódovány a~musí se substituovat (převzato z~\blx@tocontentsinit {0}\cite {method_1A}).}}{19}{figure.6}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Sousední (dosud nedekódované) bloky, do~kterých se přes intrapredikci může propagovat chyba z~pravého sloupce a~spodního řádku aktuální PU (převzato a~upraveno z~\blx@tocontentsinit {0}\cite {method_1A}).}}{20}{figure.7}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Osm možných dělení CU na~PU pro interpredikci -- čtyři symetrická a~čtyři asymetrická (AMP) (převzato z~\blx@tocontentsinit {0}\cite {method_3A}).}}{22}{figure.8}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Stromová reprezentace rekurzivního dělení CTU na~CU a~následně na~PU (převzato z~\blx@tocontentsinit {0}\cite {method_3A}).}}{22}{figure.9}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Pohybový vektor jako posun mezi aktuálním blokem a~nejpodobnějším nalezeným blokem v~referenčním snímku (převzato z~\blx@tocontentsinit {0}\cite {method_3A}).}}{22}{figure.10}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Pozice prostorových kandidátů $a_0, a_1$ (levý sloupec) a~$b_0, b_1, b_2$ (horní řádek) použitých při konstrukci kandidátního seznamu AMVP i~\textit {merge mode} (převzato z~\blx@tocontentsinit {0}\cite {8HEVC_overview}).}}{24}{figure.11}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Taxonomie steganografických metod pro HEVC v~komprimované doméně, odvozená z~místa zásahu v~kódovacím řetězci.}}{29}{figure.12}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Uspořádání zdrojových souborů projektu \texttt {hevc-steganography}.}}{42}{figure.13}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Hlavní okno grafického uživatelského rozhraní.}}{52}{figure.14}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Panel kódování: výběr metody, videa, parametrů a~tajné zprávy.}}{54}{figure.15}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Panel dekódování pro extrakci skryté zprávy z~bitového toku.}}{56}{figure.16}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Srovnání relativního nárůstu datového toku (BIR) metod M1 (DCT/DST) a~M2a (IPM) na~testovacích videosekvencích při $\mathrm {QP}=32$ a~zprávě 8192~bitů.}}{65}{figure.17}%
+\babel@toc {czech}{}\relax 
+\babel@toc {czech}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {czech}{}\relax 

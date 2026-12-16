@@ -1,0 +1,83 @@
+\babel@toc {czech}{}\relax 
+\contentsline {section}{\numberline {1}Úvod}{10}{section.1}%
+\contentsline {section}{\numberline {2}Teoretické základy video steganografie}{11}{section.2}%
+\contentsline {section}{\numberline {3}Video standard HEVC (H.265)}{11}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Struktura kódovací hierarchie HEVC}{13}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Intrapredikce}{15}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Kódování IPM a~mechanismus MPM (klíčové pro vybranou metodu M2a)}{17}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Intrachybová propagace (klíčové pro vybranou metodu M1)}{18}{subsubsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.3}Interpredikce a~pohybové vektory (klíčové pro vybranou metodu M3c)}{21}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}Dělení PU pro interpredikci}{21}{subsubsection.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.2}Proces odhadu pohybu (motion estimation)}{21}{subsubsection.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.3}Odvození parametrů pohybu: merge mode vs.~AMVP}{23}{subsubsection.3.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.4}Rekonstrukce MV a~MVD}{24}{subsubsection.3.3.4}%
+\contentsline {subsection}{\numberline {3.4}Transformace a~kvantizace v~HEVC}{25}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Entropické kódování (CABAC) a~RDO}{26}{subsection.3.5}%
+\contentsline {subsubsection}{\numberline {3.5.1}Optimalizace rychlosti a~zkreslení}{26}{subsubsection.3.5.1}%
+\contentsline {subsubsection}{\numberline {3.5.2}Důsledky pro steganografické metody v~HEVC}{27}{subsubsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.6}Referenční software HM (HEVC Test Model)}{27}{subsection.3.6}%
+\contentsline {section}{\numberline {4}Steganografické metody pro HEVC -- přehled a~klasifikace}{28}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Transformační doména (DCT/DST koeficienty)}{29}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Intrapredikční doména}{30}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}Intrapredikční módy (IPM)}{30}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2}Struktury dělení CU a~TU}{31}{subsubsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.3}Interpredikční doména}{31}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}Pohybové vektory (MV/MVD)}{31}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.2}Módy dělení PU}{32}{subsubsection.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.3}Index prediktoru AMVP}{32}{subsubsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.4}Hybridní a~vícedoménové metody}{33}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Vybrané implementované metody}{33}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Metoda M1 -- Transformační doména (DCT/DST)}{34}{subsection.5.1}%
+\contentsline {subsubsection}{\numberline {5.1.1}Nosný prvek}{34}{subsubsection.5.1.1}%
+\contentsline {subsubsection}{\numberline {5.1.2}Modifikační vzory pro jednotlivé případy}{34}{subsubsection.5.1.2}%
+\contentsline {subsubsection}{\numberline {5.1.3}Vkládání a~extrakce}{35}{subsubsection.5.1.3}%
+\contentsline {subsection}{\numberline {5.2}Metoda M2a -- Intrapredikční doména (IPM)}{36}{subsection.5.2}%
+\contentsline {subsubsection}{\numberline {5.2.1}Nosný prvek}{36}{subsubsection.5.2.1}%
+\contentsline {subsubsection}{\numberline {5.2.2}Dopad vkládání}{36}{subsubsection.5.2.2}%
+\contentsline {subsubsection}{\numberline {5.2.3}Izolované kanály}{37}{subsubsection.5.2.3}%
+\contentsline {subsubsection}{\numberline {5.2.4}Distorzní funkce a~vkládání pomocí STC}{37}{subsubsection.5.2.4}%
+\contentsline {subsection}{\numberline {5.3}Metoda M3c -- Interpredikční doména (A-SAMVP)}{38}{subsection.5.3}%
+\contentsline {subsubsection}{\numberline {5.3.1}Nosný prvek: index kandidáta AMVP}{38}{subsubsection.5.3.1}%
+\contentsline {subsubsection}{\numberline {5.3.2}Distorzní funkce}{38}{subsubsection.5.3.2}%
+\contentsline {subsubsection}{\numberline {5.3.3}Vkládání a~extrakce pomocí STC}{39}{subsubsection.5.3.3}%
+\contentsline {section}{\numberline {6}Programátorská dokumentace}{39}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Použité knihovny}{40}{subsection.6.1}%
+\contentsline {subsubsection}{\numberline {6.1.1}Standardní knihovny Pythonu}{40}{subsubsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.2}Vývojové prostředí}{41}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Struktura aplikace}{41}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Rozšíření referenčního softwaru HM o~steganografické funkce}{43}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Implementace jednotlivých metod}{43}{subsection.6.5}%
+\contentsline {subsubsection}{\numberline {6.5.1}Metoda M1 (DCT/DST)}{44}{subsubsection.6.5.1}%
+\contentsline {subsubsection}{\numberline {6.5.2}Metoda M2a (IPM)}{44}{subsubsection.6.5.2}%
+\contentsline {subsubsection}{\numberline {6.5.3}Metoda M3c (A-SAMVP)}{45}{subsubsection.6.5.3}%
+\contentsline {subsubsection}{\numberline {6.5.4}Srovnání implementací}{47}{subsubsection.6.5.4}%
+\contentsline {subsection}{\numberline {6.6}Nadstavba v~jazyce Python}{47}{subsection.6.6}%
+\contentsline {subsubsection}{\numberline {6.6.1}Spouštění kodéru a~dekodéru (\texttt {hm\_runner.py})}{48}{subsubsection.6.6.1}%
+\contentsline {subsubsection}{\numberline {6.6.2}Výpočet hodnoticích metrik (\texttt {metrics.py})}{48}{subsubsection.6.6.2}%
+\contentsline {subsubsection}{\numberline {6.6.3}Grafické uživatelské rozhraní (\texttt {main.py})}{49}{subsubsection.6.6.3}%
+\contentsline {subsection}{\numberline {6.7}Sestavení a~ověření}{49}{subsection.6.7}%
+\contentsline {section}{\numberline {7}Uživatelská dokumentace}{50}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Požadavky}{51}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Spuštění aplikace}{51}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Kódování -- vložení zprávy}{51}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Dekódování -- čtení zprávy}{53}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}Metriky}{55}{subsection.7.5}%
+\contentsline {section}{\numberline {8}Analýza steganografických metod}{55}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Metodika testování}{57}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Metriky hodnocení steganografických metod}{57}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Testovací videosekvence}{59}{subsection.8.3}%
+\contentsline {subsubsection}{\numberline {8.3.1}Klasifikace podle dynamiky pohybu}{59}{subsubsection.8.3.1}%
+\contentsline {subsection}{\numberline {8.4}Krycí video bez vkládání}{59}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Výsledky -- metoda M1 (DCT/DST)}{59}{subsection.8.5}%
+\contentsline {subsection}{\numberline {8.6}Výsledky -- metoda M2a (IPM)}{61}{subsection.8.6}%
+\contentsline {subsection}{\numberline {8.7}Výsledky -- metoda M3c (A-SAMVP)}{62}{subsection.8.7}%
+\contentsline {subsection}{\numberline {8.8}Orientační ověření robustnosti}{64}{subsection.8.8}%
+\contentsline {subsection}{\numberline {8.9}Komparativní analýza metod}{64}{subsection.8.9}%
+\contentsline {section}{Z\'av\v er}{67}{section*.7}%
+\babel@toc {czech}{}\relax 
+\babel@toc {czech}{}\relax 
+\contentsline {section}{Conclusions}{68}{section*.9}%
+\babel@toc {english}{}\relax 
+\babel@toc {czech}{}\relax 
+\contentsline {section}{\numberline {A}Obsah elektronických dat}{69}{appendix.A}%
+\contentsline {section}{Literatura}{70}{section*.11}%
