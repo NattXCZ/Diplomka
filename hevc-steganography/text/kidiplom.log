@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2026.11.12)  16 DEC 2026 16:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2026.11.12)  16 DEC 2026 17:50
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1185,29 +1185,29 @@ Package biblatex Warning: Attempt to redefine deprecated '\mkbibnamelast'.
 
 Package biblatex Warning: Conflicting options.
 (biblatex)                'urldate=iso' requires 'seconds=true'.
-(biblatex)                Setting 'seconds=true' on input line 150.
+(biblatex)                Setting 'seconds=true' on input line 152.
 
 (kidiplom.aux)
 \openout1 = `kidiplom.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 150.
-LaTeX Font Info:    ... okay on input line 150.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 150.
-LaTeX Font Info:    ... okay on input line 150.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 150.
-LaTeX Font Info:    ... okay on input line 150.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 150.
-LaTeX Font Info:    ... okay on input line 150.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 150.
-LaTeX Font Info:    ... okay on input line 150.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 150.
-LaTeX Font Info:    ... okay on input line 150.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 150.
-LaTeX Font Info:    ... okay on input line 150.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 150.
-LaTeX Font Info:    ... okay on input line 150.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 150.
-LaTeX Font Info:    ... okay on input line 150.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
 
 (C:\Users\natal\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
 ii
@@ -1234,7 +1234,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 fg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Package hyperref Info: Link coloring ON on input line 150.
+Package hyperref Info: Link coloring ON on input line 152.
 \c@lstlisting=\count486
  (kidiplom.glsdefs)
 Package biblatex Info: Trying to load language 'czech' -> 'czech-iso'...
@@ -1297,8 +1297,8 @@ Package biblatex Info: Data encoding 'utf8' specified.
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'kidiplom.bbl' found.
  (kidiplom.bbl)
-Package biblatex Info: Reference section=0 on input line 150.
-Package biblatex Info: Reference segment=0 on input line 150.
+Package biblatex Info: Reference section=0 on input line 152.
+Package biblatex Info: Reference segment=0 on input line 152.
 
 *geometry* detected driver: pdftex
 *geometry* verbose mode - [ preamble ] result:
@@ -1336,50 +1336,50 @@ Package biblatex Info: Reference segment=0 on input line 150.
 <graphics/kititle-cz-nofont.pdf, id=3, 375.4025pt x 72.27pt>
 File: graphics/kititle-cz-nofont.pdf Graphic file (type pdf)
 <use graphics/kititle-cz-nofont.pdf>
-Package pdftex.def Info: graphics/kititle-cz-nofont.pdf  used on input line 155
+Package pdftex.def Info: graphics/kititle-cz-nofont.pdf  used on input line 157
 .
 (pdftex.def)             Requested size: 225.24323pt x 43.36232pt.
 <graphics/UP_znak.pdf, id=4, 101.59215pt x 101.59215pt>
 File: graphics/UP_znak.pdf Graphic file (type pdf)
 <use graphics/UP_znak.pdf>
-Package pdftex.def Info: graphics/UP_znak.pdf  used on input line 155.
+Package pdftex.def Info: graphics/UP_znak.pdf  used on input line 157.
 (pdftex.def)             Requested size: 101.59187pt x 101.59187pt.
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 1
-55.
+57.
 (C:\Users\natal\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 1
-55.
+57.
 
 (C:\Users\natal\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-155.
+157.
 
 (C:\Users\natal\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-155.
+157.
 
 (C:\Users\natal\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 155.
+(Font)              <12> on input line 157.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 155.
+(Font)              <8> on input line 157.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 155.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 155
+(Font)              <6> on input line 157.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 157
 .
 
 (C:\Users\natal\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 155
+LaTeX Font Info:    Trying to load font information for U+msb on input line 157
 .
 
 (C:\Users\natal\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
@@ -1393,7 +1393,7 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 l/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc} <./graphics/kitit
 le-cz-nofont.pdf> <./graphics/UP_znak.pdf>]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 155.
+(Font)              <10.95> on input line 157.
  [2] [3
 
 ] [4
@@ -1455,58 +1455,58 @@ van· dÈlka
 File: img/hevc_encoder_block_diagram_czech.png Graphic file (type png)
 <use img/hevc_encoder_block_diagram_czech.png>
 Package pdftex.def Info: img/hevc_encoder_block_diagram_czech.png  used on inpu
-t line 225.
+t line 227.
 (pdftex.def)             Requested size: 405.40842pt x 248.49557pt.
  [12
 pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.235 
+l.237 
        <./img/hevc_encoder_block_diagram_czech.png (PNG copy)>]
 <img/ctu_composition_cz.png, id=351, 1606.0pt x 999.735pt>
 File: img/ctu_composition_cz.png Graphic file (type png)
 <use img/ctu_composition_cz.png>
-Package pdftex.def Info: img/ctu_composition_cz.png  used on input line 253.
+Package pdftex.def Info: img/ctu_composition_cz.png  used on input line 255.
 (pdftex.def)             Requested size: 343.97949pt x 214.13033pt.
 <img/ctu_cu_quadtree.png, id=354, 471.7625pt x 281.55188pt>
 File: img/ctu_cu_quadtree.png Graphic file (type png)
 <use img/ctu_cu_quadtree.png>
-Package pdftex.def Info: img/ctu_cu_quadtree.png  used on input line 265.
+Package pdftex.def Info: img/ctu_cu_quadtree.png  used on input line 267.
 (pdftex.def)             Requested size: 286.64958pt x 171.07619pt.
  [13] [14
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.300 
+l.302 
       
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.300 
+l.302 
        <./img/ctu_composition_cz.png> <./img/ctu_cu_quadtree.png>]
 <img/intra_prediction_35_modes_A.png, id=379, 224.84pt x 164.11313pt>
 File: img/intra_prediction_35_modes_A.png Graphic file (type png)
 <use img/intra_prediction_35_modes_A.png>
 Package pdftex.def Info: img/intra_prediction_35_modes_A.png  used on input lin
-e 347.
+e 349.
 (pdftex.def)             Requested size: 191.1149pt x 139.4968pt.
 <img/intra_prediction_35_modes_B.png, id=380, 226.34563pt x 171.64125pt>
 File: img/intra_prediction_35_modes_B.png Graphic file (type png)
 <use img/intra_prediction_35_modes_B.png>
 Package pdftex.def Info: img/intra_prediction_35_modes_B.png  used on input lin
-e 348.
+e 350.
 (pdftex.def)             Requested size: 192.39468pt x 145.89572pt.
 <img/intra_reference_samples_cz_v2.png, id=383, 1606.0pt x 1061.9675pt>
 File: img/intra_reference_samples_cz_v2.png Graphic file (type png)
 <use img/intra_reference_samples_cz_v2.png>
 Package pdftex.def Info: img/intra_reference_samples_cz_v2.png  used on input l
-ine 357.
+ine 359.
 (pdftex.def)             Requested size: 389.02487pt x 257.24323pt.
 
-Overfull \hbox (2.36609pt too wide) in paragraph at lines 372--373
+Overfull \hbox (2.36609pt too wide) in paragraph at lines 374--375
 []\T1/lmr/m/n/12 P∞i in-tra-pre-dikci je d∑-le-∫itÈ zo-hled-nit zejmÈna do-stup
 -nost re-fe-ren£-nÌch vzork∑,
  []
@@ -1516,42 +1516,42 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.373 
+l.375 
       ] [16
 pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.373 
+l.375 
       
 pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.373 
+l.375 
        <./img/intra_prediction_35_modes_A.png> <./img/intra_prediction_35_modes
 _B.png> <./img/intra_reference_samples_cz_v2.png>]
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 3
-76.
+78.
 
 (C:\Users\natal\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 376.
+(Font)              <10> on input line 378.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 376.
+(Font)              <7> on input line 378.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 376.
+(Font)              <5> on input line 378.
 
-Overfull \hbox (1.5542pt too wide) in paragraph at lines 382--383
+Overfull \hbox (7.42918pt too wide) in paragraph at lines 384--385
 \T1/lmr/m/n/12 sm•r in-tra-pre-dik£-nÌho mÛdu a mÌra dis-kon-ti-nu-ity v re-fe-
-ren£-nÌch vzor-cÌch [[][]3[][]].
+ren£-nÌch vzor-cÌch [[][]15[][]].
  []
 
 [17{C:/Users/natal/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}
 ]
-Overfull \hbox (3.88786pt too wide) in paragraph at lines 410--411
+Overfull \hbox (3.88786pt too wide) in paragraph at lines 412--413
 []\T1/lmr/m/n/12 Pokud je tento shodn˝ mÛd sm•-rov˝, tj. $[]\OT1/lmr/m/n/12 [\O
 ML/lmm/m/it/12 k\OT1/lmr/m/n/12 ]$ \T1/lmr/m/n/12 pro $\OML/lmm/m/it/12 k \OMS/
 lmsy/m/n/12 2 f\OT1/lmr/m/n/12 2\OML/lmm/m/it/12 ; [] ; \OT1/lmr/m/n/12 34\OMS/
@@ -1563,153 +1563,153 @@ lmsy/m/n/12 g$\T1/lmr/m/n/12 ,
 File: img/intra_reference_availability_cz_ver2.png Graphic file (type png)
 <use img/intra_reference_availability_cz_ver2.png>
 Package pdftex.def Info: img/intra_reference_availability_cz_ver2.png  used on 
-input line 438.
+input line 440.
 (pdftex.def)             Requested size: 405.40842pt x 217.07738pt.
 [18]
 <img/error_propagation_neighbors_cz_edited.png, id=436, 1606.0pt x 1606.0pt>
 File: img/error_propagation_neighbors_cz_edited.png Graphic file (type png)
 <use img/error_propagation_neighbors_cz_edited.png>
 Package pdftex.def Info: img/error_propagation_neighbors_cz_edited.png  used on
- input line 462.
+ input line 464.
 (pdftex.def)             Requested size: 204.7506pt x 204.74391pt.
  [19
 pdfTeX warning (ext4): destination with the same identifier (name{figure.6}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.505 
+l.507 
        <./img/intra_reference_availability_cz_ver2.png>] [20
 pdfTeX warning (ext4): destination with the same identifier (name{figure.7}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.505 
+l.507 
       
 pdfTeX warning (ext4): destination with the same identifier (name{table.2}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.505 
+l.507 
        <./img/error_propagation_neighbors_cz_edited.png>]
 <img/pu_partition_modes_inter.png, id=464, 413.04312pt x 218.8175pt>
 File: img/pu_partition_modes_inter.png Graphic file (type png)
 <use img/pu_partition_modes_inter.png>
 Package pdftex.def Info: img/pu_partition_modes_inter.png  used on input line 5
-35.
+37.
 (pdftex.def)             Requested size: 327.60219pt x 173.55507pt.
 <img/ctu_cu_pu_tree.png, id=467, 423.08063pt x 216.81pt>
 File: img/ctu_cu_pu_tree.png Graphic file (type png)
 <use img/ctu_cu_pu_tree.png>
-Package pdftex.def Info: img/ctu_cu_pu_tree.png  used on input line 542.
+Package pdftex.def Info: img/ctu_cu_pu_tree.png  used on input line 544.
 (pdftex.def)             Requested size: 327.60219pt x 167.88705pt.
 <img/motion_vector_principle_cz.png, id=475, 1606.0pt x 745.78625pt>
 File: img/motion_vector_principle_cz.png Graphic file (type png)
 <use img/motion_vector_principle_cz.png>
 Package pdftex.def Info: img/motion_vector_principle_cz.png  used on input line
- 560.
+ 562.
 (pdftex.def)             Requested size: 327.60219pt x 152.12473pt.
  [21] [22
 pdfTeX warning (ext4): destination with the same identifier (name{figure.8}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.569 
+l.571 
       
 pdfTeX warning (ext4): destination with the same identifier (name{figure.9}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.569 
+l.571 
       
 pdfTeX warning (ext4): destination with the same identifier (name{figure.10}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.569 
+l.571 
        <./img/pu_partition_modes_inter.png> <./img/ctu_cu_pu_tree.png> <./img/m
 otion_vector_principle_cz.png>]
 <img/amvp_spatial_candidates.png, id=499, 209.78375pt x 166.12062pt>
 File: img/amvp_spatial_candidates.png Graphic file (type png)
 <use img/amvp_spatial_candidates.png>
-Package pdftex.def Info: img/amvp_spatial_candidates.png  used on input line 59
-8.
+Package pdftex.def Info: img/amvp_spatial_candidates.png  used on input line 60
+0.
 (pdftex.def)             Requested size: 204.7506pt x 162.13551pt.
  [23] [24
 pdfTeX warning (ext4): destination with the same identifier (name{figure.11}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.647 
+l.649 
       
 pdfTeX warning (ext4): destination with the same identifier (name{table.3}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.647 
+l.649 
       {C:/Users/natal/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathe
 x.enc} <./img/amvp_spatial_candidates.png>] [25] [26] [27] [28] [29
 pdfTeX warning (ext4): destination with the same identifier (name{figure.12}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.824 
+l.826 
       ] [30] [31] [32] [33] [34] [35] [36] [37] [38] [39] [40] [41] [42
 pdfTeX warning (ext4): destination with the same identifier (name{figure.13}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1225 \item \texttt
+l.1227 \item \texttt
                     {README.md} -- z√°kladn√≠ popis projektu a~n√°vod ke~zpr...
 ]
-Overfull \hbox (4.60498pt too wide) in paragraph at lines 1236--1237
+Overfull \hbox (4.60498pt too wide) in paragraph at lines 1238--1239
 \T1/lmr/m/n/12 deku, za-vedla jsem dv• t∞Ìdy: \T1/pcr/m/n/12 DataHidingManager 
 \T1/lmr/m/n/12 a \T1/pcr/m/n/12 DataHidingStrategy\T1/lmr/m/n/12 . 
  []
 
 
-Overfull \hbox (6.10846pt too wide) in paragraph at lines 1249--1250
+Overfull \hbox (6.10846pt too wide) in paragraph at lines 1251--1252
 \T1/lmr/m/n/12 tvo-∞enÌ novÈ t∞Ìdy, do-pl-n•nÌ iden-ti-fi-k·-toru, p∞i-d·nÌ v•t
 ve v \T1/pcr/m/n/12 xCreateStrategy()
  []
 
 [43]
-Overfull \hbox (0.52899pt too wide) in paragraph at lines 1281--1282
+Overfull \hbox (0.52899pt too wide) in paragraph at lines 1283--1284
 \T1/lmr/m/n/12 do-v·nÌ in-tra-kÛ-do-va-nÈho snÌmku (me-toda \T1/pcr/m/n/12 requ
 iresIntraFrameTwoPass()\T1/lmr/m/n/12 ),
  []
 
 [44]
-Overfull \hbox (2.43019pt too wide) in paragraph at lines 1286--1287
+Overfull \hbox (2.43019pt too wide) in paragraph at lines 1288--1289
 \T1/lmr/m/n/12 branÈ ste-go-mÛdy se vy-nutÌ pro-st∞ed-nic-tvÌm \T1/pcr/m/n/12 o
 nIntraModeEvaluated()\T1/lmr/m/n/12 . 
  []
 
 [45] [46]
-Overfull \hbox (0.57578pt too wide) in paragraph at lines 1323--1324
+Overfull \hbox (0.57578pt too wide) in paragraph at lines 1325--1326
 \T1/lmr/m/n/12 £enÌ stan-dard-nÌho kÛ-do-v·nÌ snÌmku. Ne-vy-∫a-duje proto opa-k
 o-vanÈ pro-v·-d•nÌ RDO
  []
 
 [47]
-Overfull \hbox (2.565pt too wide) in paragraph at lines 1358--1359
+Overfull \hbox (2.565pt too wide) in paragraph at lines 1360--1361
 []\T1/lmr/m/n/12 P∞ed v˝-po-£tem skript ov•∞Ì shodu roz-li-≤enÌ, snÌm-kovÈ frek
 -vence i po-£tu snÌmk∑
  []
 
 [48] [49]
-Overfull \hbox (0.3507pt too wide) in paragraph at lines 1383--1384
+Overfull \hbox (0.3507pt too wide) in paragraph at lines 1385--1386
 \T1/lmr/m/n/12 VygenerovanÈ ∞e-≤enÌ \T1/pcr/m/n/12 build/HM.sln \T1/lmr/m/n/12 
 se potÈ ote-v∞e ve Vi-sual Stu-diu a pro-
  []
 
 
-Overfull \hbox (0.57014pt too wide) in paragraph at lines 1400--1401
+Overfull \hbox (0.57014pt too wide) in paragraph at lines 1402--1403
 []\T1/lmr/m/n/12 Funk£nost do-po-ru-£uji ov•-∞it kr·t-k˝m tes-tem: ze slo∫ky \T
 1/pcr/m/n/12 gui/data/videos/
  []
 
 [50]
-Overfull \hbox (2.02473pt too wide) in paragraph at lines 1417--1418
+Overfull \hbox (2.02473pt too wide) in paragraph at lines 1419--1420
 \T1/pcr/m/n/12 .bin \T1/lmr/m/n/12 a re-kon-stru-o-van· sek-vence \T1/pcr/m/n/1
 2 .yuv \T1/lmr/m/n/12 ulo-∫en· ve slo∫ce \T1/pcr/m/n/12 data/outputs/\T1/lmr/m/
 n/12 . 
@@ -1718,67 +1718,67 @@ n/12 .
 <img/main_menu.png, id=803, 678.03313pt x 626.84187pt>
 File: img/main_menu.png Graphic file (type png)
 <use img/main_menu.png>
-Package pdftex.def Info: img/main_menu.png  used on input line 1435.
+Package pdftex.def Info: img/main_menu.png  used on input line 1437.
 (pdftex.def)             Requested size: 368.54857pt x 340.71817pt.
 [51] [52
 pdfTeX warning (ext4): destination with the same identifier (name{figure.14}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1450     \item T
+l.1452     \item T
                   laƒç√≠tkem \uv{Vybrat video} naƒçtƒõte soubor YUV a~zkontr...
  <./img/main_menu.png>]
 <img/kodovani.png, id=814, 678.03313pt x 626.84187pt>
 File: img/kodovani.png Graphic file (type png)
 <use img/kodovani.png>
-Package pdftex.def Info: img/kodovani.png  used on input line 1468.
+Package pdftex.def Info: img/kodovani.png  used on input line 1470.
 (pdftex.def)             Requested size: 368.54857pt x 340.71817pt.
  [53] [54
 pdfTeX warning (ext4): destination with the same identifier (name{figure.15}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1486 	 \item T
+l.1488 	 \item T
                 laƒç√≠tkem \uv{Vybrat stego-video} naƒçtƒõte vygenerovan√Ω k...
  <./img/kodovani.png>]
 <img/dekodovani.png, id=831, 678.03313pt x 626.84187pt>
 File: img/dekodovani.png Graphic file (type png)
 <use img/dekodovani.png>
-Package pdftex.def Info: img/dekodovani.png  used on input line 1498.
+Package pdftex.def Info: img/dekodovani.png  used on input line 1500.
 (pdftex.def)             Requested size: 368.54857pt x 340.71817pt.
  [55] [56
 pdfTeX warning (ext4): destination with the same identifier (name{figure.16}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1518 E
+l.1520 E
         xperiment√°ln√≠ postup byl u~v≈°ech sekvenc√≠ shodn√Ω: nejprve jsem ...
  <./img/dekodovani.png>]
-Overfull \hbox (3.15889pt too wide) in paragraph at lines 1518--1519
+Overfull \hbox (3.15889pt too wide) in paragraph at lines 1520--1521
 \T1/lmr/m/n/12 ve slo∫ce \T1/pcr/m/n/12 gui/data/origHM/ \T1/lmr/m/n/12 a slou∫
 Ì jako re-fe-rence pro v˝-po-£et me-t-rik dPSNR
  []
 
 [57]
-Overfull \hbox (2.1553pt too wide) in paragraph at lines 1547--1548
+Overfull \hbox (2.1553pt too wide) in paragraph at lines 1549--1550
 []\T1/lmr/m/n/12 Dopl¨kov• se kva-lita po-su-zuje po-mocÌ \T1/lmr/m/it/12 in-de
 xu struk-tu-r·lnÌ po-dob-nosti \T1/lmr/m/n/12 (\T1/lmr/m/it/12 Structu-
  []
 
 
-Overfull \hbox (8.20753pt too wide) in paragraph at lines 1563--1564
+Overfull \hbox (8.20753pt too wide) in paragraph at lines 1565--1566
 \T1/lmr/m/n/12 SteganografickÈ z·-sahy zpra-vi-dla na-ru-≤ujÌ op-ti-ma-li-zaci 
 rych-losti a zkres-lenÌ (RDO),
  []
 
 [58]
-Overfull \hbox (6.33151pt too wide) in paragraph at lines 1579--1580
+Overfull \hbox (6.33151pt too wide) in paragraph at lines 1581--1582
 \T1/lmr/m/n/12 d•-lila do t∞Ì sku-pin po £ty∞ech sek-ven-cÌch. Za-∞a-zenÌ hra-n
 i£-nÌch sek-vencÌ (\T1/pcr/m/n/12 foreman\T1/lmr/m/n/12 ,
  []
 
 
-Overfull \hbox (3.45749pt too wide) in paragraph at lines 1640--1664
+Overfull \hbox (3.45749pt too wide) in paragraph at lines 1642--1666
  [][] 
  []
 
@@ -1787,15 +1787,15 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.4}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1668 
+l.1670 
        
 pdfTeX warning (ext4): destination with the same identifier (name{table.5}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1668 
+l.1670 
        ]
-Overfull \hbox (3.45749pt too wide) in paragraph at lines 1682--1706
+Overfull \hbox (3.45749pt too wide) in paragraph at lines 1684--1708
  [][] 
  []
 
@@ -1804,14 +1804,20 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.6}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1710 
+l.1712 
        ]
-Overfull \hbox (3.45749pt too wide) in paragraph at lines 1727--1751
+Overfull \hbox (5.69478pt too wide) in paragraph at lines 1720--1721
+\T1/lmr/m/n/12 roz-dÌ-lo-vÈho vek-toru MVD [[][]13[][]]. Kon-fi-gu-race \T1/pcr
+/m/n/12 encoder_lowdelay_P_main.cfg
+ []
+
+
+Overfull \hbox (3.45749pt too wide) in paragraph at lines 1729--1753
  [][] 
  []
 
 
-Overfull \hbox (5.81282pt too wide) in paragraph at lines 1754--1755
+Overfull \hbox (5.81282pt too wide) in paragraph at lines 1756--1757
 \T1/lmr/m/n/12 s dy-na-mi-kou po-hybu, ale takÈ s kon-fi-gu-racÌ \T1/pcr/m/n/12
  encoder_lowdelay_P_main.cfg\T1/lmr/m/n/12 ,
  []
@@ -1821,25 +1827,25 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.7}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1755 
+l.1757 
        ] [63
 pdfTeX warning (ext4): destination with the same identifier (name{table.8}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1799 
+l.1801 
        ]
 <img/graf_bir.png, id=906, 549.252pt x 365.9271pt>
 File: img/graf_bir.png Graphic file (type png)
 <use img/graf_bir.png>
-Package pdftex.def Info: img/graf_bir.png  used on input line 1821.
+Package pdftex.def Info: img/graf_bir.png  used on input line 1823.
 (pdftex.def)             Requested size: 409.50119pt x 272.81981pt.
  [64] [65
 pdfTeX warning (ext4): destination with the same identifier (name{figure.17}) h
 as been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.1830 
+l.1832 
         <./img/graf_bir.png>] [66] [67
 
 ] [68
@@ -1853,6 +1859,16 @@ Package biblatex Warning: Name format 'last-first' deprecated.
 (biblatex)                Using 'family-given' now.
 
 
+Overfull \hbox (3.93188pt too wide) in paragraph at lines 1923--1923
+\T1/lmr/m/n/12 Ste-ga-no-gra-phy Using Syndrome-Trellis Co-des. \T1/lmr/m/it/12
+ IEEE Transacti-ons on In-for-mation
+ []
+
+
+Package biblatex Warning: '\mkdaterangeiso8601' is deprecated.
+(biblatex)                Please use '\mkdaterangeiso'.
+
+
 Package biblatex Warning: '\mkdaterangeiso8601' is deprecated.
 (biblatex)                Please use '\mkdaterangeiso'.
 
@@ -1863,27 +1879,16 @@ Package biblatex Warning: '\mkdaterangeiso8601' is deprecated.
 [70
 
 ]
-
-Package biblatex Warning: '\mkdaterangeiso8601' is deprecated.
-(biblatex)                Please use '\mkdaterangeiso'.
-
-
-Package biblatex Warning: '\mkdaterangeiso8601' is deprecated.
-(biblatex)                Please use '\mkdaterangeiso'.
-
-[71]
-Overfull \hbox (5.51987pt too wide) in paragraph at lines 1921--1921
+Overfull \hbox (5.51987pt too wide) in paragraph at lines 1923--1923
 []\T1/lmr/m/n/12 Liu, Jin-dou; Li, Zha-o-hong; Ji-ang, Xinghao; Zhang, Zhen-zhe
 n. A High-Performance
  []
 
 
-Overfull \hbox (3.93188pt too wide) in paragraph at lines 1921--1921
-\T1/lmr/m/n/12 Ste-ga-no-gra-phy Using Syndrome-Trellis Co-des. \T1/lmr/m/it/12
- IEEE Transacti-ons on In-for-mation
- []
+Package biblatex Warning: '\mkdaterangeiso8601' is deprecated.
+(biblatex)                Please use '\mkdaterangeiso'.
 
-[72]
+[71] [72]
 No file kidiplom.ind.
 
 Package glossaries Warning: No \printglossary or \printglossaries found. 
@@ -1899,8 +1904,8 @@ Package logreq Info: Writing requests to 'kidiplom.run.xml'.
  ) 
 Here is how much of TeX's memory you used:
  30800 strings out of 475386
- 560491 string characters out of 2776905
- 1484654 words of memory out of 3000000
+ 560642 string characters out of 2776905
+ 1484619 words of memory out of 3000000
  51334 multiletter control sequences out of 15000+600000
  578438 words of font info for 97 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -1924,7 +1929,7 @@ ers/natal/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Us
 ers/natal/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Use
 rs/natal/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrb8a.pfb><C:/U
 sers/natal/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb>
-Output written on kidiplom.pdf (72 pages, 2700284 bytes).
+Output written on kidiplom.pdf (72 pages, 2700248 bytes).
 PDF statistics:
  1398 PDF objects out of 1440 (max. 8388607)
  256 named destinations out of 1000 (max. 500000)

@@ -18,7 +18,243 @@
 
 
 \refsection{0}
-  \datalist[entry]{none/global//global/global}
+  \datalist[entry]{nty/global//global/global}
+    \entry{aly2011}{article}{}
+      \name{author}{1}{}{%
+        {{hash=164010ffe77776cb06176eca48ea37b4}{%
+           family={Aly},
+           familyi={A\bibinitperiod},
+           given={Hussein\bibnamedelima A.},
+           giveni={H\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \strng{namehash}{164010ffe77776cb06176eca48ea37b4}
+      \strng{fullhash}{164010ffe77776cb06176eca48ea37b4}
+      \strng{bibnamehash}{164010ffe77776cb06176eca48ea37b4}
+      \strng{authorbibnamehash}{164010ffe77776cb06176eca48ea37b4}
+      \strng{authornamehash}{164010ffe77776cb06176eca48ea37b4}
+      \strng{authorfullhash}{164010ffe77776cb06176eca48ea37b4}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Information Forensics and Security}
+      \field{number}{1}
+      \field{title}{Data Hiding in Motion Vectors of Compressed Video Based on Their Associated Prediction Error}
+      \field{volume}{6}
+      \field{year}{2011}
+      \field{pages}{14\bibrangedash 18}
+      \range{pages}{5}
+      \verb{doi}
+      \verb 10.1109/TIFS.2010.2090520
+      \endverb
+    \endentry
+    \entry{method_3A}{article}{}
+      \name{author}{2}{}{%
+        {{hash=3be07469e2db4522e796f743ea435c48}{%
+           family={Bo},
+           familyi={B\bibinitperiod},
+           given={Peng},
+           giveni={P\bibinitperiod}}}%
+        {{hash=d1deec5a4480ebe4217735dbe8feaf67}{%
+           family={Jie},
+           familyi={J\bibinitperiod},
+           given={Yang},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{8a590998e55bca81b1e336c50a92b507}
+      \strng{fullhash}{8a590998e55bca81b1e336c50a92b507}
+      \strng{bibnamehash}{8a590998e55bca81b1e336c50a92b507}
+      \strng{authorbibnamehash}{8a590998e55bca81b1e336c50a92b507}
+      \strng{authornamehash}{8a590998e55bca81b1e336c50a92b507}
+      \strng{authorfullhash}{8a590998e55bca81b1e336c50a92b507}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{2405-8963}
+      \field{journaltitle}{IFAC-PapersOnLine}
+      \field{number}{17}
+      \field{title}{A Reversible Information Hiding Method Based on {HEVC}}
+      \field{volume}{51}
+      \field{year}{2018}
+      \field{pages}{238\bibrangedash 243}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.1016/j.ifacol.2018.08.160
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S2405896318312783
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S2405896318312783
+      \endverb
+    \endentry
+    \entry{vvc_overview}{article}{}
+      \name{author}{7}{}{%
+        {{hash=c3e5955e99ff52774735d6003f59137c}{%
+           family={Bross},
+           familyi={B\bibinitperiod},
+           given={Benjamin},
+           giveni={B\bibinitperiod}}}%
+        {{hash=18450409abacc34d651f65d53e7e989e}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Ye-Kui},
+           giveni={Y\bibinithyphendelim K\bibinitperiod}}}%
+        {{hash=5d83cfdd82b7861c83256efc7a442d6c}{%
+           family={Ye},
+           familyi={Y\bibinitperiod},
+           given={Yan},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=36c047048acd08560ca8d536b5fb8b58}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Shan},
+           giveni={S\bibinitperiod}}}%
+        {{hash=2a000bd2d95dbe7f8d973ad9e449dfa2}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Jianle},
+           giveni={J\bibinitperiod}}}%
+        {{hash=250e65846e0a4808878c862a83418772}{%
+           family={Sullivan},
+           familyi={S\bibinitperiod},
+           given={Gary\bibnamedelima J.},
+           giveni={G\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=d9d8244828a82d17000f8c0092258a9b}{%
+           family={Ohm},
+           familyi={O\bibinitperiod},
+           given={Jens-Rainer},
+           giveni={J\bibinithyphendelim R\bibinitperiod}}}%
+      }
+      \strng{namehash}{1cd7e0ef2da1e7ba69a57baa04993340}
+      \strng{fullhash}{3cbb8e530685a68f2a3779e2b8b0fa26}
+      \strng{bibnamehash}{1cd7e0ef2da1e7ba69a57baa04993340}
+      \strng{authorbibnamehash}{1cd7e0ef2da1e7ba69a57baa04993340}
+      \strng{authornamehash}{1cd7e0ef2da1e7ba69a57baa04993340}
+      \strng{authorfullhash}{3cbb8e530685a68f2a3779e2b8b0fa26}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Circuits and Systems for Video Technology}
+      \field{number}{10}
+      \field{title}{Overview of the Versatile Video Coding ({VVC}) Standard and Its Applications}
+      \field{volume}{31}
+      \field{year}{2021}
+      \field{pages}{3736\bibrangedash 3764}
+      \range{pages}{29}
+      \verb{doi}
+      \verb 10.1109/TCSVT.2021.3101953
+      \endverb
+    \endentry
+    \entry{dutta2016}{article}{}
+      \name{author}{2}{}{%
+        {{hash=c725c8bb015f598bd0852dad933cd66e}{%
+           family={Dutta},
+           familyi={D\bibinitperiod},
+           given={Tanima},
+           giveni={T\bibinitperiod}}}%
+        {{hash=d5952f5fea1aba019a081193578259bb}{%
+           family={Gupta},
+           familyi={G\bibinitperiod},
+           given={Hari\bibnamedelima Prabhat},
+           giveni={H\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \strng{namehash}{d2893d533a62c5b35dd9168be36bb71e}
+      \strng{fullhash}{d2893d533a62c5b35dd9168be36bb71e}
+      \strng{bibnamehash}{d2893d533a62c5b35dd9168be36bb71e}
+      \strng{authorbibnamehash}{d2893d533a62c5b35dd9168be36bb71e}
+      \strng{authornamehash}{d2893d533a62c5b35dd9168be36bb71e}
+      \strng{authorfullhash}{d2893d533a62c5b35dd9168be36bb71e}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{1047-3203}
+      \field{journaltitle}{Journal of Visual Communication and Image Representation}
+      \field{title}{A Robust Watermarking Framework for High Efficiency Video Coding ({HEVC})-Encoded Video with Blind Extraction Process}
+      \field{volume}{38}
+      \field{year}{2016}
+      \field{pages}{29\bibrangedash 44}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1016/j.jvcir.2015.12.007
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S1047320315002473
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S1047320315002473
+      \endverb
+    \endentry
+    \entry{STCCodes}{article}{}
+      \name{author}{3}{}{%
+        {{hash=c0fee39e77b80e9d4f1152f8a21333e5}{%
+           family={Filler},
+           familyi={F\bibinitperiod},
+           given={Tomáš},
+           giveni={T\bibinitperiod}}}%
+        {{hash=5ef7b9eff4a904db9f34de83df3fc5e5}{%
+           family={Judas},
+           familyi={J\bibinitperiod},
+           given={Jan},
+           giveni={J\bibinitperiod}}}%
+        {{hash=0b7ff038c1a27c940c01a4fd0cc68365}{%
+           family={Fridrich},
+           familyi={F\bibinitperiod},
+           given={Jessica},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{c74a69418f8deec52115053565604823}
+      \strng{fullhash}{c74a69418f8deec52115053565604823}
+      \strng{bibnamehash}{c74a69418f8deec52115053565604823}
+      \strng{authorbibnamehash}{c74a69418f8deec52115053565604823}
+      \strng{authornamehash}{c74a69418f8deec52115053565604823}
+      \strng{authorfullhash}{c74a69418f8deec52115053565604823}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Information Forensics and Security}
+      \field{number}{3}
+      \field{title}{Minimizing Additive Distortion in Steganography Using Syndrome-Trellis Codes}
+      \field{volume}{6}
+      \field{year}{2011}
+      \field{pages}{920\bibrangedash 935}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1109/TIFS.2011.2134094
+      \endverb
+    \endentry
+    \entry{hevc_hm_doc}{online}{}
+      \name{author}{1}{}{%
+        {{hash=56485d2b69298dfc9396df64997e1d00}{%
+           family={{Fraunhofer Heinrich Hertz Institute}},
+           familyi={F\bibinitperiod}}}%
+      }
+      \strng{namehash}{56485d2b69298dfc9396df64997e1d00}
+      \strng{fullhash}{56485d2b69298dfc9396df64997e1d00}
+      \strng{bibnamehash}{56485d2b69298dfc9396df64997e1d00}
+      \strng{authorbibnamehash}{56485d2b69298dfc9396df64997e1d00}
+      \strng{authornamehash}{56485d2b69298dfc9396df64997e1d00}
+      \strng{authorfullhash}{56485d2b69298dfc9396df64997e1d00}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{HEVC Reference Software (HM) Documentation}}
+      \field{urlday}{27}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://hevc.hhi.fraunhofer.de/HM-doc/index.html
+      \endverb
+      \verb{url}
+      \verb https://hevc.hhi.fraunhofer.de/HM-doc/index.html
+      \endverb
+    \endentry
     \entry{Fridrich2010}{book}{}
       \name{author}{1}{}{%
         {{hash=0b7ff038c1a27c940c01a4fd0cc68365}{%
@@ -39,8 +275,8 @@
       \strng{authorbibnamehash}{0b7ff038c1a27c940c01a4fd0cc68365}
       \strng{authornamehash}{0b7ff038c1a27c940c01a4fd0cc68365}
       \strng{authorfullhash}{0b7ff038c1a27c940c01a4fd0cc68365}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{isbn}{978-0-521-19019-0}
@@ -49,6 +285,261 @@
       \field{dateera}{ce}
       \verb{doi}
       \verb 10.1017/CBO9781139192903
+      \endverb
+    \endentry
+    \entry{method_1A}{article}{}
+      \name{author}{5}{}{%
+        {{hash=4c2c3b1ba7856f90422d3862feb8ac20}{%
+           family={Chang},
+           familyi={C\bibinitperiod},
+           given={Po-Chun},
+           giveni={P\bibinithyphendelim C\bibinitperiod}}}%
+        {{hash=0196ba95cee9a287c42c73a6ac9aea11}{%
+           family={Chung},
+           familyi={C\bibinitperiod},
+           given={Kuo-Liang},
+           giveni={K\bibinithyphendelim L\bibinitperiod}}}%
+        {{hash=ec2e766c310c3f114ffab64cb361b455}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Jiann-Jone},
+           giveni={J\bibinithyphendelim J\bibinitperiod}}}%
+        {{hash=528badc3e0cf3da29da9d421568c598a}{%
+           family={Lin},
+           familyi={L\bibinitperiod},
+           given={Chien-Hsiung},
+           giveni={C\bibinithyphendelim H\bibinitperiod}}}%
+        {{hash=9463cdd1a709d73c0d16d721f8e14257}{%
+           family={Lin},
+           familyi={L\bibinitperiod},
+           given={Tseng-Jung},
+           giveni={T\bibinithyphendelim J\bibinitperiod}}}%
+      }
+      \strng{namehash}{157e81dd7613adc6383b4c57b1f6f46a}
+      \strng{fullhash}{157e81dd7613adc6383b4c57b1f6f46a}
+      \strng{bibnamehash}{157e81dd7613adc6383b4c57b1f6f46a}
+      \strng{authorbibnamehash}{157e81dd7613adc6383b4c57b1f6f46a}
+      \strng{authornamehash}{157e81dd7613adc6383b4c57b1f6f46a}
+      \strng{authorfullhash}{157e81dd7613adc6383b4c57b1f6f46a}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{1047-3203}
+      \field{journaltitle}{Journal of Visual Communication and Image Representation}
+      \field{number}{2}
+      \field{title}{A {DCT}/{DST}-Based Error Propagation-Free Data Hiding Algorithm for {HEVC} Intra-Coded Frames}
+      \field{volume}{25}
+      \field{year}{2014}
+      \field{pages}{239\bibrangedash 253}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1016/j.jvcir.2013.10.007
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S1047320313001879
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S1047320313001879
+      \endverb
+    \endentry
+    \entry{hm_software}{online}{}
+      \name{author}{1}{}{%
+        {{hash=3099c24f59a34653057be156bd5ce784}{%
+           family={{Joint Collaborative Team on Video Coding (JCT-VC)}},
+           familyi={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{3099c24f59a34653057be156bd5ce784}
+      \strng{fullhash}{3099c24f59a34653057be156bd5ce784}
+      \strng{bibnamehash}{3099c24f59a34653057be156bd5ce784}
+      \strng{authorbibnamehash}{3099c24f59a34653057be156bd5ce784}
+      \strng{authornamehash}{3099c24f59a34653057be156bd5ce784}
+      \strng{authorfullhash}{3099c24f59a34653057be156bd5ce784}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{HM Reference Software Repository}}
+      \field{urlday}{24}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://vcgit.hhi.fraunhofer.de/jvet/HM
+      \endverb
+      \verb{url}
+      \verb https://vcgit.hhi.fraunhofer.de/jvet/HM
+      \endverb
+    \endentry
+    \entry{hevc_cu_structure_online}{online}{}
+      \name{author}{1}{}{%
+        {{hash=13308dbd1695e61331a5b6862f3aed0d}{%
+           family={Kwon},
+           familyi={K\bibinitperiod},
+           given={Do-Kyoung},
+           giveni={D\bibinithyphendelim K\bibinitperiod}}}%
+      }
+      \strng{namehash}{13308dbd1695e61331a5b6862f3aed0d}
+      \strng{fullhash}{13308dbd1695e61331a5b6862f3aed0d}
+      \strng{bibnamehash}{13308dbd1695e61331a5b6862f3aed0d}
+      \strng{authorbibnamehash}{13308dbd1695e61331a5b6862f3aed0d}
+      \strng{authornamehash}{13308dbd1695e61331a5b6862f3aed0d}
+      \strng{authorfullhash}{13308dbd1695e61331a5b6862f3aed0d}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{HEVC} -- What Are {CTU}, {CU}, {CTB}, {CB}, {PB}, and {TB}}
+      \field{urlday}{20}
+      \field{urlmonth}{8}
+      \field{urlyear}{2026}
+      \field{year}{2012}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://codesequoia.wordpress.com/2012/10/28/hevc-ctu-cu-ctb-cb-pb-and-tb/
+      \endverb
+      \verb{url}
+      \verb https://codesequoia.wordpress.com/2012/10/28/hevc-ctu-cu-ctb-cb-pb-and-tb/
+      \endverb
+    \endentry
+    \entry{li2025_mvp}{article}{}
+      \name{author}{6}{}{%
+        {{hash=bc20e54573d2db853852f86802ab83de}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Jun},
+           giveni={J\bibinitperiod}}}%
+        {{hash=227f0f201d419c81979bee24c6ac28c0}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Minqing},
+           giveni={M\bibinitperiod}}}%
+        {{hash=4ded3fbd5ae0db5405448bc9228709cd}{%
+           family={Niu},
+           familyi={N\bibinitperiod},
+           given={Ke},
+           giveni={K\bibinitperiod}}}%
+        {{hash=10b124f7fab6fb6fe86740459a498c01}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yingnan},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=8d4a3a3fa844b8c3606403ab39f07870}{%
+           family={Ke},
+           familyi={K\bibinitperiod},
+           given={Yan},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=da484dc76c852fa53dcb2663bef7ee72}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Xiaoyuan},
+           giveni={X\bibinitperiod}}}%
+      }
+      \strng{namehash}{501b21768a59b522aa7c7053628fc261}
+      \strng{fullhash}{ab550e209aec6c1f9dd26de818929f52}
+      \strng{bibnamehash}{501b21768a59b522aa7c7053628fc261}
+      \strng{authorbibnamehash}{501b21768a59b522aa7c7053628fc261}
+      \strng{authornamehash}{501b21768a59b522aa7c7053628fc261}
+      \strng{authorfullhash}{ab550e209aec6c1f9dd26de818929f52}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Tsinghua Science and Technology}
+      \field{number}{2}
+      \field{title}{High-Security {HEVC} Video Steganography Method Using the Motion Vector Prediction Index and Motion Vector Difference}
+      \field{volume}{30}
+      \field{year}{2025}
+      \field{pages}{813\bibrangedash 829}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.26599/TST.2024.9010016
+      \endverb
+    \endentry
+    \entry{liu2022_pu}{article}{}
+      \name{author}{4}{}{%
+        {{hash=45075b8ebf5c457b7a9a5f5b3627ca55}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Jindou},
+           giveni={J\bibinitperiod}}}%
+        {{hash=5884e27c65c7d92c7f1a9b8f818b11d0}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Zhaohong},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=b018fc1fc7a0b588b37b10a1a55186f6}{%
+           family={Jiang},
+           familyi={J\bibinitperiod},
+           given={Xinghao},
+           giveni={X\bibinitperiod}}}%
+        {{hash=d25bef8680ae974c26371eb9e3d4b43c}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Zhenzhen},
+           giveni={Z\bibinitperiod}}}%
+      }
+      \strng{namehash}{a804bf61b8f7ff5ba8ae8b1916e64540}
+      \strng{fullhash}{a804bf61b8f7ff5ba8ae8b1916e64540}
+      \strng{bibnamehash}{a804bf61b8f7ff5ba8ae8b1916e64540}
+      \strng{authorbibnamehash}{a804bf61b8f7ff5ba8ae8b1916e64540}
+      \strng{authornamehash}{a804bf61b8f7ff5ba8ae8b1916e64540}
+      \strng{authorfullhash}{a804bf61b8f7ff5ba8ae8b1916e64540}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Multimedia}
+      \field{title}{A High-Performance {CNN}-Applied {HEVC} Steganography Based on Diamond-Coded {PU} Partition Modes}
+      \field{volume}{24}
+      \field{year}{2022}
+      \field{pages}{2084\bibrangedash 2097}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1109/TMM.2021.3075858
+      \endverb
+    \endentry
+    \entry{method_3C}{article}{}
+      \name{author}{4}{}{%
+        {{hash=23890b9020f88adff1821a7ef4635edb}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Shuowei},
+           giveni={S\bibinitperiod}}}%
+        {{hash=98b77f6c60d2639974794086f55dfa76}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Beibei},
+           giveni={B\bibinitperiod}}}%
+        {{hash=f44121cf45fdb59de7c88bcdc322a3c2}{%
+           family={Hu},
+           familyi={H\bibinitperiod},
+           given={Yongjian},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=8b0d91544dfa8311626ea3ba8bab894d}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Xianfeng},
+           giveni={X\bibinitperiod}}}%
+      }
+      \strng{namehash}{b0329261bb224cfe8519683db5457e68}
+      \strng{fullhash}{b0329261bb224cfe8519683db5457e68}
+      \strng{bibnamehash}{b0329261bb224cfe8519683db5457e68}
+      \strng{authorbibnamehash}{b0329261bb224cfe8519683db5457e68}
+      \strng{authornamehash}{b0329261bb224cfe8519683db5457e68}
+      \strng{authorfullhash}{b0329261bb224cfe8519683db5457e68}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Signal Processing Letters}
+      \field{title}{Non-Degraded Adaptive {HEVC} Steganography by Advanced Motion Vector Prediction}
+      \field{volume}{28}
+      \field{year}{2021}
+      \field{pages}{1843\bibrangedash 1847}
+      \range{pages}{5}
+      \verb{doi}
+      \verb 10.1109/LSP.2021.3111565
       \endverb
     \endentry
     \entry{liu2019_survey}{article}{}
@@ -85,8 +576,8 @@
       \strng{authorbibnamehash}{bfb3e7bafccfddc11d834124cd2cf7db}
       \strng{authornamehash}{bfb3e7bafccfddc11d834124cd2cf7db}
       \strng{authorfullhash}{bfb3e7bafccfddc11d834124cd2cf7db}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{issn}{0925-2312}
@@ -135,8 +626,8 @@
       \strng{authorbibnamehash}{bb840e1adf12078ab79d8441d58e9329}
       \strng{authornamehash}{bb840e1adf12078ab79d8441d58e9329}
       \strng{authorfullhash}{bb840e1adf12078ab79d8441d58e9329}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{IEEE Transactions on Circuits and Systems for Video Technology}
@@ -149,63 +640,39 @@
       \verb 10.1109/TCSVT.2012.2221191
       \endverb
     \endentry
-    \entry{vvc_overview}{article}{}
-      \name{author}{7}{}{%
-        {{hash=c3e5955e99ff52774735d6003f59137c}{%
-           family={Bross},
-           familyi={B\bibinitperiod},
-           given={Benjamin},
-           giveni={B\bibinitperiod}}}%
-        {{hash=18450409abacc34d651f65d53e7e989e}{%
-           family={Wang},
-           familyi={W\bibinitperiod},
-           given={Ye-Kui},
-           giveni={Y\bibinithyphendelim K\bibinitperiod}}}%
-        {{hash=5d83cfdd82b7861c83256efc7a442d6c}{%
-           family={Ye},
-           familyi={Y\bibinitperiod},
-           given={Yan},
+    \entry{tew2014}{inproceedings}{}
+      \name{author}{2}{}{%
+        {{hash=29d44d1277241d6b6b81010dae22b34b}{%
+           family={Tew},
+           familyi={T\bibinitperiod},
+           given={Yiqi},
            giveni={Y\bibinitperiod}}}%
-        {{hash=36c047048acd08560ca8d536b5fb8b58}{%
-           family={Liu},
-           familyi={L\bibinitperiod},
-           given={Shan},
-           giveni={S\bibinitperiod}}}%
-        {{hash=2a000bd2d95dbe7f8d973ad9e449dfa2}{%
-           family={Chen},
-           familyi={C\bibinitperiod},
-           given={Jianle},
-           giveni={J\bibinitperiod}}}%
-        {{hash=250e65846e0a4808878c862a83418772}{%
-           family={Sullivan},
-           familyi={S\bibinitperiod},
-           given={Gary\bibnamedelima J.},
-           giveni={G\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
-        {{hash=d9d8244828a82d17000f8c0092258a9b}{%
-           family={Ohm},
-           familyi={O\bibinitperiod},
-           given={Jens-Rainer},
-           giveni={J\bibinithyphendelim R\bibinitperiod}}}%
+        {{hash=19dbf94cd71577c101f6a7bab451a2f7}{%
+           family={Wong},
+           familyi={W\bibinitperiod},
+           given={Koksheik},
+           giveni={K\bibinitperiod}}}%
       }
-      \strng{namehash}{1cd7e0ef2da1e7ba69a57baa04993340}
-      \strng{fullhash}{3cbb8e530685a68f2a3779e2b8b0fa26}
-      \strng{bibnamehash}{1cd7e0ef2da1e7ba69a57baa04993340}
-      \strng{authorbibnamehash}{1cd7e0ef2da1e7ba69a57baa04993340}
-      \strng{authornamehash}{1cd7e0ef2da1e7ba69a57baa04993340}
-      \strng{authorfullhash}{3cbb8e530685a68f2a3779e2b8b0fa26}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{8e7bf175f42c59f3b8543575eaec73af}
+      \strng{fullhash}{8e7bf175f42c59f3b8543575eaec73af}
+      \strng{bibnamehash}{8e7bf175f42c59f3b8543575eaec73af}
+      \strng{authorbibnamehash}{8e7bf175f42c59f3b8543575eaec73af}
+      \strng{authornamehash}{8e7bf175f42c59f3b8543575eaec73af}
+      \strng{authorfullhash}{8e7bf175f42c59f3b8543575eaec73af}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{IEEE Transactions on Circuits and Systems for Video Technology}
-      \field{number}{10}
-      \field{title}{Overview of the Versatile Video Coding ({VVC}) Standard and Its Applications}
-      \field{volume}{31}
-      \field{year}{2021}
-      \field{pages}{3736\bibrangedash 3764}
-      \range{pages}{29}
+      \field{booktitle}{2014 IEEE International Conference on Image Processing (ICIP)}
+      \field{title}{Information Hiding in {HEVC} Standard Using Adaptive Coding Block Size Decision}
+      \field{year}{2014}
+      \field{pages}{5502\bibrangedash 5506}
+      \range{pages}{5}
       \verb{doi}
-      \verb 10.1109/TCSVT.2021.3101953
+      \verb 10.1109/ICIP.2014.7026113
       \endverb
     \endentry
     \entry{bakalarka}{thesis}{}
@@ -228,8 +695,8 @@
       \strng{authorbibnamehash}{f95bd2c5976880bc9a70bbd86613592e}
       \strng{authornamehash}{f95bd2c5976880bc9a70bbd86613592e}
       \strng{authorfullhash}{f95bd2c5976880bc9a70bbd86613592e}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{note}{Vedoucí práce: doc. RNDr. Eduard Bartl, Ph.D.}
@@ -248,60 +715,106 @@
       \verb https://theses.cz/id/7gh9m0/
       \endverb
     \endentry
-    \entry{method_1A}{article}{}
-      \name{author}{5}{}{%
-        {{hash=4c2c3b1ba7856f90422d3862feb8ac20}{%
-           family={Chang},
-           familyi={C\bibinitperiod},
-           given={Po-Chun},
-           giveni={P\bibinithyphendelim C\bibinitperiod}}}%
-        {{hash=0196ba95cee9a287c42c73a6ac9aea11}{%
-           family={Chung},
-           familyi={C\bibinitperiod},
-           given={Kuo-Liang},
-           giveni={K\bibinithyphendelim L\bibinitperiod}}}%
-        {{hash=ec2e766c310c3f114ffab64cb361b455}{%
-           family={Chen},
-           familyi={C\bibinitperiod},
-           given={Jiann-Jone},
+    \entry{wang2015_angle}{article}{}
+      \name{author}{4}{}{%
+        {{hash=24902e6b554c03883b7484f9444c5b5a}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Jia-Ji},
            giveni={J\bibinithyphendelim J\bibinitperiod}}}%
-        {{hash=528badc3e0cf3da29da9d421568c598a}{%
-           family={Lin},
+        {{hash=d4a7dd763981cc5f03f89beb40d0a749}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Rang-Ding},
+           giveni={R\bibinithyphendelim D\bibinitperiod}}}%
+        {{hash=ff76ddeff54f22567d611c63bd78ccac}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Da-Wen},
+           giveni={D\bibinithyphendelim W\bibinitperiod}}}%
+        {{hash=be6f1b6df7f1ddfafad18806238fa391}{%
+           family={Li},
            familyi={L\bibinitperiod},
-           given={Chien-Hsiung},
-           giveni={C\bibinithyphendelim H\bibinitperiod}}}%
-        {{hash=9463cdd1a709d73c0d16d721f8e14257}{%
-           family={Lin},
-           familyi={L\bibinitperiod},
-           given={Tseng-Jung},
-           giveni={T\bibinithyphendelim J\bibinitperiod}}}%
+           given={Wei},
+           giveni={W\bibinitperiod}}}%
       }
-      \strng{namehash}{157e81dd7613adc6383b4c57b1f6f46a}
-      \strng{fullhash}{157e81dd7613adc6383b4c57b1f6f46a}
-      \strng{bibnamehash}{157e81dd7613adc6383b4c57b1f6f46a}
-      \strng{authorbibnamehash}{157e81dd7613adc6383b4c57b1f6f46a}
-      \strng{authornamehash}{157e81dd7613adc6383b4c57b1f6f46a}
-      \strng{authorfullhash}{157e81dd7613adc6383b4c57b1f6f46a}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \strng{namehash}{665ac51edcfee82bdc86498025446737}
+      \strng{fullhash}{665ac51edcfee82bdc86498025446737}
+      \strng{bibnamehash}{665ac51edcfee82bdc86498025446737}
+      \strng{authorbibnamehash}{665ac51edcfee82bdc86498025446737}
+      \strng{authornamehash}{665ac51edcfee82bdc86498025446737}
+      \strng{authorfullhash}{665ac51edcfee82bdc86498025446737}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{issn}{1047-3203}
-      \field{journaltitle}{Journal of Visual Communication and Image Representation}
+      \field{journaltitle}{Journal of Software}
       \field{number}{2}
-      \field{title}{A {DCT}/{DST}-Based Error Propagation-Free Data Hiding Algorithm for {HEVC} Intra-Coded Frames}
-      \field{volume}{25}
-      \field{year}{2014}
-      \field{pages}{239\bibrangedash 253}
-      \range{pages}{15}
+      \field{title}{An Information Hiding Algorithm for {HEVC} Based on Angle Differences of Intra Prediction Mode}
+      \field{volume}{10}
+      \field{year}{2015}
+      \field{pages}{213\bibrangedash 221}
+      \range{pages}{9}
       \verb{doi}
-      \verb 10.1016/j.jvcir.2013.10.007
+      \verb 10.17706/jsw.10.2.213-221
       \endverb
       \verb{urlraw}
-      \verb https://www.sciencedirect.com/science/article/pii/S1047320313001879
+      \verb https://www.jsoftware.us/index.php?a=show&c=index&catid=149&id=2039&m=content
       \endverb
       \verb{url}
-      \verb https://www.sciencedirect.com/science/article/pii/S1047320313001879
+      \verb https://www.jsoftware.us/index.php?a=show&c=index&catid=149&id=2039&m=content
+      \endverb
+    \endentry
+    \entry{wang2014_ipm}{inproceedings}{}
+      \name{author}{5}{}{%
+        {{hash=59921ca082a66b3802050cda669cddfc}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Jiaji},
+           giveni={J\bibinitperiod}}}%
+        {{hash=f355ea6c678f3fc0f23b02984a9fd48f}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Rangding},
+           giveni={R\bibinitperiod}}}%
+        {{hash=be6f1b6df7f1ddfafad18806238fa391}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Wei},
+           giveni={W\bibinitperiod}}}%
+        {{hash=bde7622d5f922e3bab7f8dfd80bccc86}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Dawen},
+           giveni={D\bibinitperiod}}}%
+        {{hash=27695a1605f5fc3b37572acaa9300f88}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Meiling},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Atlantis Press}%
+      }
+      \strng{namehash}{4f7fcfcf6877018a881caf9512cfc598}
+      \strng{fullhash}{4f7fcfcf6877018a881caf9512cfc598}
+      \strng{bibnamehash}{4f7fcfcf6877018a881caf9512cfc598}
+      \strng{authorbibnamehash}{4f7fcfcf6877018a881caf9512cfc598}
+      \strng{authornamehash}{4f7fcfcf6877018a881caf9512cfc598}
+      \strng{authorfullhash}{4f7fcfcf6877018a881caf9512cfc598}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 3rd International Conference on Computer Science and Service System}
+      \field{month}{6}
+      \field{series}{Advances in Intelligent Systems Research}
+      \field{title}{A Large-Capacity Information Hiding Method for {HEVC} Video}
+      \field{year}{2014}
+      \field{pages}{139\bibrangedash 142}
+      \range{pages}{4}
+      \verb{doi}
+      \verb 10.2991/csss-14.2014.31
       \endverb
     \endentry
     \entry{method_2A}{inproceedings}{}
@@ -344,8 +857,8 @@
       \strng{authorbibnamehash}{78ed865f4784c7999c2ccbf15b22f997}
       \strng{authornamehash}{78ed865f4784c7999c2ccbf15b22f997}
       \strng{authorfullhash}{78ed865f4784c7999c2ccbf15b22f997}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Proceedings of the 6th ACM Workshop on Information Hiding and Multimedia Security}
@@ -359,116 +872,95 @@
       \verb 10.1145/3206004.3206020
       \endverb
     \endentry
-    \entry{method_3C}{article}{}
+    \entry{yao2015}{article}{}
       \name{author}{4}{}{%
-        {{hash=23890b9020f88adff1821a7ef4635edb}{%
-           family={Liu},
-           familyi={L\bibinitperiod},
-           given={Shuowei},
-           giveni={S\bibinitperiod}}}%
-        {{hash=98b77f6c60d2639974794086f55dfa76}{%
-           family={Liu},
-           familyi={L\bibinitperiod},
-           given={Beibei},
-           giveni={B\bibinitperiod}}}%
-        {{hash=f44121cf45fdb59de7c88bcdc322a3c2}{%
-           family={Hu},
-           familyi={H\bibinitperiod},
-           given={Yongjian},
+        {{hash=ecff557213d5c6739a6479a311daf1cd}{%
+           family={Yao},
+           familyi={Y\bibinitperiod},
+           given={Yuanzhi},
            giveni={Y\bibinitperiod}}}%
+        {{hash=bc44460ab39e264a6aed69ad0d90b175}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Weiming},
+           giveni={W\bibinitperiod}}}%
+        {{hash=944469c286535032f6c946dad972fe16}{%
+           family={Yu},
+           familyi={Y\bibinitperiod},
+           given={Nenghai},
+           giveni={N\bibinitperiod}}}%
         {{hash=8b0d91544dfa8311626ea3ba8bab894d}{%
            family={Zhao},
            familyi={Z\bibinitperiod},
            given={Xianfeng},
            giveni={X\bibinitperiod}}}%
       }
-      \strng{namehash}{b0329261bb224cfe8519683db5457e68}
-      \strng{fullhash}{b0329261bb224cfe8519683db5457e68}
-      \strng{bibnamehash}{b0329261bb224cfe8519683db5457e68}
-      \strng{authorbibnamehash}{b0329261bb224cfe8519683db5457e68}
-      \strng{authornamehash}{b0329261bb224cfe8519683db5457e68}
-      \strng{authorfullhash}{b0329261bb224cfe8519683db5457e68}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \strng{namehash}{a894ad4edf12149850711bf2cf5dce75}
+      \strng{fullhash}{a894ad4edf12149850711bf2cf5dce75}
+      \strng{bibnamehash}{a894ad4edf12149850711bf2cf5dce75}
+      \strng{authorbibnamehash}{a894ad4edf12149850711bf2cf5dce75}
+      \strng{authornamehash}{a894ad4edf12149850711bf2cf5dce75}
+      \strng{authorfullhash}{a894ad4edf12149850711bf2cf5dce75}
+      \field{sortinit}{Y}
+      \field{sortinithash}{fd67ad5a9ef0f7456bdd9aab10fe1495}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{IEEE Signal Processing Letters}
-      \field{title}{Non-Degraded Adaptive {HEVC} Steganography by Advanced Motion Vector Prediction}
-      \field{volume}{28}
-      \field{year}{2021}
-      \field{pages}{1843\bibrangedash 1847}
-      \range{pages}{5}
+      \field{journaltitle}{Multimedia Tools and Applications}
+      \field{number}{24}
+      \field{title}{Defining Embedding Distortion for Motion Vector-Based Video Steganography}
+      \field{volume}{74}
+      \field{year}{2015}
+      \field{pages}{11163\bibrangedash 11186}
+      \range{pages}{24}
       \verb{doi}
-      \verb 10.1109/LSP.2021.3111565
+      \verb 10.1007/s11042-014-2223-8
       \endverb
     \endentry
-    \entry{method_3A}{article}{}
-      \name{author}{2}{}{%
-        {{hash=3be07469e2db4522e796f743ea435c48}{%
-           family={Bo},
-           familyi={B\bibinitperiod},
-           given={Peng},
-           giveni={P\bibinitperiod}}}%
-        {{hash=d1deec5a4480ebe4217735dbe8feaf67}{%
-           family={Jie},
-           familyi={J\bibinitperiod},
-           given={Yang},
+    \entry{yin2026}{article}{}
+      \name{author}{5}{}{%
+        {{hash=0a844659c84120dac31605c6bf4ba1b1}{%
+           family={Yin},
+           familyi={Y\bibinitperiod},
+           given={Hemin},
+           giveni={H\bibinitperiod}}}%
+        {{hash=10b124f7fab6fb6fe86740459a498c01}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yingnan},
            giveni={Y\bibinitperiod}}}%
+        {{hash=bc20e54573d2db853852f86802ab83de}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Jun},
+           giveni={J\bibinitperiod}}}%
+        {{hash=59fcb540a2298abe7ac08e0cf2cd90ae}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yanzhe},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=026991feaf0116f0234e46d2ed01ca14}{%
+           family={Shi},
+           familyi={S\bibinitperiod},
+           given={Min},
+           giveni={M\bibinitperiod}}}%
       }
-      \strng{namehash}{8a590998e55bca81b1e336c50a92b507}
-      \strng{fullhash}{8a590998e55bca81b1e336c50a92b507}
-      \strng{bibnamehash}{8a590998e55bca81b1e336c50a92b507}
-      \strng{authorbibnamehash}{8a590998e55bca81b1e336c50a92b507}
-      \strng{authornamehash}{8a590998e55bca81b1e336c50a92b507}
-      \strng{authorfullhash}{8a590998e55bca81b1e336c50a92b507}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \strng{namehash}{3b2d861b3fc1521a4a7291f4ef828944}
+      \strng{fullhash}{3b2d861b3fc1521a4a7291f4ef828944}
+      \strng{bibnamehash}{3b2d861b3fc1521a4a7291f4ef828944}
+      \strng{authorbibnamehash}{3b2d861b3fc1521a4a7291f4ef828944}
+      \strng{authornamehash}{3b2d861b3fc1521a4a7291f4ef828944}
+      \strng{authorfullhash}{3b2d861b3fc1521a4a7291f4ef828944}
+      \field{sortinit}{Y}
+      \field{sortinithash}{fd67ad5a9ef0f7456bdd9aab10fe1495}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{issn}{2405-8963}
-      \field{journaltitle}{IFAC-PapersOnLine}
-      \field{number}{17}
-      \field{title}{A Reversible Information Hiding Method Based on {HEVC}}
-      \field{volume}{51}
-      \field{year}{2018}
-      \field{pages}{238\bibrangedash 243}
-      \range{pages}{6}
+      \field{eid}{265}
+      \field{journaltitle}{Journal of King Saud University Computer and Information Sciences}
+      \field{title}{Multi-Domain {HEVC} Video Steganography Based on Invertible Neural Network}
+      \field{volume}{38}
+      \field{year}{2026}
       \verb{doi}
-      \verb 10.1016/j.ifacol.2018.08.160
-      \endverb
-      \verb{urlraw}
-      \verb https://www.sciencedirect.com/science/article/pii/S2405896318312783
-      \endverb
-      \verb{url}
-      \verb https://www.sciencedirect.com/science/article/pii/S2405896318312783
-      \endverb
-    \endentry
-    \entry{hm_software}{online}{}
-      \name{author}{1}{}{%
-        {{hash=3099c24f59a34653057be156bd5ce784}{%
-           family={{Joint Collaborative Team on Video Coding (JCT-VC)}},
-           familyi={J\bibinitperiod}}}%
-      }
-      \strng{namehash}{3099c24f59a34653057be156bd5ce784}
-      \strng{fullhash}{3099c24f59a34653057be156bd5ce784}
-      \strng{bibnamehash}{3099c24f59a34653057be156bd5ce784}
-      \strng{authorbibnamehash}{3099c24f59a34653057be156bd5ce784}
-      \strng{authornamehash}{3099c24f59a34653057be156bd5ce784}
-      \strng{authorfullhash}{3099c24f59a34653057be156bd5ce784}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{{HM Reference Software Repository}}
-      \field{urlday}{24}
-      \field{urlmonth}{6}
-      \field{urlyear}{2026}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://vcgit.hhi.fraunhofer.de/jvet/HM
-      \endverb
-      \verb{url}
-      \verb https://vcgit.hhi.fraunhofer.de/jvet/HM
+      \verb 10.1007/s44443-026-00686-7
       \endverb
     \endentry
     \entry{zhang2016_lo}{article}{}
@@ -495,8 +987,8 @@
       \strng{authorbibnamehash}{dd4782bd6022c54c7e7cb5cf19333176}
       \strng{authornamehash}{dd4782bd6022c54c7e7cb5cf19333176}
       \strng{authorfullhash}{dd4782bd6022c54c7e7cb5cf19333176}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Multimedia Tools and Applications}
@@ -508,6 +1000,66 @@
       \range{pages}{17}
       \verb{doi}
       \verb 10.1007/s11042-015-2743-x
+      \endverb
+    \endentry
+    \entry{zhang2025_cu}{misc}{}
+      \name{author}{6}{}{%
+        {{hash=87f628db6da99dc0a2a20f276e51b3ac}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Xiang},
+           giveni={X\bibinitperiod}}}%
+        {{hash=25d09b794c2684b4d90fc44f8f894dd4}{%
+           family={Jiang},
+           familyi={J\bibinitperiod},
+           given={Wen},
+           giveni={W\bibinitperiod}}}%
+        {{hash=dbcdb32ac2f80a8877a0fa07f9af5383}{%
+           family={Peng},
+           familyi={P\bibinitperiod},
+           given={Fei},
+           giveni={F\bibinitperiod}}}%
+        {{hash=035a4348292f500c2d3cecaee670b3f4}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Wenbin},
+           giveni={W\bibinitperiod}}}%
+        {{hash=1eaa17ae64c29a332bbcbe7c5a83b4c4}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Ziqiang},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=7cddac695c42713c8ea12bb349102730}{%
+           family={Fu},
+           familyi={F\bibinitperiod},
+           given={Zhangjie},
+           giveni={Z\bibinitperiod}}}%
+      }
+      \strng{namehash}{81af59544ca5f2fdd9ce6bc7408cad97}
+      \strng{fullhash}{1b452c1778e9150687c1539fbb0a4b88}
+      \strng{bibnamehash}{81af59544ca5f2fdd9ce6bc7408cad97}
+      \strng{authorbibnamehash}{81af59544ca5f2fdd9ce6bc7408cad97}
+      \strng{authornamehash}{81af59544ca5f2fdd9ce6bc7408cad97}
+      \strng{authorfullhash}{1b452c1778e9150687c1539fbb0a4b88}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{note}{Preprint, arXiv:2603.22850}
+      \field{title}{A Video Steganography for {H.265/HEVC} Based on Multiple {CU} Size and Block Structure Distortion}
+      \field{year}{2026}
+      \verb{doi}
+      \verb 10.48550/arXiv.2603.22850
+      \endverb
+      \verb{eprint}
+      \verb 2603.22850
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2603.22850
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2603.22850
       \endverb
     \endentry
     \entry{zhang_asbh2013}{inproceedings}{}
@@ -549,8 +1101,8 @@
       \strng{authorbibnamehash}{787877db6d65b4cbfb9b260e92dc0a64}
       \strng{authornamehash}{787877db6d65b4cbfb9b260e92dc0a64}
       \strng{authorfullhash}{19d35d5205ad2be1e29121e7351c1ab3}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{2013 IEEE International Conference on Multimedia and Expo Workshops (ICMEW)}
@@ -560,41 +1112,6 @@
       \range{pages}{4}
       \verb{doi}
       \verb 10.1109/ICMEW.2013.6618243
-      \endverb
-    \endentry
-    \entry{tew2014}{inproceedings}{}
-      \name{author}{2}{}{%
-        {{hash=29d44d1277241d6b6b81010dae22b34b}{%
-           family={Tew},
-           familyi={T\bibinitperiod},
-           given={Yiqi},
-           giveni={Y\bibinitperiod}}}%
-        {{hash=19dbf94cd71577c101f6a7bab451a2f7}{%
-           family={Wong},
-           familyi={W\bibinitperiod},
-           given={Koksheik},
-           giveni={K\bibinitperiod}}}%
-      }
-      \list{publisher}{1}{%
-        {IEEE}%
-      }
-      \strng{namehash}{8e7bf175f42c59f3b8543575eaec73af}
-      \strng{fullhash}{8e7bf175f42c59f3b8543575eaec73af}
-      \strng{bibnamehash}{8e7bf175f42c59f3b8543575eaec73af}
-      \strng{authorbibnamehash}{8e7bf175f42c59f3b8543575eaec73af}
-      \strng{authornamehash}{8e7bf175f42c59f3b8543575eaec73af}
-      \strng{authorfullhash}{8e7bf175f42c59f3b8543575eaec73af}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{2014 IEEE International Conference on Image Processing (ICIP)}
-      \field{title}{Information Hiding in {HEVC} Standard Using Adaptive Coding Block Size Decision}
-      \field{year}{2014}
-      \field{pages}{5502\bibrangedash 5506}
-      \range{pages}{5}
-      \verb{doi}
-      \verb 10.1109/ICIP.2014.7026113
       \endverb
     \endentry
     \entry{zhao2021_tb}{article}{}
@@ -631,8 +1148,8 @@
       \strng{authorbibnamehash}{32d17a49acec0799b7ef8ebddf3069fb}
       \strng{authornamehash}{32d17a49acec0799b7ef8ebddf3069fb}
       \strng{authorfullhash}{32d17a49acec0799b7ef8ebddf3069fb}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{IEEE Access}
@@ -643,261 +1160,6 @@
       \range{pages}{16}
       \verb{doi}
       \verb 10.1109/ACCESS.2021.3059654
-      \endverb
-    \endentry
-    \entry{li2025_mvp}{article}{}
-      \name{author}{6}{}{%
-        {{hash=bc20e54573d2db853852f86802ab83de}{%
-           family={Li},
-           familyi={L\bibinitperiod},
-           given={Jun},
-           giveni={J\bibinitperiod}}}%
-        {{hash=227f0f201d419c81979bee24c6ac28c0}{%
-           family={Zhang},
-           familyi={Z\bibinitperiod},
-           given={Minqing},
-           giveni={M\bibinitperiod}}}%
-        {{hash=4ded3fbd5ae0db5405448bc9228709cd}{%
-           family={Niu},
-           familyi={N\bibinitperiod},
-           given={Ke},
-           giveni={K\bibinitperiod}}}%
-        {{hash=10b124f7fab6fb6fe86740459a498c01}{%
-           family={Zhang},
-           familyi={Z\bibinitperiod},
-           given={Yingnan},
-           giveni={Y\bibinitperiod}}}%
-        {{hash=8d4a3a3fa844b8c3606403ab39f07870}{%
-           family={Ke},
-           familyi={K\bibinitperiod},
-           given={Yan},
-           giveni={Y\bibinitperiod}}}%
-        {{hash=da484dc76c852fa53dcb2663bef7ee72}{%
-           family={Yang},
-           familyi={Y\bibinitperiod},
-           given={Xiaoyuan},
-           giveni={X\bibinitperiod}}}%
-      }
-      \strng{namehash}{501b21768a59b522aa7c7053628fc261}
-      \strng{fullhash}{ab550e209aec6c1f9dd26de818929f52}
-      \strng{bibnamehash}{501b21768a59b522aa7c7053628fc261}
-      \strng{authorbibnamehash}{501b21768a59b522aa7c7053628fc261}
-      \strng{authornamehash}{501b21768a59b522aa7c7053628fc261}
-      \strng{authorfullhash}{ab550e209aec6c1f9dd26de818929f52}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Tsinghua Science and Technology}
-      \field{number}{2}
-      \field{title}{High-Security {HEVC} Video Steganography Method Using the Motion Vector Prediction Index and Motion Vector Difference}
-      \field{volume}{30}
-      \field{year}{2025}
-      \field{pages}{813\bibrangedash 829}
-      \range{pages}{17}
-      \verb{doi}
-      \verb 10.26599/TST.2024.9010016
-      \endverb
-    \endentry
-    \entry{hevc_cu_structure_online}{online}{}
-      \name{author}{1}{}{%
-        {{hash=13308dbd1695e61331a5b6862f3aed0d}{%
-           family={Kwon},
-           familyi={K\bibinitperiod},
-           given={Do-Kyoung},
-           giveni={D\bibinithyphendelim K\bibinitperiod}}}%
-      }
-      \strng{namehash}{13308dbd1695e61331a5b6862f3aed0d}
-      \strng{fullhash}{13308dbd1695e61331a5b6862f3aed0d}
-      \strng{bibnamehash}{13308dbd1695e61331a5b6862f3aed0d}
-      \strng{authorbibnamehash}{13308dbd1695e61331a5b6862f3aed0d}
-      \strng{authornamehash}{13308dbd1695e61331a5b6862f3aed0d}
-      \strng{authorfullhash}{13308dbd1695e61331a5b6862f3aed0d}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{{HEVC} -- What Are {CTU}, {CU}, {CTB}, {CB}, {PB}, and {TB}}
-      \field{urlday}{20}
-      \field{urlmonth}{8}
-      \field{urlyear}{2026}
-      \field{year}{2012}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://codesequoia.wordpress.com/2012/10/28/hevc-ctu-cu-ctb-cb-pb-and-tb/
-      \endverb
-      \verb{url}
-      \verb https://codesequoia.wordpress.com/2012/10/28/hevc-ctu-cu-ctb-cb-pb-and-tb/
-      \endverb
-    \endentry
-    \entry{hevc_hm_doc}{online}{}
-      \name{author}{1}{}{%
-        {{hash=56485d2b69298dfc9396df64997e1d00}{%
-           family={{Fraunhofer Heinrich Hertz Institute}},
-           familyi={F\bibinitperiod}}}%
-      }
-      \strng{namehash}{56485d2b69298dfc9396df64997e1d00}
-      \strng{fullhash}{56485d2b69298dfc9396df64997e1d00}
-      \strng{bibnamehash}{56485d2b69298dfc9396df64997e1d00}
-      \strng{authorbibnamehash}{56485d2b69298dfc9396df64997e1d00}
-      \strng{authornamehash}{56485d2b69298dfc9396df64997e1d00}
-      \strng{authorfullhash}{56485d2b69298dfc9396df64997e1d00}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{{HEVC Reference Software (HM) Documentation}}
-      \field{urlday}{27}
-      \field{urlmonth}{6}
-      \field{urlyear}{2026}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://hevc.hhi.fraunhofer.de/HM-doc/index.html
-      \endverb
-      \verb{url}
-      \verb https://hevc.hhi.fraunhofer.de/HM-doc/index.html
-      \endverb
-    \endentry
-    \entry{dutta2016}{article}{}
-      \name{author}{2}{}{%
-        {{hash=c725c8bb015f598bd0852dad933cd66e}{%
-           family={Dutta},
-           familyi={D\bibinitperiod},
-           given={Tanima},
-           giveni={T\bibinitperiod}}}%
-        {{hash=d5952f5fea1aba019a081193578259bb}{%
-           family={Gupta},
-           familyi={G\bibinitperiod},
-           given={Hari\bibnamedelima Prabhat},
-           giveni={H\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
-      }
-      \strng{namehash}{d2893d533a62c5b35dd9168be36bb71e}
-      \strng{fullhash}{d2893d533a62c5b35dd9168be36bb71e}
-      \strng{bibnamehash}{d2893d533a62c5b35dd9168be36bb71e}
-      \strng{authorbibnamehash}{d2893d533a62c5b35dd9168be36bb71e}
-      \strng{authornamehash}{d2893d533a62c5b35dd9168be36bb71e}
-      \strng{authorfullhash}{d2893d533a62c5b35dd9168be36bb71e}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{issn}{1047-3203}
-      \field{journaltitle}{Journal of Visual Communication and Image Representation}
-      \field{title}{A Robust Watermarking Framework for High Efficiency Video Coding ({HEVC})-Encoded Video with Blind Extraction Process}
-      \field{volume}{38}
-      \field{year}{2016}
-      \field{pages}{29\bibrangedash 44}
-      \range{pages}{16}
-      \verb{doi}
-      \verb 10.1016/j.jvcir.2015.12.007
-      \endverb
-      \verb{urlraw}
-      \verb https://www.sciencedirect.com/science/article/pii/S1047320315002473
-      \endverb
-      \verb{url}
-      \verb https://www.sciencedirect.com/science/article/pii/S1047320315002473
-      \endverb
-    \endentry
-    \entry{wang2014_ipm}{inproceedings}{}
-      \name{author}{5}{}{%
-        {{hash=59921ca082a66b3802050cda669cddfc}{%
-           family={Wang},
-           familyi={W\bibinitperiod},
-           given={Jiaji},
-           giveni={J\bibinitperiod}}}%
-        {{hash=f355ea6c678f3fc0f23b02984a9fd48f}{%
-           family={Wang},
-           familyi={W\bibinitperiod},
-           given={Rangding},
-           giveni={R\bibinitperiod}}}%
-        {{hash=be6f1b6df7f1ddfafad18806238fa391}{%
-           family={Li},
-           familyi={L\bibinitperiod},
-           given={Wei},
-           giveni={W\bibinitperiod}}}%
-        {{hash=bde7622d5f922e3bab7f8dfd80bccc86}{%
-           family={Xu},
-           familyi={X\bibinitperiod},
-           given={Dawen},
-           giveni={D\bibinitperiod}}}%
-        {{hash=27695a1605f5fc3b37572acaa9300f88}{%
-           family={Huang},
-           familyi={H\bibinitperiod},
-           given={Meiling},
-           giveni={M\bibinitperiod}}}%
-      }
-      \list{publisher}{1}{%
-        {Atlantis Press}%
-      }
-      \strng{namehash}{4f7fcfcf6877018a881caf9512cfc598}
-      \strng{fullhash}{4f7fcfcf6877018a881caf9512cfc598}
-      \strng{bibnamehash}{4f7fcfcf6877018a881caf9512cfc598}
-      \strng{authorbibnamehash}{4f7fcfcf6877018a881caf9512cfc598}
-      \strng{authornamehash}{4f7fcfcf6877018a881caf9512cfc598}
-      \strng{authorfullhash}{4f7fcfcf6877018a881caf9512cfc598}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{Proceedings of the 3rd International Conference on Computer Science and Service System}
-      \field{month}{6}
-      \field{series}{Advances in Intelligent Systems Research}
-      \field{title}{A Large-Capacity Information Hiding Method for {HEVC} Video}
-      \field{year}{2014}
-      \field{pages}{139\bibrangedash 142}
-      \range{pages}{4}
-      \verb{doi}
-      \verb 10.2991/csss-14.2014.31
-      \endverb
-    \endentry
-    \entry{wang2015_angle}{article}{}
-      \name{author}{4}{}{%
-        {{hash=24902e6b554c03883b7484f9444c5b5a}{%
-           family={Wang},
-           familyi={W\bibinitperiod},
-           given={Jia-Ji},
-           giveni={J\bibinithyphendelim J\bibinitperiod}}}%
-        {{hash=d4a7dd763981cc5f03f89beb40d0a749}{%
-           family={Wang},
-           familyi={W\bibinitperiod},
-           given={Rang-Ding},
-           giveni={R\bibinithyphendelim D\bibinitperiod}}}%
-        {{hash=ff76ddeff54f22567d611c63bd78ccac}{%
-           family={Xu},
-           familyi={X\bibinitperiod},
-           given={Da-Wen},
-           giveni={D\bibinithyphendelim W\bibinitperiod}}}%
-        {{hash=be6f1b6df7f1ddfafad18806238fa391}{%
-           family={Li},
-           familyi={L\bibinitperiod},
-           given={Wei},
-           giveni={W\bibinitperiod}}}%
-      }
-      \strng{namehash}{665ac51edcfee82bdc86498025446737}
-      \strng{fullhash}{665ac51edcfee82bdc86498025446737}
-      \strng{bibnamehash}{665ac51edcfee82bdc86498025446737}
-      \strng{authorbibnamehash}{665ac51edcfee82bdc86498025446737}
-      \strng{authornamehash}{665ac51edcfee82bdc86498025446737}
-      \strng{authorfullhash}{665ac51edcfee82bdc86498025446737}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Journal of Software}
-      \field{number}{2}
-      \field{title}{An Information Hiding Algorithm for {HEVC} Based on Angle Differences of Intra Prediction Mode}
-      \field{volume}{10}
-      \field{year}{2015}
-      \field{pages}{213\bibrangedash 221}
-      \range{pages}{9}
-      \verb{doi}
-      \verb 10.17706/jsw.10.2.213-221
-      \endverb
-      \verb{urlraw}
-      \verb https://www.jsoftware.us/index.php?a=show&c=index&catid=149&id=2039&m=content
-      \endverb
-      \verb{url}
-      \verb https://www.jsoftware.us/index.php?a=show&c=index&catid=149&id=2039&m=content
       \endverb
     \endentry
     \entry{zhao2020_tu}{inproceedings}{}
@@ -945,8 +1207,8 @@
       \strng{editorbibnamehash}{104cf88abdb224165b8bda81b9b9c27a}
       \strng{editornamehash}{104cf88abdb224165b8bda81b9b9c27a}
       \strng{editorfullhash}{104cf88abdb224165b8bda81b9b9c27a}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{booktitle}{Intelligent Computing Methodologies}
@@ -957,268 +1219,6 @@
       \range{pages}{10}
       \verb{doi}
       \verb 10.1007/978-3-030-60796-8_52
-      \endverb
-    \endentry
-    \entry{zhang2025_cu}{misc}{}
-      \name{author}{6}{}{%
-        {{hash=87f628db6da99dc0a2a20f276e51b3ac}{%
-           family={Zhang},
-           familyi={Z\bibinitperiod},
-           given={Xiang},
-           giveni={X\bibinitperiod}}}%
-        {{hash=25d09b794c2684b4d90fc44f8f894dd4}{%
-           family={Jiang},
-           familyi={J\bibinitperiod},
-           given={Wen},
-           giveni={W\bibinitperiod}}}%
-        {{hash=dbcdb32ac2f80a8877a0fa07f9af5383}{%
-           family={Peng},
-           familyi={P\bibinitperiod},
-           given={Fei},
-           giveni={F\bibinitperiod}}}%
-        {{hash=035a4348292f500c2d3cecaee670b3f4}{%
-           family={Huang},
-           familyi={H\bibinitperiod},
-           given={Wenbin},
-           giveni={W\bibinitperiod}}}%
-        {{hash=1eaa17ae64c29a332bbcbe7c5a83b4c4}{%
-           family={Li},
-           familyi={L\bibinitperiod},
-           given={Ziqiang},
-           giveni={Z\bibinitperiod}}}%
-        {{hash=7cddac695c42713c8ea12bb349102730}{%
-           family={Fu},
-           familyi={F\bibinitperiod},
-           given={Zhangjie},
-           giveni={Z\bibinitperiod}}}%
-      }
-      \strng{namehash}{81af59544ca5f2fdd9ce6bc7408cad97}
-      \strng{fullhash}{1b452c1778e9150687c1539fbb0a4b88}
-      \strng{bibnamehash}{81af59544ca5f2fdd9ce6bc7408cad97}
-      \strng{authorbibnamehash}{81af59544ca5f2fdd9ce6bc7408cad97}
-      \strng{authornamehash}{81af59544ca5f2fdd9ce6bc7408cad97}
-      \strng{authorfullhash}{1b452c1778e9150687c1539fbb0a4b88}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{eprinttype}{arXiv}
-      \field{note}{Preprint, arXiv:2603.22850}
-      \field{title}{A Video Steganography for {H.265/HEVC} Based on Multiple {CU} Size and Block Structure Distortion}
-      \field{year}{2026}
-      \verb{doi}
-      \verb 10.48550/arXiv.2603.22850
-      \endverb
-      \verb{eprint}
-      \verb 2603.22850
-      \endverb
-      \verb{urlraw}
-      \verb https://arxiv.org/abs/2603.22850
-      \endverb
-      \verb{url}
-      \verb https://arxiv.org/abs/2603.22850
-      \endverb
-    \endentry
-    \entry{aly2011}{article}{}
-      \name{author}{1}{}{%
-        {{hash=164010ffe77776cb06176eca48ea37b4}{%
-           family={Aly},
-           familyi={A\bibinitperiod},
-           given={Hussein\bibnamedelima A.},
-           giveni={H\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
-      }
-      \strng{namehash}{164010ffe77776cb06176eca48ea37b4}
-      \strng{fullhash}{164010ffe77776cb06176eca48ea37b4}
-      \strng{bibnamehash}{164010ffe77776cb06176eca48ea37b4}
-      \strng{authorbibnamehash}{164010ffe77776cb06176eca48ea37b4}
-      \strng{authornamehash}{164010ffe77776cb06176eca48ea37b4}
-      \strng{authorfullhash}{164010ffe77776cb06176eca48ea37b4}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{IEEE Transactions on Information Forensics and Security}
-      \field{number}{1}
-      \field{title}{Data Hiding in Motion Vectors of Compressed Video Based on Their Associated Prediction Error}
-      \field{volume}{6}
-      \field{year}{2011}
-      \field{pages}{14\bibrangedash 18}
-      \range{pages}{5}
-      \verb{doi}
-      \verb 10.1109/TIFS.2010.2090520
-      \endverb
-    \endentry
-    \entry{yao2015}{article}{}
-      \name{author}{4}{}{%
-        {{hash=ecff557213d5c6739a6479a311daf1cd}{%
-           family={Yao},
-           familyi={Y\bibinitperiod},
-           given={Yuanzhi},
-           giveni={Y\bibinitperiod}}}%
-        {{hash=bc44460ab39e264a6aed69ad0d90b175}{%
-           family={Zhang},
-           familyi={Z\bibinitperiod},
-           given={Weiming},
-           giveni={W\bibinitperiod}}}%
-        {{hash=944469c286535032f6c946dad972fe16}{%
-           family={Yu},
-           familyi={Y\bibinitperiod},
-           given={Nenghai},
-           giveni={N\bibinitperiod}}}%
-        {{hash=8b0d91544dfa8311626ea3ba8bab894d}{%
-           family={Zhao},
-           familyi={Z\bibinitperiod},
-           given={Xianfeng},
-           giveni={X\bibinitperiod}}}%
-      }
-      \strng{namehash}{a894ad4edf12149850711bf2cf5dce75}
-      \strng{fullhash}{a894ad4edf12149850711bf2cf5dce75}
-      \strng{bibnamehash}{a894ad4edf12149850711bf2cf5dce75}
-      \strng{authorbibnamehash}{a894ad4edf12149850711bf2cf5dce75}
-      \strng{authornamehash}{a894ad4edf12149850711bf2cf5dce75}
-      \strng{authorfullhash}{a894ad4edf12149850711bf2cf5dce75}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Multimedia Tools and Applications}
-      \field{number}{24}
-      \field{title}{Defining Embedding Distortion for Motion Vector-Based Video Steganography}
-      \field{volume}{74}
-      \field{year}{2015}
-      \field{pages}{11163\bibrangedash 11186}
-      \range{pages}{24}
-      \verb{doi}
-      \verb 10.1007/s11042-014-2223-8
-      \endverb
-    \endentry
-    \entry{liu2022_pu}{article}{}
-      \name{author}{4}{}{%
-        {{hash=45075b8ebf5c457b7a9a5f5b3627ca55}{%
-           family={Liu},
-           familyi={L\bibinitperiod},
-           given={Jindou},
-           giveni={J\bibinitperiod}}}%
-        {{hash=5884e27c65c7d92c7f1a9b8f818b11d0}{%
-           family={Li},
-           familyi={L\bibinitperiod},
-           given={Zhaohong},
-           giveni={Z\bibinitperiod}}}%
-        {{hash=b018fc1fc7a0b588b37b10a1a55186f6}{%
-           family={Jiang},
-           familyi={J\bibinitperiod},
-           given={Xinghao},
-           giveni={X\bibinitperiod}}}%
-        {{hash=d25bef8680ae974c26371eb9e3d4b43c}{%
-           family={Zhang},
-           familyi={Z\bibinitperiod},
-           given={Zhenzhen},
-           giveni={Z\bibinitperiod}}}%
-      }
-      \strng{namehash}{a804bf61b8f7ff5ba8ae8b1916e64540}
-      \strng{fullhash}{a804bf61b8f7ff5ba8ae8b1916e64540}
-      \strng{bibnamehash}{a804bf61b8f7ff5ba8ae8b1916e64540}
-      \strng{authorbibnamehash}{a804bf61b8f7ff5ba8ae8b1916e64540}
-      \strng{authornamehash}{a804bf61b8f7ff5ba8ae8b1916e64540}
-      \strng{authorfullhash}{a804bf61b8f7ff5ba8ae8b1916e64540}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{IEEE Transactions on Multimedia}
-      \field{title}{A High-Performance {CNN}-Applied {HEVC} Steganography Based on Diamond-Coded {PU} Partition Modes}
-      \field{volume}{24}
-      \field{year}{2022}
-      \field{pages}{2084\bibrangedash 2097}
-      \range{pages}{14}
-      \verb{doi}
-      \verb 10.1109/TMM.2021.3075858
-      \endverb
-    \endentry
-    \entry{yin2026}{article}{}
-      \name{author}{5}{}{%
-        {{hash=0a844659c84120dac31605c6bf4ba1b1}{%
-           family={Yin},
-           familyi={Y\bibinitperiod},
-           given={Hemin},
-           giveni={H\bibinitperiod}}}%
-        {{hash=10b124f7fab6fb6fe86740459a498c01}{%
-           family={Zhang},
-           familyi={Z\bibinitperiod},
-           given={Yingnan},
-           giveni={Y\bibinitperiod}}}%
-        {{hash=bc20e54573d2db853852f86802ab83de}{%
-           family={Li},
-           familyi={L\bibinitperiod},
-           given={Jun},
-           giveni={J\bibinitperiod}}}%
-        {{hash=59fcb540a2298abe7ac08e0cf2cd90ae}{%
-           family={Zhang},
-           familyi={Z\bibinitperiod},
-           given={Yanzhe},
-           giveni={Y\bibinitperiod}}}%
-        {{hash=026991feaf0116f0234e46d2ed01ca14}{%
-           family={Shi},
-           familyi={S\bibinitperiod},
-           given={Min},
-           giveni={M\bibinitperiod}}}%
-      }
-      \strng{namehash}{3b2d861b3fc1521a4a7291f4ef828944}
-      \strng{fullhash}{3b2d861b3fc1521a4a7291f4ef828944}
-      \strng{bibnamehash}{3b2d861b3fc1521a4a7291f4ef828944}
-      \strng{authorbibnamehash}{3b2d861b3fc1521a4a7291f4ef828944}
-      \strng{authornamehash}{3b2d861b3fc1521a4a7291f4ef828944}
-      \strng{authorfullhash}{3b2d861b3fc1521a4a7291f4ef828944}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{eid}{265}
-      \field{journaltitle}{Journal of King Saud University Computer and Information Sciences}
-      \field{title}{Multi-Domain {HEVC} Video Steganography Based on Invertible Neural Network}
-      \field{volume}{38}
-      \field{year}{2026}
-      \verb{doi}
-      \verb 10.1007/s44443-026-00686-7
-      \endverb
-    \endentry
-    \entry{STCCodes}{article}{}
-      \name{author}{3}{}{%
-        {{hash=c0fee39e77b80e9d4f1152f8a21333e5}{%
-           family={Filler},
-           familyi={F\bibinitperiod},
-           given={Tomáš},
-           giveni={T\bibinitperiod}}}%
-        {{hash=5ef7b9eff4a904db9f34de83df3fc5e5}{%
-           family={Judas},
-           familyi={J\bibinitperiod},
-           given={Jan},
-           giveni={J\bibinitperiod}}}%
-        {{hash=0b7ff038c1a27c940c01a4fd0cc68365}{%
-           family={Fridrich},
-           familyi={F\bibinitperiod},
-           given={Jessica},
-           giveni={J\bibinitperiod}}}%
-      }
-      \strng{namehash}{c74a69418f8deec52115053565604823}
-      \strng{fullhash}{c74a69418f8deec52115053565604823}
-      \strng{bibnamehash}{c74a69418f8deec52115053565604823}
-      \strng{authorbibnamehash}{c74a69418f8deec52115053565604823}
-      \strng{authornamehash}{c74a69418f8deec52115053565604823}
-      \strng{authorfullhash}{c74a69418f8deec52115053565604823}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{IEEE Transactions on Information Forensics and Security}
-      \field{number}{3}
-      \field{title}{Minimizing Additive Distortion in Steganography Using Syndrome-Trellis Codes}
-      \field{volume}{6}
-      \field{year}{2011}
-      \field{pages}{920\bibrangedash 935}
-      \range{pages}{16}
-      \verb{doi}
-      \verb 10.1109/TIFS.2011.2134094
       \endverb
     \endentry
   \enddatalist
